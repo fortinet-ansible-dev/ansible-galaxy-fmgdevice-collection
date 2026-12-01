@@ -182,6 +182,11 @@ options:
         type: str
         description: Maximum number of SSIDs supported on the radio
         choices: ['8', '16']
+      login_passwd_on_deauth:
+        aliases: ['login-passwd-on-deauth']
+        type: str
+        description: Configure the action for the managed FortiAPs login password upon deauthorization
+        choices: ['reset', 'no-op']
 '''
 
 EXAMPLES = '''
@@ -233,6 +238,7 @@ EXAMPLES = '''
           # max_sta_offline_ip2mac: <integer>
           # discovery_mc_addr6: <string>
           # max_vap_per_radio: <value in [8, 16]>
+          # login_passwd_on_deauth: <value in [reset, no-op]>
 '''
 
 RETURN = '''
@@ -331,7 +337,8 @@ def main():
                 'max-sta-offline': {'v_range': [['7.6.3', '']], 'type': 'int'},
                 'max-sta-offline-ip2mac': {'v_range': [['7.6.3', '']], 'type': 'int'},
                 'discovery-mc-addr6': {'v_range': [['7.6.5', '']], 'type': 'str'},
-                'max-vap-per-radio': {'v_range': [['8.0.0', '']], 'choices': ['8', '16'], 'type': 'str'}
+                'max-vap-per-radio': {'v_range': [['8.0.0', '']], 'choices': ['8', '16'], 'type': 'str'},
+                'login-passwd-on-deauth': {'v_range': [['8.0.1', '']], 'choices': ['reset', 'no-op'], 'type': 'str'}
             }
         }
     }

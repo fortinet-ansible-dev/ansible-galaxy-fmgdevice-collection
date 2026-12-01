@@ -254,7 +254,7 @@ def main():
                 'virtual-patch': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'internet-service6-src-fortiguard': {'v_range': [['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                 'logtraffic': {'v_range': [['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                '_policy_block': {'v_range': [['8.0.0', '']], 'type': 'int'},
+                '_policy_block': {'v_range': [['8.0.0', '8.0.0']], 'type': 'int'},
                 'custom-tags': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'}
             }
         }

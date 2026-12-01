@@ -195,7 +195,7 @@ options:
             type: str
             description: Type of IPv6 address object
             choices: ['ipprefix', 'iprange', 'dynamic', 'fqdn', 'template', 'geography',
-                      'route-tag', 'mac', 'wildcard']
+                      'route-tag', 'mac', 'wildcard', 'ipam']
           uuid:
             type: str
             description: Universally Unique Identifier
@@ -255,6 +255,16 @@ options:
             aliases: ['tag-uuid']
             type: str
             description: Foreign UUID of dynamic address object.
+          ipam_allocate_unique:
+            aliases: ['ipam-allocate-unique']
+            type: str
+            description: Allocate unique prefix for FortiIPAM managed fabric-object address6.
+            choices: ['disable', 'enable']
+          managed_subnetwork_size:
+            aliases: ['managed-subnetwork-size']
+            type: str
+            description: IPv6 prefix to be allocated by FortiIPAM for this address.
+            choices: ['56', '57', '58', '59', '60', '61', '62', '63', '64']
       end_ip:
         aliases: ['end-ip']
         type: str
@@ -369,7 +379,7 @@ options:
         type: str
         description: Type of IPv6 address object
         choices: ['ipprefix', 'iprange', 'dynamic', 'fqdn', 'template', 'geography', 'route-tag',
-                  'mac', 'wildcard']
+                  'mac', 'wildcard', 'ipam']
       uuid:
         type: str
         description: Universally Unique Identifier
@@ -467,6 +477,16 @@ options:
         aliases: ['tag-uuid']
         type: str
         description: Foreign UUID of dynamic address object.
+      ipam_allocate_unique:
+        aliases: ['ipam-allocate-unique']
+        type: str
+        description: Allocate unique prefix for FortiIPAM managed fabric-object address6.
+        choices: ['disable', 'enable']
+      managed_subnetwork_size:
+        aliases: ['managed-subnetwork-size']
+        type: str
+        description: IPv6 prefix to be allocated by FortiIPAM for this address.
+        choices: ['56', '57', '58', '59', '60', '61', '62', '63', '64']
 '''
 
 EXAMPLES = '''
@@ -537,6 +557,8 @@ EXAMPLES = '''
           #     tag_detection_level: <string>
           #     tag_type: <string>
           #     tag_uuid: <string>
+          #     ipam_allocate_unique: <value in [disable, enable]>
+          #     managed_subnetwork_size: <value in [56, 57, 58, ...]>
           # end_ip: <string>
           # epg_name: <string>
           # fabric_object: <value in [disable, enable]>
@@ -585,6 +607,8 @@ EXAMPLES = '''
           # tag_detection_level: <string>
           # tag_type: <string>
           # tag_uuid: <string>
+          # ipam_allocate_unique: <value in [disable, enable]>
+          # managed_subnetwork_size: <value in [56, 57, 58, ...]>
 '''
 
 RETURN = '''
@@ -651,7 +675,7 @@ def main():
                     'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                     'type': 'list',
                     'options': {
-                        '_image-base64': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        '_image-base64': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         '_scope': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                             'type': 'list',
@@ -666,12 +690,12 @@ def main():
                         'comment': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'country': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                         'end-ip': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'end-mac': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'end-mac': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'epg-name': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'fabric-object': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'filter': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'fqdn': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'global-object': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
+                        'global-object': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
                         'host': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'host-type': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['any', 'specific'], 'type': 'str'},
                         'ip6': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
@@ -682,7 +706,7 @@ def main():
                         'sdn-addr-type': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['all', 'private', 'public'], 'type': 'str'},
                         'sdn-tag': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'start-ip': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'start-mac': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'start-mac': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'subnet-segment': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                             'type': 'list',
@@ -698,11 +722,11 @@ def main():
                         'tenant': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'type': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
-                            'choices': ['ipprefix', 'iprange', 'dynamic', 'fqdn', 'template', 'geography', 'route-tag', 'mac', 'wildcard'],
+                            'choices': ['ipprefix', 'iprange', 'dynamic', 'fqdn', 'template', 'geography', 'route-tag', 'mac', 'wildcard', 'ipam'],
                             'type': 'str'
                         },
                         'uuid': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'visibility': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'visibility': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'wildcard': {'v_range': [['7.6.4', '']], 'type': 'str'},
                         'passive-fqdn-learning': {'v_range': [['7.6.5', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'obsolete': {'v_range': [['7.6.7', '']], 'type': 'int'},
@@ -714,7 +738,13 @@ def main():
                         'sub-type': {'v_range': [['8.0.0', '']], 'choices': ['sdn', 'ems-tag', '8021x'], 'type': 'str'},
                         'tag-detection-level': {'v_range': [['8.0.0', '']], 'type': 'str'},
                         'tag-type': {'v_range': [['8.0.0', '']], 'type': 'str'},
-                        'tag-uuid': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                        'tag-uuid': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                        'ipam-allocate-unique': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'managed-subnetwork-size': {
+                            'v_range': [['8.0.1', '']],
+                            'choices': ['56', '57', '58', '59', '60', '61', '62', '63', '64'],
+                            'type': 'str'
+                        }
                     },
                     'elements': 'dict'
                 },
@@ -764,7 +794,7 @@ def main():
                 'tenant': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                 'type': {
                     'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
-                    'choices': ['ipprefix', 'iprange', 'dynamic', 'fqdn', 'template', 'geography', 'route-tag', 'mac', 'wildcard'],
+                    'choices': ['ipprefix', 'iprange', 'dynamic', 'fqdn', 'template', 'geography', 'route-tag', 'mac', 'wildcard', 'ipam'],
                     'type': 'str'
                 },
                 'uuid': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
@@ -788,7 +818,9 @@ def main():
                 'sub-type': {'v_range': [['8.0.0', '']], 'choices': ['sdn', 'ems-tag', '8021x'], 'type': 'str'},
                 'tag-detection-level': {'v_range': [['8.0.0', '']], 'type': 'str'},
                 'tag-type': {'v_range': [['8.0.0', '']], 'type': 'str'},
-                'tag-uuid': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                'tag-uuid': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                'ipam-allocate-unique': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'managed-subnetwork-size': {'v_range': [['8.0.1', '']], 'choices': ['56', '57', '58', '59', '60', '61', '62', '63', '64'], 'type': 'str'}
             }
         }
     }

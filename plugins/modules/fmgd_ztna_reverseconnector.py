@@ -95,6 +95,21 @@ options:
         aliases: ['vrf-select']
         type: int
         description: VRF ID used for connection to server.
+      destination_sn:
+        aliases: ['destination-sn']
+        type: str
+        description: Serial number of the upstream node this spoke propagates to.
+      groups:
+        type: list
+        elements: str
+        description: Groups allowed through this spoke
+      sni:
+        type: str
+        description: SNI of this spoke.
+      users:
+        type: list
+        elements: str
+        description: Users allowed through this spoke
 '''
 
 EXAMPLES = '''
@@ -125,6 +140,10 @@ EXAMPLES = '''
           # source_ip_interface: <list or string>
           # ssl_min_version: <value in [tls-1.1, tls-1.2, tls-1.3]>
           # vrf_select: <integer>
+          # destination_sn: <string>
+          # groups: <list or string>
+          # sni: <string>
+          # users: <list or string>
 '''
 
 RETURN = '''
@@ -196,7 +215,11 @@ def main():
                 'source-ip': {'v_range': [['8.0.0', '']], 'type': 'str'},
                 'source-ip-interface': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
                 'ssl-min-version': {'v_range': [['8.0.0', '']], 'choices': ['tls-1.1', 'tls-1.2', 'tls-1.3'], 'type': 'str'},
-                'vrf-select': {'v_range': [['8.0.0', '']], 'type': 'int'}
+                'vrf-select': {'v_range': [['8.0.0', '']], 'type': 'int'},
+                'destination-sn': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                'groups': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                'sni': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                'users': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
             }
         }
     }

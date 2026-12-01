@@ -115,6 +115,15 @@ options:
         type: str
         description: Enable/disable Wi-Fi radio.
         choices: ['disable', 'enable']
+      persistence:
+        type: str
+        description: Enable/disable the persistence attribute of the radio profile.
+        choices: ['disable', 'enable']
+      wifi_networks:
+        aliases: ['wifi-networks']
+        type: list
+        elements: str
+        description: Wi-Fi networks.
 '''
 
 EXAMPLES = '''
@@ -148,6 +157,8 @@ EXAMPLES = '''
           # power_level: <integer>
           # radio_id: <integer>
           # status: <value in [disable, enable]>
+          # persistence: <value in [disable, enable]>
+          # wifi_networks: <list or string>
 '''
 
 RETURN = '''
@@ -235,7 +246,9 @@ def main():
                 },
                 'power-level': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
                 'radio-id': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
-                'status': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'status': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'persistence': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'wifi-networks': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
             }
         }
     }

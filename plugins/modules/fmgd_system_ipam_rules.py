@@ -161,10 +161,10 @@ def main():
                 'name': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'required': True, 'type': 'str'},
                 'pool': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                 'role': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['any', 'lan', 'wan', 'dmz', 'undefined'], 'type': 'str'},
-                'dhcp-template': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
-                'item-name': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
-                'item-type': {'v_range': [['8.0.0', '']], 'choices': ['interface', 'address'], 'type': 'str'},
-                'vdom': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'}
+                'dhcp-template': {'v_range': [['8.0.0', '8.0.0']], 'type': 'list', 'elements': 'str'},
+                'item-name': {'v_range': [['8.0.0', '8.0.0']], 'type': 'list', 'elements': 'str'},
+                'item-type': {'v_range': [['8.0.0', '8.0.0']], 'choices': ['interface', 'address'], 'type': 'str'},
+                'vdom': {'v_range': [['8.0.0', '8.0.0']], 'type': 'list', 'elements': 'str'}
             }
         }
     }

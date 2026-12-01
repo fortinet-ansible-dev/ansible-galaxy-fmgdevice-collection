@@ -4365,3 +4365,235 @@ releases:
         name: fmgd_ztna_destination
         namespace: ""
     release_date: "2026-08-18"
+  1.3.0:
+    changes:
+      minor_changes:
+        - Added 74 new modules.
+        - Added support for FortiManager schemas 8.0.1 and 8.0.2.
+      release_summary: Release fortinet.fmgdevice 1.3.0
+    fragments:
+      - 1.3.0.yml
+    modules:
+      - description: Configure application classifications.
+        name: fmgd_application_classification
+        namespace: ""
+      - description: Configure application classification rule.
+        name: fmgd_application_classificationrule
+        namespace: ""
+      - description: Configure application classification scopes.
+        name: fmgd_application_classificationscope
+        namespace: ""
+      - description: Settings for administrative GUI event alert notifications.
+        name: fmgd_guinotifications_eventalerts
+        namespace: ""
+      - description: Settings for GUI notification event alerts.
+        name: fmgd_guinotifications_settings
+        namespace: ""
+      - description: Device vdom log disk filter exclude list
+        name: fmgd_log_disk_filter_excludelist
+        namespace: ""
+      - description: Device vdom log disk filter exclude list fields
+        name: fmgd_log_disk_filter_excludelist_fields
+        namespace: ""
+      - description: Device log fortianalyzer2 filter exclude list
+        name: fmgd_log_fortianalyzer2_filter_excludelist
+        namespace: ""
+      - description: Device log fortianalyzer2 filter exclude list fields
+        name: fmgd_log_fortianalyzer2_filter_excludelist_fields
+        namespace: ""
+      - description: Device log fortianalyzer3 filter exclude list
+        name: fmgd_log_fortianalyzer3_filter_excludelist
+        namespace: ""
+      - description: Device log fortianalyzer3 filter exclude list fields
+        name: fmgd_log_fortianalyzer3_filter_excludelist_fields
+        namespace: ""
+      - description: Device log fortianalyzer filter exclude list
+        name: fmgd_log_fortianalyzer_filter_excludelist
+        namespace: ""
+      - description: Device log fortianalyzer filter exclude list fields
+        name: fmgd_log_fortianalyzer_filter_excludelist_fields
+        namespace: ""
+      - description: Device vdom log fortianalyzer override filter exclude list
+        name: fmgd_log_fortianalyzer_overridefilter_excludelist
+        namespace: ""
+      - description: Device vdom log fortianalyzer override filter exclude list fields
+        name: fmgd_log_fortianalyzer_overridefilter_excludelist_fields
+        namespace: ""
+      - description: Device log fortiguard filter exclude list
+        name: fmgd_log_fortiguard_filter_excludelist
+        namespace: ""
+      - description: Device log fortiguard filter exclude list fields
+        name: fmgd_log_fortiguard_filter_excludelist_fields
+        namespace: ""
+      - description: Device vdom log fortiguard override filter exclude list
+        name: fmgd_log_fortiguard_overridefilter_excludelist
+        namespace: ""
+      - description: Device vdom log fortiguard override filter exclude list fields
+        name: fmgd_log_fortiguard_overridefilter_excludelist_fields
+        namespace: ""
+      - description: Device vdom log memory filter exclude list
+        name: fmgd_log_memory_filter_excludelist
+        namespace: ""
+      - description: Device vdom log memory filter exclude list fields
+        name: fmgd_log_memory_filter_excludelist_fields
+        namespace: ""
+      - description: Device vdom log null device filter exclude list
+        name: fmgd_log_nulldevice_filter_excludelist
+        namespace: ""
+      - description: Device vdom log null device filter exclude list fields
+        name: fmgd_log_nulldevice_filter_excludelist_fields
+        namespace: ""
+      - description: Device log syslogd2 filter exclude list
+        name: fmgd_log_syslogd2_filter_excludelist
+        namespace: ""
+      - description: Device log syslogd2 filter exclude list fields
+        name: fmgd_log_syslogd2_filter_excludelist_fields
+        namespace: ""
+      - description: Device log syslogd3 filter exclude list
+        name: fmgd_log_syslogd3_filter_excludelist
+        namespace: ""
+      - description: Device log syslogd3 filter exclude list fields
+        name: fmgd_log_syslogd3_filter_excludelist_fields
+        namespace: ""
+      - description: Device log syslogd4 filter exclude list
+        name: fmgd_log_syslogd4_filter_excludelist
+        namespace: ""
+      - description: Device log syslogd4 filter exclude list fields
+        name: fmgd_log_syslogd4_filter_excludelist_fields
+        namespace: ""
+      - description: Device log syslogd filter exclude list
+        name: fmgd_log_syslogd_filter_excludelist
+        namespace: ""
+      - description: Device log syslogd filter exclude list fields
+        name: fmgd_log_syslogd_filter_excludelist_fields
+        namespace: ""
+      - description: Device vdom log syslogd override filter exclude list
+        name: fmgd_log_syslogd_overridefilter_excludelist
+        namespace: ""
+      - description: Device vdom log syslogd override filter exclude list fields
+        name: fmgd_log_syslogd_overridefilter_excludelist_fields
+        namespace: ""
+      - description: Device log webtrends filter exclude list
+        name: fmgd_log_webtrends_filter_excludelist
+        namespace: ""
+      - description: Device log webtrends filter exclude list fields
+        name: fmgd_log_webtrends_filter_excludelist_fields
+        namespace: ""
+      - description: BGP RPKI server table.
+        name: fmgd_router_bgp_rpkiserver
+        namespace: ""
+      - description: Configure large community lists.
+        name: fmgd_router_largecommunitylist
+        namespace: ""
+      - description: Large community list rule.
+        name: fmgd_router_largecommunitylist_rule
+        namespace: ""
+      - description: Configure VRF name alias.
+        name: fmgd_router_vrf
+        namespace: ""
+      - description: Configure alarm.
+        name: fmgd_system_alarm
+        namespace: ""
+      - description: Alarm groups.
+        name: fmgd_system_alarm_groups
+        namespace: ""
+      - description: Firewall policy violations.
+        name: fmgd_system_alarm_groups_fwpolicyviolations
+        namespace: ""
+      - description: Configure application-control system settings.
+        name: fmgd_system_app
+        namespace: ""
+      - description: Configure CPE WAN Management Protocol
+        name: fmgd_system_cwmp
+        namespace: ""
+      - description: Configure Device Monitor MAC List.
+        name: fmgd_system_devicemonitormaclist
+        namespace: ""
+      - description: MAC addresses.
+        name: fmgd_system_devicemonitormaclist_entries
+        namespace: ""
+      - description: Configure Device Status Monitor Profile.
+        name: fmgd_system_devicestatusmonitor
+        namespace: ""
+      - description: List of filters to match.
+        name: fmgd_system_devicestatusmonitor_filters
+        namespace: ""
+      - description: Configure IPAM IPv4 pool.
+        name: fmgd_system_ipam_pool
+        namespace: ""
+      - description: Configure IPAM IPv6 pool.
+        name: fmgd_system_ipam_pool6
+        namespace: ""
+      - description: Configure IPAM IPv6 pool exclude subnets.
+        name: fmgd_system_ipam_pool6_exclude
+        namespace: ""
+      - description: Configure pool exclude subnets.
+        name: fmgd_system_ipam_pool_exclude
+        namespace: ""
+      - description: Configure IPAM allocation rules.
+        name: fmgd_system_ipam_rule
+        namespace: ""
+      - description: Configure link sync group.
+        name: fmgd_system_linksyncgroup
+        namespace: ""
+      - description: MVL congestion mode configuration.
+        name: fmgd_system_npu_congestionhandlingmode
+        namespace: ""
+      - description: Configure authentication keys for this FortiGate to perform NTP server functionality.
+        name: fmgd_system_ntp_keys
+        namespace: ""
+      - description: OpenID connection configuration.
+        name: fmgd_system_openidconnect
+        namespace: ""
+      - description: Configure resource limits.
+        name: fmgd_system_resourcelimits
+        namespace: ""
+      - description: Configure FortiTelemetry custom applications.
+        name: fmgd_telemetrycontroller_application_custom
+        namespace: ""
+      - description: Configure FortiVoice devices that are managed by this FortiGate.
+        name: fmgd_voicecontroller_managedvoice
+        namespace: ""
+      - description: Configure auto attendant service.
+        name: fmgd_voicecontroller_managedvoice_autoattendant
+        namespace: ""
+      - description: Configuration key actions.
+        name: fmgd_voicecontroller_managedvoice_autoattendant_keyaction
+        namespace: ""
+      - description: Simplified and brief dialplan for quick setup.
+        name: fmgd_voicecontroller_managedvoice_dialplanquicksetup
+        namespace: ""
+      - description: Configure extension ring-group.
+        name: fmgd_voicecontroller_managedvoice_extensionringgroup
+        namespace: ""
+      - description: Configure extension users.
+        name: fmgd_voicecontroller_managedvoice_extensionuser
+        namespace: ""
+      - description: Configure location of PBX.
+        name: fmgd_voicecontroller_managedvoice_pbxlocation
+        namespace: ""
+      - description: Configure static routes.
+        name: fmgd_voicecontroller_managedvoice_routerstatic
+        namespace: ""
+      - description: Configure sound file object.
+        name: fmgd_voicecontroller_managedvoice_soundfile
+        namespace: ""
+      - description: Configure system interface.
+        name: fmgd_voicecontroller_managedvoice_systeminterface
+        namespace: ""
+      - description: Configure FortiVoice trunk sip peer.
+        name: fmgd_voicecontroller_managedvoice_trunksippeer
+        namespace: ""
+      - description: Configure Prompt Language.
+        name: fmgd_voicecontroller_promptlanguage
+        namespace: ""
+      - description: Configure FortiVoice voice profile.
+        name: fmgd_voicecontroller_voiceprofile
+        namespace: ""
+      - description: FortiGuard image classification filter settings.
+        name: fmgd_webfilter_profile_ftgdimageclassification
+        namespace: ""
+      - description: Category thresholds configuration.
+        name: fmgd_webfilter_profile_ftgdimageclassification_rules
+        namespace: ""
+    release_date: "2026-11-25"

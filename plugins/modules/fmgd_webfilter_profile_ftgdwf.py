@@ -270,7 +270,8 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/ftgd-wf'
+        '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/ftgd-wf',
+        '/pm/config/device/{device}/global/webfilter/profile/{profile}/ftgd-wf'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},

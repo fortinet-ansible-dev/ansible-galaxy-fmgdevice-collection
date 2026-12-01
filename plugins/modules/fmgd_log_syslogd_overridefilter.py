@@ -56,7 +56,8 @@ options:
             description: Log category.
             choices: ['traffic', 'event', 'virus', 'webfilter', 'attack', 'spam', 'voip', 'dlp',
                       'app-ctrl', 'anomaly', 'waf', 'gtp', 'dns', 'ssh', 'ssl', 'file-filter',
-                      'icap', 'ztna', 'virtual-patch', 'debug']
+                      'icap', 'ztna', 'virtual-patch', 'debug', 'llm', 'sctp-filter',
+                      'forti-switch', 'casb']
           filter:
             type: str
             description: Free style filter string.
@@ -126,6 +127,36 @@ options:
         type: str
         description: Enable/disable detailed DNS event logging.
         choices: ['disable', 'enable']
+      exclude_list:
+        aliases: ['exclude-list']
+        type: list
+        elements: dict
+        description: Exclude list.
+        suboptions:
+          category:
+            type: str
+            description: Category.
+            choices: ['app-ctrl', 'attack', 'dlp', 'event', 'traffic', 'virus', 'voip',
+                      'webfilter', 'netscan', 'spam', 'anomaly', 'waf']
+          fields:
+            type: list
+            elements: dict
+            description: Fields.
+            suboptions:
+              args:
+                type: list
+                elements: str
+                description: Args.
+              field:
+                type: str
+                description: Field.
+              negate:
+                type: str
+                description: Negate.
+                choices: ['disable', 'enable']
+          id:
+            type: int
+            description: Id.
 '''
 
 EXAMPLES = '''
@@ -161,6 +192,13 @@ EXAMPLES = '''
           # debug: <value in [disable, enable]>
           # ssh: <value in [disable, enable]>
           # dns: <value in [disable, enable]>
+          # exclude_list:
+          #   - category: <value in [app-ctrl, attack, dlp, ...]>
+          #     fields:
+          #       - args: <list or string>
+          #         field: <string>
+          #         negate: <value in [disable, enable]>
+          #     id: <integer>
 '''
 
 RETURN = '''
@@ -229,7 +267,7 @@ def main():
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
                             'choices': [
                                 'traffic', 'event', 'virus', 'webfilter', 'attack', 'spam', 'voip', 'dlp', 'app-ctrl', 'anomaly', 'waf', 'gtp', 'dns',
-                                'ssh', 'ssl', 'file-filter', 'icap', 'ztna', 'virtual-patch', 'debug'
+                                'ssh', 'ssl', 'file-filter', 'icap', 'ztna', 'virtual-patch', 'debug', 'llm', 'sctp-filter', 'forti-switch', 'casb'
                             ],
                             'type': 'str'
                         },
@@ -255,7 +293,32 @@ def main():
                 'http-transaction': {'v_range': [['7.4.8', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'debug': {'v_range': [['7.6.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'ssh': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'dns': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'dns': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'exclude-list': {
+                    'v_range': [['8.0.1', '']],
+                    'type': 'list',
+                    'options': {
+                        'category': {
+                            'v_range': [['8.0.1', '']],
+                            'choices': [
+                                'app-ctrl', 'attack', 'dlp', 'event', 'traffic', 'virus', 'voip', 'webfilter', 'netscan', 'spam', 'anomaly', 'waf'
+                            ],
+                            'type': 'str'
+                        },
+                        'fields': {
+                            'v_range': [['8.0.1', '']],
+                            'type': 'list',
+                            'options': {
+                                'args': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                                'field': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                                'negate': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                            },
+                            'elements': 'dict'
+                        },
+                        'id': {'v_range': [['8.0.1', '']], 'type': 'int'}
+                    },
+                    'elements': 'dict'
+                }
             }
         }
     }

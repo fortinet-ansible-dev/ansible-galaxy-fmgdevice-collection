@@ -79,6 +79,7 @@ options:
         description: Selector of the move object.
         type: str
         choices:
+          - 'application_classificationrule'
           - 'application_list_defaultnetworkservices'
           - 'application_list_entries'
           - 'application_unsanctionedapps'
@@ -141,9 +142,14 @@ options:
           - 'switchcontroller_managedswitch'
           - 'switchcontroller_managedswitch_components'
           - 'system_automationstitch_actions'
+          - 'system_devicemonitormaclist'
+          - 'system_devicemonitormaclist_entries'
+          - 'system_devicestatusmonitor'
+          - 'system_devicestatusmonitor_filters'
           - 'system_dhcp_template_iprange'
           - 'system_externalresource'
           - 'system_healthcheckfortiguard'
+          - 'system_ipam_rule'
           - 'system_ipam_rules'
           - 'system_sdnconnector_compartmentlist'
           - 'system_sdnconnector_externalaccountlist'
@@ -160,6 +166,7 @@ options:
           - 'user_nacpolicy'
           - 'videofilter_profile_filters'
           - 'videofilter_profile_fortiguardcategory_filters'
+          - 'voicecontroller_managedvoice'
           - 'vpn_ipsec_fec_mappings'
           - 'vpn_ipsec_fec_mappings_tos'
           - 'vpn_kmipserver_serverlist'
@@ -260,19 +267,28 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.napi import NAP
 
 def main():
     move_metadata = {
+        'application_classificationrule': {
+            'params': ['classification-rule', 'device', 'vdom'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/application/classification-rule/{classification-rule}'
+            ],
+            'v_range': [['8.0.1', '']]
+        },
         'application_list_defaultnetworkservices': {
             'params': ['default-network-services', 'device', 'list', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/application/list/{list}/default-network-services/{default-network-services}',
                 '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}/default-network-services/{default-network-services}'
             ],
-            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+            'v_range': [['8.0.1', '']]
         },
         'application_list_entries': {
             'params': ['device', 'entries', 'list', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/application/list/{list}/entries/{entries}',
                 '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}/entries/{entries}'
             ],
-            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+            'v_range': [['8.0.1', '']]
         },
         'application_unsanctionedapps': {
             'params': ['device', 'unsanctioned-apps', 'vdom'],
@@ -319,16 +335,18 @@ def main():
         'dlp_dictionary_entries': {
             'params': ['device', 'dictionary', 'entries', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/dlp/dictionary/{dictionary}/entries/{entries}',
                 '/pm/config/device/{device}/vdom/{vdom}/dlp/dictionary/{dictionary}/entries/{entries}'
             ],
-            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+            'v_range': [['8.0.1', '']]
         },
         'dlp_exactdatamatch_columns': {
             'params': ['columns', 'device', 'exact-data-match', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/dlp/exact-data-match/{exact-data-match}/columns/{columns}',
                 '/pm/config/device/{device}/vdom/{vdom}/dlp/exact-data-match/{exact-data-match}/columns/{columns}'
             ],
-            'v_range': [['7.4.3', '7.4.6'], ['7.4.8', '7.6.2'], ['7.6.4', '']]
+            'v_range': [['8.0.1', '']]
         },
         'dlp_filepattern_entries': {
             'params': ['device', 'entries', 'filepattern', 'vdom'],
@@ -340,23 +358,26 @@ def main():
         'dlp_label_entries': {
             'params': ['device', 'entries', 'label', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/dlp/label/{label}/entries/{entries}',
                 '/pm/config/device/{device}/vdom/{vdom}/dlp/label/{label}/entries/{entries}'
             ],
-            'v_range': [['7.6.4', '']]
+            'v_range': [['8.0.1', '']]
         },
         'dlp_profile_rule': {
             'params': ['device', 'profile', 'rule', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/dlp/profile/{profile}/rule/{rule}',
                 '/pm/config/device/{device}/vdom/{vdom}/dlp/profile/{profile}/rule/{rule}'
             ],
-            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+            'v_range': [['8.0.1', '']]
         },
         'dlp_sensor_entries': {
             'params': ['device', 'entries', 'sensor', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/dlp/sensor/{sensor}/entries/{entries}',
                 '/pm/config/device/{device}/vdom/{vdom}/dlp/sensor/{sensor}/entries/{entries}'
             ],
-            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+            'v_range': [['8.0.1', '']]
         },
         'dnsfilter_domainfilter_entries': {
             'params': ['device', 'domain-filter', 'entries', 'vdom'],
@@ -397,9 +418,10 @@ def main():
         'filefilter_profile_rules': {
             'params': ['device', 'profile', 'rules', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/file-filter/profile/{profile}/rules/{rules}',
                 '/pm/config/device/{device}/vdom/{vdom}/file-filter/profile/{profile}/rules/{rules}'
             ],
-            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+            'v_range': [['8.0.1', '']]
         },
         'firewall_accessproxy': {
             'params': ['access-proxy', 'device', 'vdom'],
@@ -599,9 +621,10 @@ def main():
         'ips_sensor_entries': {
             'params': ['device', 'entries', 'sensor', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/ips/sensor/{sensor}/entries/{entries}',
                 '/pm/config/device/{device}/vdom/{vdom}/ips/sensor/{sensor}/entries/{entries}'
             ],
-            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+            'v_range': [['8.0.1', '']]
         },
         'isolator_profile_entries': {
             'params': ['device', 'entries', 'profile', 'vdom'],
@@ -694,6 +717,34 @@ def main():
             ],
             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
+        'system_devicemonitormaclist': {
+            'params': ['device', 'device-monitor-maclist', 'vdom'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/device-monitor-maclist/{device-monitor-maclist}'
+            ],
+            'v_range': [['8.0.1', '']]
+        },
+        'system_devicemonitormaclist_entries': {
+            'params': ['device', 'device-monitor-maclist', 'entries', 'vdom'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/device-monitor-maclist/{device-monitor-maclist}/entries/{entries}'
+            ],
+            'v_range': [['8.0.1', '']]
+        },
+        'system_devicestatusmonitor': {
+            'params': ['device', 'device-status-monitor', 'vdom'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/device-status-monitor/{device-status-monitor}'
+            ],
+            'v_range': [['8.0.1', '']]
+        },
+        'system_devicestatusmonitor_filters': {
+            'params': ['device', 'device-status-monitor', 'filters', 'vdom'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/device-status-monitor/{device-status-monitor}/filters/{filters}'
+            ],
+            'v_range': [['8.0.1', '']]
+        },
         'system_dhcp_template_iprange': {
             'params': ['device', 'ip-range', 'template'],
             'urls': [
@@ -704,9 +755,10 @@ def main():
         'system_externalresource': {
             'params': ['device', 'external-resource', 'vdom'],
             'urls': [
+                '/pm/config/device/{device}/global/system/external-resource/{external-resource}',
                 '/pm/config/device/{device}/vdom/{vdom}/system/external-resource/{external-resource}'
             ],
-            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']]
         },
         'system_healthcheckfortiguard': {
             'params': ['device', 'health-check-fortiguard'],
@@ -714,6 +766,13 @@ def main():
                 '/pm/config/device/{device}/global/system/health-check-fortiguard/{health-check-fortiguard}'
             ],
             'v_range': [['7.6.2', '']]
+        },
+        'system_ipam_rule': {
+            'params': ['device', 'rule'],
+            'urls': [
+                '/pm/config/device/{device}/global/system/ipam/rule/{rule}'
+            ],
+            'v_range': [['8.0.1', '']]
         },
         'system_ipam_rules': {
             'params': ['device', 'rules'],
@@ -826,6 +885,13 @@ def main():
                 '/pm/config/device/{device}/vdom/{vdom}/videofilter/profile/{profile}/fortiguard-category/filters/{filters}'
             ],
             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+        },
+        'voicecontroller_managedvoice': {
+            'params': ['device', 'managed-voice', 'vdom'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/managed-voice/{managed-voice}'
+            ],
+            'v_range': [['8.0.1', '']]
         },
         'vpn_ipsec_fec_mappings': {
             'params': ['device', 'fec', 'mappings', 'vdom'],

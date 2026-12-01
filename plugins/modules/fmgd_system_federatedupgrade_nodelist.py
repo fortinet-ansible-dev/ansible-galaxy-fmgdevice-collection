@@ -35,7 +35,8 @@ options:
         aliases: ['device-type']
         type: str
         description: Fortinet device type.
-        choices: ['fortigate', 'fortiswitch', 'fortiap', 'fortiproxy', 'fortiextender']
+        choices: ['fortigate', 'fortiswitch', 'fortiap', 'fortiproxy', 'fortiextender',
+                  'fortitelemetry']
       maximum_minutes:
         aliases: ['maximum-minutes']
         type: int
@@ -68,7 +69,8 @@ options:
                   'device-missing', 'version-unavailable', 'staging-failed', 'reboot-failed',
                   'device-not-reconnected', 'node-not-ready', 'no-final-confirmation',
                   'no-confirmation-query', 'config-error-log-nonempty', 'csf-tree-not-supported',
-                  'firmware-changed', 'node-failed', 'image-missing', 'suspension-timeout']
+                  'firmware-changed', 'node-failed', 'image-missing', 'suspension-timeout',
+                  'incompatible-version']
       coordinating_fortiproxy:
         aliases: ['coordinating-fortiproxy']
         type: str
@@ -162,7 +164,7 @@ def main():
                 'coordinating-fortigate': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                 'device-type': {
                     'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                    'choices': ['fortigate', 'fortiswitch', 'fortiap', 'fortiproxy', 'fortiextender'],
+                    'choices': ['fortigate', 'fortiswitch', 'fortiap', 'fortiproxy', 'fortiextender', 'fortitelemetry'],
                     'type': 'str'
                 },
                 'maximum-minutes': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
@@ -176,7 +178,8 @@ def main():
                     'choices': [
                         'timeout', 'none', 'internal', 'device-type-unsupported', 'download-failed', 'device-missing', 'version-unavailable',
                         'staging-failed', 'reboot-failed', 'device-not-reconnected', 'node-not-ready', 'no-final-confirmation', 'no-confirmation-query',
-                        'config-error-log-nonempty', 'csf-tree-not-supported', 'firmware-changed', 'node-failed', 'image-missing', 'suspension-timeout'
+                        'config-error-log-nonempty', 'csf-tree-not-supported', 'firmware-changed', 'node-failed', 'image-missing', 'suspension-timeout',
+                        'incompatible-version'
                     ],
                     'type': 'str'
                 },

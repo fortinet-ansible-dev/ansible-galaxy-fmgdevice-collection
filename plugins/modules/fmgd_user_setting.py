@@ -156,6 +156,24 @@ options:
         type: list
         elements: str
         description: Allowed origins white list for CORS.
+      auth_src_mac_dhcp_leasequery:
+        aliases: ['auth-src-mac-dhcp-leasequery']
+        type: str
+        description: Enable/disable source MAC retrieval through DHCP lease query, which works together with DHCP proxy/server
+        choices: ['external', 'internal', 'disable']
+      captive_portal_api_port:
+        aliases: ['captive-portal-api-port']
+        type: int
+        description: Captive portal API listening port.
+      captive_portal_api_session_extension:
+        aliases: ['captive-portal-api-session-extension']
+        type: str
+        description: Enable/disable logon session extension on demand
+        choices: ['disable', 'enable']
+      captive_portal_api_venue_info_url:
+        aliases: ['captive-portal-api-venue-info-url']
+        type: str
+        description: Captive portal API venue info URL.
 '''
 
 EXAMPLES = '''
@@ -197,6 +215,10 @@ EXAMPLES = '''
           # radius_ses_timeout_act: <value in [hard-timeout, ignore-timeout]>
           # cors: <value in [disable, enable]>
           # cors_allowed_origins: <list or string>
+          # auth_src_mac_dhcp_leasequery: <value in [external, internal, disable]>
+          # captive_portal_api_port: <integer>
+          # captive_portal_api_session_extension: <value in [disable, enable]>
+          # captive_portal_api_venue_info_url: <string>
 '''
 
 RETURN = '''
@@ -303,7 +325,11 @@ def main():
                 'per-policy-disclaimer': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'radius-ses-timeout-act': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['hard-timeout', 'ignore-timeout'], 'type': 'str'},
                 'cors': {'v_range': [['7.6.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'cors-allowed-origins': {'v_range': [['7.6.3', '']], 'type': 'list', 'elements': 'str'}
+                'cors-allowed-origins': {'v_range': [['7.6.3', '']], 'type': 'list', 'elements': 'str'},
+                'auth-src-mac-dhcp-leasequery': {'v_range': [['8.0.1', '']], 'choices': ['external', 'internal', 'disable'], 'type': 'str'},
+                'captive-portal-api-port': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                'captive-portal-api-session-extension': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'captive-portal-api-venue-info-url': {'v_range': [['8.0.1', '']], 'type': 'str'}
             }
         }
     }

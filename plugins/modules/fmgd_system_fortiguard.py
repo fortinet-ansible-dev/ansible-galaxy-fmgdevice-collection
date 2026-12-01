@@ -347,6 +347,11 @@ options:
         type: str
         description: Enable/disable preference of the FQDN as host header, if resolved by DNS, in the CONNECT request to FortiGuard servers.
         choices: ['disable', 'enable']
+      fortiguard_server_location:
+        aliases: ['fortiguard-server-location']
+        type: str
+        description: Location from which to receive FortiGuard services.
+        choices: ['usa', 'automatic', 'eu']
 '''
 
 EXAMPLES = '''
@@ -434,6 +439,7 @@ EXAMPLES = '''
           # vrf_select: <integer>
           # subscribe_update_notification: <value in [disable, enable]>
           # proxy_fqdn_host: <value in [disable, enable]>
+          # fortiguard_server_location: <value in [usa, automatic, eu]>
 '''
 
 RETURN = '''
@@ -572,7 +578,8 @@ def main():
                 'outbreak-prevention-cache-mpermille': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
                 'vrf-select': {'v_range': [['7.6.4', '']], 'type': 'int'},
                 'subscribe-update-notification': {'v_range': [['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'proxy-fqdn-host': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'proxy-fqdn-host': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'fortiguard-server-location': {'v_range': [['8.0.1', '']], 'choices': ['usa', 'automatic', 'eu'], 'type': 'str'}
             }
         }
     }

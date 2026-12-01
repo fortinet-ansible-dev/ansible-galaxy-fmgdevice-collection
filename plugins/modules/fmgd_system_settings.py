@@ -913,6 +913,21 @@ options:
         type: str
         description: Enable/disable VRF local IP address isolation.
         choices: ['disable', 'enable']
+      gui_app_detection_sdwan:
+        aliases: ['gui-app-detection-sdwan']
+        type: str
+        description: Enable/disable Allow app-detection based SD-WAN.
+        choices: ['disable', 'enable']
+      gui_custom_application_classification:
+        aliases: ['gui-custom-application-classification']
+        type: str
+        description: Enable/disable Allow the creation and assignment of custom classification tags to application signatures.
+        choices: ['disable', 'enable']
+      gui_pcp_server:
+        aliases: ['gui-pcp-server']
+        type: str
+        description: Enable/disable PCP server settings on the GUI.
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -1110,6 +1125,9 @@ EXAMPLES = '''
           # ike_tcp_service: <value in [disable, enable]>
           # ike_tls_service: <value in [disable, enable]>
           # vrf_local_ip_isolation: <value in [disable, enable]>
+          # gui_app_detection_sdwan: <value in [disable, enable]>
+          # gui_custom_application_classification: <value in [disable, enable]>
+          # gui_pcp_server: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -1401,7 +1419,10 @@ def main():
                 'ike-proposal-visibility': {'v_range': [['8.0.0', '']], 'choices': ['recommended', 'all'], 'type': 'str'},
                 'ike-tcp-service': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'ike-tls-service': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'vrf-local-ip-isolation': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'vrf-local-ip-isolation': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'gui-app-detection-sdwan': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'gui-custom-application-classification': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'gui-pcp-server': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

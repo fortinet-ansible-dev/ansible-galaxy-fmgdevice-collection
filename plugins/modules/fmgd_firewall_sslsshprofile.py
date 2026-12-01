@@ -124,6 +124,11 @@ options:
             type: str
             description: Action to be taken when matched UDP packet is not QUIC.
             choices: ['block', 'allow']
+          tls_handshake_mode:
+            aliases: ['tls-handshake-mode']
+            type: str
+            description: Proxy-mode TLS handshake negotiation behaviour.
+            choices: ['sync', 'dual']
       ech_outer_sni:
         aliases: ['ech-outer-sni']
         type: list
@@ -228,6 +233,11 @@ options:
             type: str
             description: When enabled, allows SSL sessions whose server certificate validation failed.
             choices: ['disable', 'enable']
+          tls_handshake_mode:
+            aliases: ['tls-handshake-mode']
+            type: str
+            description: Proxy-mode TLS handshake negotiation behaviour.
+            choices: ['sync', 'dual']
       https:
         type: dict
         description: Https.
@@ -344,6 +354,11 @@ options:
             type: str
             description: Action to be taken when matched UDP packet is not QUIC.
             choices: ['block', 'allow']
+          tls_handshake_mode:
+            aliases: ['tls-handshake-mode']
+            type: str
+            description: Proxy-mode TLS handshake negotiation behaviour.
+            choices: ['sync', 'dual']
       imaps:
         type: dict
         description: Imaps.
@@ -795,6 +810,11 @@ options:
             type: str
             description: When enabled, allows SSL sessions whose server certificate validation failed.
             choices: ['disable', 'enable']
+          tls_handshake_mode:
+            aliases: ['tls-handshake-mode']
+            type: str
+            description: Proxy-mode TLS handshake negotiation behaviour.
+            choices: ['sync', 'dual']
       ssl_anomaly_log:
         aliases: ['ssl-anomaly-log']
         type: str
@@ -1048,6 +1068,7 @@ EXAMPLES = '''
           #   untrusted_server_cert: <value in [allow, block, ignore]>
           #   min_allowed_ssl_version: <value in [ssl-3.0, tls-1.0, tls-1.1, ...]>
           #   udp_not_quic: <value in [block, allow]>
+          #   tls_handshake_mode: <value in [sync, dual]>
           # ech_outer_sni:
           #   - name: <string>
           #     sni: <string>
@@ -1070,6 +1091,7 @@ EXAMPLES = '''
           #   unsupported_ssl: <value in [bypass, inspect, block]>
           #   untrusted_cert: <value in [allow, block, ignore]>
           #   allow_invalid_server_cert: <value in [disable, enable]>
+          #   tls_handshake_mode: <value in [sync, dual]>
           # https:
           #   cert_probe_failure: <value in [block, allow]>
           #   cert_validation_failure: <value in [allow, block, ignore]>
@@ -1094,6 +1116,7 @@ EXAMPLES = '''
           #   untrusted_cert: <value in [allow, block, ignore]>
           #   allow_invalid_server_cert: <value in [disable, enable]>
           #   udp_not_quic: <value in [block, allow]>
+          #   tls_handshake_mode: <value in [sync, dual]>
           # imaps:
           #   cert_validation_failure: <value in [allow, block, ignore]>
           #   cert_validation_timeout: <value in [allow, block, ignore]>
@@ -1186,6 +1209,7 @@ EXAMPLES = '''
           #   unsupported_ssl: <value in [bypass, inspect, block]>
           #   untrusted_cert: <value in [allow, block, ignore]>
           #   allow_invalid_server_cert: <value in [disable, enable]>
+          #   tls_handshake_mode: <value in [sync, dual]>
           # ssl_anomaly_log: <value in [disable, enable]>
           # ssl_client_certificate:
           #   caname: <list or string>
@@ -1335,7 +1359,8 @@ def main():
                             'choices': ['ssl-3.0', 'tls-1.0', 'tls-1.1', 'tls-1.2', 'tls-1.3'],
                             'type': 'str'
                         },
-                        'udp-not-quic': {'v_range': [['7.6.4', '']], 'choices': ['block', 'allow'], 'type': 'str'}
+                        'udp-not-quic': {'v_range': [['7.6.4', '']], 'choices': ['block', 'allow'], 'type': 'str'},
+                        'tls-handshake-mode': {'v_range': [['8.0.1', '']], 'choices': ['sync', 'dual'], 'type': 'str'}
                     }
                 },
                 'ech-outer-sni': {
@@ -1392,7 +1417,8 @@ def main():
                         'invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['allow', 'block'], 'type': 'str'},
                         'unsupported-ssl': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['bypass', 'inspect', 'block'], 'type': 'str'},
                         'untrusted-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['allow', 'block', 'ignore'], 'type': 'str'},
-                        'allow-invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                        'allow-invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'tls-handshake-mode': {'v_range': [['8.0.1', '']], 'choices': ['sync', 'dual'], 'type': 'str'}
                     }
                 },
                 'https': {
@@ -1449,7 +1475,8 @@ def main():
                         'unsupported-ssl': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['bypass', 'inspect', 'block'], 'type': 'str'},
                         'untrusted-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['allow', 'block', 'ignore'], 'type': 'str'},
                         'allow-invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'udp-not-quic': {'v_range': [['7.6.4', '']], 'choices': ['block', 'allow'], 'type': 'str'}
+                        'udp-not-quic': {'v_range': [['7.6.4', '']], 'choices': ['block', 'allow'], 'type': 'str'},
+                        'tls-handshake-mode': {'v_range': [['8.0.1', '']], 'choices': ['sync', 'dual'], 'type': 'str'}
                     }
                 },
                 'imaps': {
@@ -1667,7 +1694,8 @@ def main():
                         'invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['allow', 'block'], 'type': 'str'},
                         'unsupported-ssl': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['bypass', 'inspect', 'block'], 'type': 'str'},
                         'untrusted-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['allow', 'block', 'ignore'], 'type': 'str'},
-                        'allow-invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                        'allow-invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'tls-handshake-mode': {'v_range': [['8.0.1', '']], 'choices': ['sync', 'dual'], 'type': 'str'}
                     }
                 },
                 'ssl-anomaly-log': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},

@@ -37,7 +37,7 @@ options:
         description: Management access settings for the secondary IP address.
         choices: ['https', 'ping', 'ssh', 'snmp', 'http', 'telnet', 'fgfm', 'auto-ipsec',
                   'radius-acct', 'probe-response', 'capwap', 'dnp', 'ftm', 'fabric', 'speed-test',
-                  'icond', 'scim', 'mqtt']
+                  'icond', 'scim', 'mqtt', 'cwmp']
       id:
         type: int
         description: ID.
@@ -68,7 +68,7 @@ EXAMPLES = '''
           id: 0 # Required variable, integer
           # allowaccess: ["https", "ping", "ssh", "snmp", "http", "telnet", "fgfm", "auto-ipsec",
           #               "radius-acct", "probe-response", "capwap", "dnp", "ftm", "fabric",
-          #               "speed-test", "icond", "scim", "mqtt"]
+          #               "speed-test", "icond", "scim", "mqtt", "cwmp"]
           # ip: <list or string>
           # secip_relay_ip: <string>
 '''
@@ -133,7 +133,7 @@ def main():
                     'type': 'list',
                     'choices': [
                         'https', 'ping', 'ssh', 'snmp', 'http', 'telnet', 'fgfm', 'auto-ipsec', 'radius-acct', 'probe-response', 'capwap', 'dnp', 'ftm',
-                        'fabric', 'speed-test', 'icond', 'scim', 'mqtt'
+                        'fabric', 'speed-test', 'icond', 'scim', 'mqtt', 'cwmp'
                     ],
                     'elements': 'str'
                 },

@@ -655,6 +655,20 @@ options:
         type: list
         elements: str
         description: Link groups to check for port monitoring.
+      dp_based_failover:
+        aliases: ['dp-based-failover']
+        type: str
+        description: Enable/disable DP based failover.
+        choices: ['disable', 'enable']
+      memory_failover_board_failure_tolerance:
+        aliases: ['memory-failover-board-failure-tolerance']
+        type: int
+        description: SLBC worker board high memory failover threshold as a percentage
+      secondary_fim_worker_status:
+        aliases: ['secondary-fim-worker-status']
+        type: str
+        description: Enable/disable secondary FIM worker status in HA election.
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -814,6 +828,9 @@ EXAMPLES = '''
           #     min_members: <integer>
           #     name: <string>
           # link_group_monitor: <list or string>
+          # dp_based_failover: <value in [disable, enable]>
+          # memory_failover_board_failure_tolerance: <integer>
+          # secondary_fim_worker_status: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -1087,7 +1104,10 @@ def main():
                     },
                     'elements': 'dict'
                 },
-                'link-group-monitor': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'}
+                'link-group-monitor': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
+                'dp-based-failover': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'memory-failover-board-failure-tolerance': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                'secondary-fim-worker-status': {'v_range': [['8.0.2', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

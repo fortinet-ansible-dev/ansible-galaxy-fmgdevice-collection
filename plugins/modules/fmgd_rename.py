@@ -75,6 +75,9 @@ options:
           - 'antivirus_exemptlist'
           - 'antivirus_profile'
           - 'application_categories'
+          - 'application_classification'
+          - 'application_classificationrule'
+          - 'application_classificationscope'
           - 'application_custom'
           - 'application_group'
           - 'application_list'
@@ -272,6 +275,7 @@ options:
           - 'gtp_ieallowlist'
           - 'gtp_ieallowlist_entries'
           - 'gtp_rattimeoutprofile'
+          - 'guinotifications_eventalerts'
           - 'icap_localserver_icapservice'
           - 'icap_profile'
           - 'icap_profile_icapheaders'
@@ -296,38 +300,52 @@ options:
           - 'log_customfield'
           - 'log_customformat'
           - 'log_customformat_logtemplates'
+          - 'log_disk_filter_excludelist'
           - 'log_disk_filter_freestyle'
+          - 'log_fortianalyzer2_filter_excludelist'
           - 'log_fortianalyzer2_filter_freestyle'
           - 'log_fortianalyzer2_overridefilter_freestyle'
+          - 'log_fortianalyzer3_filter_excludelist'
           - 'log_fortianalyzer3_filter_freestyle'
           - 'log_fortianalyzer3_overridefilter_freestyle'
+          - 'log_fortianalyzer_filter_excludelist'
           - 'log_fortianalyzer_filter_freestyle'
+          - 'log_fortianalyzer_overridefilter_excludelist'
           - 'log_fortianalyzer_overridefilter_freestyle'
           - 'log_fortianalyzercloud_filter_freestyle'
           - 'log_fortianalyzercloud_overridefilter_freestyle'
+          - 'log_fortiguard_filter_excludelist'
           - 'log_fortiguard_filter_freestyle'
+          - 'log_fortiguard_overridefilter_excludelist'
           - 'log_fortiguard_overridefilter_freestyle'
+          - 'log_memory_filter_excludelist'
           - 'log_memory_filter_freestyle'
+          - 'log_nulldevice_filter_excludelist'
           - 'log_nulldevice_filter_freestyle'
+          - 'log_syslogd2_filter_excludelist'
           - 'log_syslogd2_filter_freestyle'
           - 'log_syslogd2_overridefilter_freestyle'
           - 'log_syslogd2_overridesetting_customfieldname'
           - 'log_syslogd2_overridesetting_logtemplates'
           - 'log_syslogd2_setting_customfieldname'
           - 'log_syslogd2_setting_logtemplates'
+          - 'log_syslogd3_filter_excludelist'
           - 'log_syslogd3_filter_freestyle'
           - 'log_syslogd3_overridefilter_freestyle'
           - 'log_syslogd3_overridesetting_customfieldname'
           - 'log_syslogd3_overridesetting_logtemplates'
           - 'log_syslogd3_setting_customfieldname'
           - 'log_syslogd3_setting_logtemplates'
+          - 'log_syslogd4_filter_excludelist'
           - 'log_syslogd4_filter_freestyle'
           - 'log_syslogd4_overridefilter_freestyle'
           - 'log_syslogd4_overridesetting_customfieldname'
           - 'log_syslogd4_overridesetting_logtemplates'
           - 'log_syslogd4_setting_customfieldname'
           - 'log_syslogd4_setting_logtemplates'
+          - 'log_syslogd_filter_excludelist'
           - 'log_syslogd_filter_freestyle'
+          - 'log_syslogd_overridefilter_excludelist'
           - 'log_syslogd_overridefilter_freestyle'
           - 'log_syslogd_overridesetting_customfieldname'
           - 'log_syslogd_overridesetting_logtemplates'
@@ -336,6 +354,7 @@ options:
           - 'log_threatweight_application'
           - 'log_threatweight_geolocation'
           - 'log_threatweight_web'
+          - 'log_webtrends_filter_excludelist'
           - 'log_webtrends_filter_freestyle'
           - 'nsx_profile'
           - 'nsxt_servicechain'
@@ -374,6 +393,7 @@ options:
           - 'router_bgp_neighborrange6'
           - 'router_bgp_network'
           - 'router_bgp_network6'
+          - 'router_bgp_rpkiserver'
           - 'router_communitylist'
           - 'router_communitylist_rule'
           - 'router_extcommunitylist'
@@ -386,6 +406,8 @@ options:
           - 'router_isis_summaryaddress6'
           - 'router_keychain'
           - 'router_keychain_key'
+          - 'router_largecommunitylist'
+          - 'router_largecommunitylist_rule'
           - 'router_multicast6_interface'
           - 'router_multicast6_pimsmglobal_rpaddress'
           - 'router_multicast6_pimsmglobalvrf_rpaddress'
@@ -443,6 +465,7 @@ options:
           - 'router_routemap_rule'
           - 'router_static'
           - 'router_static6'
+          - 'router_vrf'
           - 'sctpfilter_profile'
           - 'sctpfilter_profile_ppidfilters'
           - 'sshfilter_profile'
@@ -529,6 +552,8 @@ options:
           - 'system_admin_trusthosts'
           - 'system_affinityinterrupt'
           - 'system_affinitypacketredistribution'
+          - 'system_alarm_groups'
+          - 'system_alarm_groups_fwpolicyviolations'
           - 'system_alias'
           - 'system_apiuser'
           - 'system_apiuser_trusthost'
@@ -553,6 +578,10 @@ options:
           - 'system_csf_sharedobjects_objects_keys'
           - 'system_csf_trustedlist'
           - 'system_customlanguage'
+          - 'system_devicemonitormaclist'
+          - 'system_devicemonitormaclist_entries'
+          - 'system_devicestatusmonitor'
+          - 'system_devicestatusmonitor_filters'
           - 'system_deviceupgradeexemptions'
           - 'system_dhcp6_server'
           - 'system_dhcp6_server_iprange'
@@ -596,7 +625,10 @@ options:
           - 'system_interface_vrrp'
           - 'system_interface_vrrp_proxyarp'
           - 'system_interface_wifinetworks'
+          - 'system_ipam_pool'
+          - 'system_ipam_pool6'
           - 'system_ipam_pools'
+          - 'system_ipam_rule'
           - 'system_ipam_rules'
           - 'system_ipiptunnel'
           - 'system_ipsecaggregate'
@@ -606,6 +638,7 @@ options:
           - 'system_isfqueueprofile'
           - 'system_linkmonitor'
           - 'system_linkmonitor_serverlist'
+          - 'system_linksyncgroup'
           - 'system_lldp_networkpolicy'
           - 'system_ltemodem_dataplan'
           - 'system_mobiletunnel'
@@ -727,6 +760,16 @@ options:
           - 'videofilter_youtubekey'
           - 'virtualpatch_profile'
           - 'virtualpatch_profile_exemption'
+          - 'voicecontroller_managedvoice_autoattendant'
+          - 'voicecontroller_managedvoice_autoattendant_keyaction'
+          - 'voicecontroller_managedvoice_extensionringgroup'
+          - 'voicecontroller_managedvoice_extensionuser'
+          - 'voicecontroller_managedvoice_routerstatic'
+          - 'voicecontroller_managedvoice_soundfile'
+          - 'voicecontroller_managedvoice_systeminterface'
+          - 'voicecontroller_managedvoice_trunksippeer'
+          - 'voicecontroller_promptlanguage'
+          - 'voicecontroller_voiceprofile'
           - 'voip_profile'
           - 'vpn_certificate_ca'
           - 'vpn_certificate_crl'
@@ -994,7 +1037,8 @@ def main():
         'antivirus_profile': {
             'params': ['device', 'vdom', 'profile'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/antivirus/profile/{profile}'
+                '/pm/config/device/{device}/vdom/{vdom}/antivirus/profile/{profile}',
+                '/pm/config/device/{device}/global/antivirus/profile/{profile}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
@@ -1004,6 +1048,27 @@ def main():
                 '/pm/config/device/{device}/global/application/categories/{categories}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+        },
+        'application_classification': {
+            'params': ['device', 'vdom', 'classification'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/application/classification/{classification}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'application_classificationrule': {
+            'params': ['device', 'vdom', 'classification-rule'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/application/classification-rule/{classification-rule}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
+        'application_classificationscope': {
+            'params': ['device', 'vdom', 'classification-scope'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/application/classification-scope/{classification-scope}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
         },
         'application_custom': {
             'params': ['device', 'vdom', 'custom'],
@@ -1022,21 +1087,24 @@ def main():
         'application_list': {
             'params': ['device', 'vdom', 'list'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}'
+                '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}',
+                '/pm/config/device/{device}/global/application/list/{list}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'application_list_defaultnetworkservices': {
             'params': ['device', 'vdom', 'list', 'default-network-services'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}/default-network-services/{default-network-services}'
+                '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}/default-network-services/{default-network-services}',
+                '/pm/config/device/{device}/global/application/list/{list}/default-network-services/{default-network-services}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'application_list_entries': {
             'params': ['device', 'vdom', 'list', 'entries'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}/entries/{entries}'
+                '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}/entries/{entries}',
+                '/pm/config/device/{device}/global/application/list/{list}/entries/{entries}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
@@ -1265,35 +1333,40 @@ def main():
         'diameterfilter_profile': {
             'params': ['device', 'vdom', 'profile'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/diameter-filter/profile/{profile}'
+                '/pm/config/device/{device}/vdom/{vdom}/diameter-filter/profile/{profile}',
+                '/pm/config/device/{device}/global/diameter-filter/profile/{profile}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'dlp_datatype': {
             'params': ['device', 'vdom', 'data-type'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/data-type/{data-type}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/data-type/{data-type}',
+                '/pm/config/device/{device}/global/dlp/data-type/{data-type}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'dlp_dictionary': {
             'params': ['device', 'vdom', 'dictionary'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/dictionary/{dictionary}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/dictionary/{dictionary}',
+                '/pm/config/device/{device}/global/dlp/dictionary/{dictionary}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'dlp_dictionary_entries': {
             'params': ['device', 'vdom', 'dictionary', 'entries'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/dictionary/{dictionary}/entries/{entries}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/dictionary/{dictionary}/entries/{entries}',
+                '/pm/config/device/{device}/global/dlp/dictionary/{dictionary}/entries/{entries}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'dlp_exactdatamatch': {
             'params': ['device', 'vdom', 'exact-data-match'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/exact-data-match/{exact-data-match}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/exact-data-match/{exact-data-match}',
+                '/pm/config/device/{device}/global/dlp/exact-data-match/{exact-data-match}'
             ],
             'mkey': 'name', 'v_range': [['7.4.3', '7.4.6'], ['7.4.8', '7.6.2'], ['7.6.4', '']]
         },
@@ -1314,42 +1387,48 @@ def main():
         'dlp_label': {
             'params': ['device', 'vdom', 'label'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/label/{label}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/label/{label}',
+                '/pm/config/device/{device}/global/dlp/label/{label}'
             ],
             'mkey': 'name', 'v_range': [['7.6.4', '']]
         },
         'dlp_label_entries': {
             'params': ['device', 'vdom', 'label', 'entries'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/label/{label}/entries/{entries}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/label/{label}/entries/{entries}',
+                '/pm/config/device/{device}/global/dlp/label/{label}/entries/{entries}'
             ],
             'mkey': 'id', 'v_range': [['7.6.4', '']]
         },
         'dlp_profile': {
             'params': ['device', 'vdom', 'profile'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/profile/{profile}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/profile/{profile}',
+                '/pm/config/device/{device}/global/dlp/profile/{profile}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'dlp_profile_rule': {
             'params': ['device', 'vdom', 'profile', 'rule'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/profile/{profile}/rule/{rule}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/profile/{profile}/rule/{rule}',
+                '/pm/config/device/{device}/global/dlp/profile/{profile}/rule/{rule}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'dlp_sensor': {
             'params': ['device', 'vdom', 'sensor'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/sensor/{sensor}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/sensor/{sensor}',
+                '/pm/config/device/{device}/global/dlp/sensor/{sensor}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'dlp_sensor_entries': {
             'params': ['device', 'vdom', 'sensor', 'entries'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/dlp/sensor/{sensor}/entries/{entries}'
+                '/pm/config/device/{device}/vdom/{vdom}/dlp/sensor/{sensor}/entries/{entries}',
+                '/pm/config/device/{device}/global/dlp/sensor/{sensor}/entries/{entries}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
@@ -1539,14 +1618,16 @@ def main():
         'filefilter_profile': {
             'params': ['device', 'vdom', 'profile'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/file-filter/profile/{profile}'
+                '/pm/config/device/{device}/vdom/{vdom}/file-filter/profile/{profile}',
+                '/pm/config/device/{device}/global/file-filter/profile/{profile}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'filefilter_profile_rules': {
             'params': ['device', 'vdom', 'profile', 'rules'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/file-filter/profile/{profile}/rules/{rules}'
+                '/pm/config/device/{device}/vdom/{vdom}/file-filter/profile/{profile}/rules/{rules}',
+                '/pm/config/device/{device}/global/file-filter/profile/{profile}/rules/{rules}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
@@ -2244,14 +2325,16 @@ def main():
         'firewall_ssh_localca': {
             'params': ['device', 'vdom', 'local-ca'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/firewall/ssh/local-ca/{local-ca}'
+                '/pm/config/device/{device}/vdom/{vdom}/firewall/ssh/local-ca/{local-ca}',
+                '/pm/config/device/{device}/global/firewall/ssh/local-ca/{local-ca}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'firewall_ssh_localkey': {
             'params': ['device', 'vdom', 'local-key'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/firewall/ssh/local-key/{local-key}'
+                '/pm/config/device/{device}/vdom/{vdom}/firewall/ssh/local-key/{local-key}',
+                '/pm/config/device/{device}/global/firewall/ssh/local-key/{local-key}'
             ],
             'mkey': 'name', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
@@ -2356,7 +2439,8 @@ def main():
         'firewall_wildcardfqdn_custom': {
             'params': ['device', 'vdom', 'custom'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/firewall/wildcard-fqdn/custom/{custom}'
+                '/pm/config/device/{device}/vdom/{vdom}/firewall/wildcard-fqdn/custom/{custom}',
+                '/pm/config/device/{device}/global/firewall/wildcard-fqdn/custom/{custom}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
@@ -2394,6 +2478,13 @@ def main():
                 '/pm/config/device/{device}/vdom/{vdom}/gtp/rat-timeout-profile/{rat-timeout-profile}'
             ],
             'mkey': 'name', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '7.4.6'], ['7.4.8', '']]
+        },
+        'guinotifications_eventalerts': {
+            'params': ['device', 'event-alerts'],
+            'urls': [
+                '/pm/config/device/{device}/global/gui-notifications/event-alerts/{event-alerts}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
         },
         'icap_localserver_icapservice': {
             'params': ['device', 'vdom', 'local-server', 'icap-service'],
@@ -2461,21 +2552,24 @@ def main():
         'ips_sensor': {
             'params': ['device', 'vdom', 'sensor'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/ips/sensor/{sensor}'
+                '/pm/config/device/{device}/vdom/{vdom}/ips/sensor/{sensor}',
+                '/pm/config/device/{device}/global/ips/sensor/{sensor}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'ips_sensor_entries': {
             'params': ['device', 'vdom', 'sensor', 'entries'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/ips/sensor/{sensor}/entries/{entries}'
+                '/pm/config/device/{device}/vdom/{vdom}/ips/sensor/{sensor}/entries/{entries}',
+                '/pm/config/device/{device}/global/ips/sensor/{sensor}/entries/{entries}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'ips_sensor_entries_exemptip': {
             'params': ['device', 'vdom', 'sensor', 'entries', 'exempt-ip'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/ips/sensor/{sensor}/entries/{entries}/exempt-ip/{exempt-ip}'
+                '/pm/config/device/{device}/vdom/{vdom}/ips/sensor/{sensor}/entries/{entries}/exempt-ip/{exempt-ip}',
+                '/pm/config/device/{device}/global/ips/sensor/{sensor}/entries/{entries}/exempt-ip/{exempt-ip}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
@@ -2563,12 +2657,26 @@ def main():
             ],
             'mkey': 'name', 'v_range': [['8.0.0', '']]
         },
+        'log_disk_filter_excludelist': {
+            'params': ['device', 'vdom', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/log/disk/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'log_disk_filter_freestyle': {
             'params': ['device', 'vdom', 'free-style'],
             'urls': [
                 '/pm/config/device/{device}/vdom/{vdom}/log/disk/filter/free-style/{free-style}'
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
+        },
+        'log_fortianalyzer2_filter_excludelist': {
+            'params': ['device', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/global/log/fortianalyzer2/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
         },
         'log_fortianalyzer2_filter_freestyle': {
             'params': ['device', 'free-style'],
@@ -2584,6 +2692,13 @@ def main():
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
+        'log_fortianalyzer3_filter_excludelist': {
+            'params': ['device', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/global/log/fortianalyzer3/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'log_fortianalyzer3_filter_freestyle': {
             'params': ['device', 'free-style'],
             'urls': [
@@ -2598,12 +2713,26 @@ def main():
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
+        'log_fortianalyzer_filter_excludelist': {
+            'params': ['device', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/global/log/fortianalyzer/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'log_fortianalyzer_filter_freestyle': {
             'params': ['device', 'free-style'],
             'urls': [
                 '/pm/config/device/{device}/global/log/fortianalyzer/filter/free-style/{free-style}'
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
+        },
+        'log_fortianalyzer_overridefilter_excludelist': {
+            'params': ['device', 'vdom', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/log/fortianalyzer/override-filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
         },
         'log_fortianalyzer_overridefilter_freestyle': {
             'params': ['device', 'vdom', 'free-style'],
@@ -2626,12 +2755,26 @@ def main():
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
+        'log_fortiguard_filter_excludelist': {
+            'params': ['device', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/global/log/fortiguard/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'log_fortiguard_filter_freestyle': {
             'params': ['device', 'free-style'],
             'urls': [
                 '/pm/config/device/{device}/global/log/fortiguard/filter/free-style/{free-style}'
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
+        },
+        'log_fortiguard_overridefilter_excludelist': {
+            'params': ['device', 'vdom', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/log/fortiguard/override-filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
         },
         'log_fortiguard_overridefilter_freestyle': {
             'params': ['device', 'vdom', 'free-style'],
@@ -2640,6 +2783,13 @@ def main():
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
+        'log_memory_filter_excludelist': {
+            'params': ['device', 'vdom', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/log/memory/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'log_memory_filter_freestyle': {
             'params': ['device', 'vdom', 'free-style'],
             'urls': [
@@ -2647,12 +2797,26 @@ def main():
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
+        'log_nulldevice_filter_excludelist': {
+            'params': ['device', 'vdom', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/log/null-device/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'log_nulldevice_filter_freestyle': {
             'params': ['device', 'vdom', 'free-style'],
             'urls': [
                 '/pm/config/device/{device}/vdom/{vdom}/log/null-device/filter/free-style/{free-style}'
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
+        },
+        'log_syslogd2_filter_excludelist': {
+            'params': ['device', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/global/log/syslogd2/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
         },
         'log_syslogd2_filter_freestyle': {
             'params': ['device', 'free-style'],
@@ -2696,6 +2860,13 @@ def main():
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
+        'log_syslogd3_filter_excludelist': {
+            'params': ['device', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/global/log/syslogd3/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'log_syslogd3_filter_freestyle': {
             'params': ['device', 'free-style'],
             'urls': [
@@ -2737,6 +2908,13 @@ def main():
                 '/pm/config/device/{device}/global/log/syslogd3/setting/log-templates/{log-templates}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+        },
+        'log_syslogd4_filter_excludelist': {
+            'params': ['device', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/global/log/syslogd4/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
         },
         'log_syslogd4_filter_freestyle': {
             'params': ['device', 'free-style'],
@@ -2780,12 +2958,26 @@ def main():
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
+        'log_syslogd_filter_excludelist': {
+            'params': ['device', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/global/log/syslogd/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'log_syslogd_filter_freestyle': {
             'params': ['device', 'free-style'],
             'urls': [
                 '/pm/config/device/{device}/global/log/syslogd/filter/free-style/{free-style}'
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
+        },
+        'log_syslogd_overridefilter_excludelist': {
+            'params': ['device', 'vdom', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/log/syslogd/override-filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
         },
         'log_syslogd_overridefilter_freestyle': {
             'params': ['device', 'vdom', 'free-style'],
@@ -2842,6 +3034,13 @@ def main():
                 '/pm/config/device/{device}/vdom/{vdom}/log/threat-weight/web/{web}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+        },
+        'log_webtrends_filter_excludelist': {
+            'params': ['device', 'exclude-list'],
+            'urls': [
+                '/pm/config/device/{device}/global/log/webtrends/filter/exclude-list/{exclude-list}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
         },
         'log_webtrends_filter_freestyle': {
             'params': ['device', 'free-style'],
@@ -3109,6 +3308,13 @@ def main():
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
+        'router_bgp_rpkiserver': {
+            'params': ['device', 'vdom', 'rpki-server'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/router/bgp/rpki-server/{rpki-server}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
         'router_communitylist': {
             'params': ['device', 'vdom', 'community-list'],
             'urls': [
@@ -3192,6 +3398,20 @@ def main():
                 '/pm/config/device/{device}/vdom/{vdom}/router/key-chain/{key-chain}/key/{key}'
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
+        },
+        'router_largecommunitylist': {
+            'params': ['device', 'vdom', 'largecommunity-list'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/router/largecommunity-list/{largecommunity-list}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'router_largecommunitylist_rule': {
+            'params': ['device', 'vdom', 'largecommunity-list', 'rule'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/router/largecommunity-list/{largecommunity-list}/rule/{rule}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
         },
         'router_multicast6_interface': {
             'params': ['device', 'vdom', 'interface'],
@@ -3592,17 +3812,26 @@ def main():
             ],
             'mkey': 'seq_num', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
+        'router_vrf': {
+            'params': ['device', 'vdom', 'vrf'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/router/vrf/{vrf}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'sctpfilter_profile': {
             'params': ['device', 'vdom', 'profile'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/sctp-filter/profile/{profile}'
+                '/pm/config/device/{device}/vdom/{vdom}/sctp-filter/profile/{profile}',
+                '/pm/config/device/{device}/global/sctp-filter/profile/{profile}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'sctpfilter_profile_ppidfilters': {
             'params': ['device', 'vdom', 'profile', 'ppid-filters'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/sctp-filter/profile/{profile}/ppid-filters/{ppid-filters}'
+                '/pm/config/device/{device}/vdom/{vdom}/sctp-filter/profile/{profile}/ppid-filters/{ppid-filters}',
+                '/pm/config/device/{device}/global/sctp-filter/profile/{profile}/ppid-filters/{ppid-filters}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
@@ -4110,23 +4339,26 @@ def main():
             'mkey': 'name', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
         'switchcontroller_trafficsniffer_targetip': {
-            'params': ['device', 'vdom', 'target-ip'],
+            'params': ['device', 'vdom', 'traffic-sniffer', 'target-ip'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/target-ip/{target-ip}'
+                '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/target-ip/{target-ip}',
+                '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/{traffic-sniffer}/target-ip/{target-ip}'
             ],
             'mkey': 'ip', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
         'switchcontroller_trafficsniffer_targetmac': {
-            'params': ['device', 'vdom', 'target-mac'],
+            'params': ['device', 'vdom', 'traffic-sniffer', 'target-mac'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/target-mac/{target-mac}'
+                '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/target-mac/{target-mac}',
+                '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/{traffic-sniffer}/target-mac/{target-mac}'
             ],
             'mkey': 'mac', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
         'switchcontroller_trafficsniffer_targetport': {
-            'params': ['device', 'vdom', 'target-port'],
+            'params': ['device', 'vdom', 'traffic-sniffer', 'target-port'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/target-port/{target-port}'
+                '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/target-port/{target-port}',
+                '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/{traffic-sniffer}/target-port/{target-port}'
             ],
             'mkey': 'switch_id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
@@ -4199,6 +4431,20 @@ def main():
                 '/pm/config/device/{device}/global/system/affinity-packet-redistribution/{affinity-packet-redistribution}'
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
+        },
+        'system_alarm_groups': {
+            'params': ['device', 'vdom', 'groups'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/alarm/groups/{groups}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
+        'system_alarm_groups_fwpolicyviolations': {
+            'params': ['device', 'vdom', 'groups', 'fw-policy-violations'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/alarm/groups/{groups}/fw-policy-violations/{fw-policy-violations}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
         },
         'system_alias': {
             'params': ['device', 'alias'],
@@ -4368,6 +4614,34 @@ def main():
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
+        'system_devicemonitormaclist': {
+            'params': ['device', 'vdom', 'device-monitor-maclist'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/device-monitor-maclist/{device-monitor-maclist}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'system_devicemonitormaclist_entries': {
+            'params': ['device', 'vdom', 'device-monitor-maclist', 'entries'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/device-monitor-maclist/{device-monitor-maclist}/entries/{entries}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
+        'system_devicestatusmonitor': {
+            'params': ['device', 'vdom', 'device-status-monitor'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/device-status-monitor/{device-status-monitor}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'system_devicestatusmonitor_filters': {
+            'params': ['device', 'vdom', 'device-status-monitor', 'filters'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/system/device-status-monitor/{device-status-monitor}/filters/{filters}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
         'system_deviceupgradeexemptions': {
             'params': ['device', 'device-upgrade-exemptions'],
             'urls': [
@@ -4514,7 +4788,7 @@ def main():
                 '/pm/config/device/{device}/global/system/external-resource/{external-resource}',
                 '/pm/config/device/{device}/vdom/{vdom}/system/external-resource/{external-resource}'
             ],
-            'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']]
+            'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']]
         },
         'system_fabricvpn_advertisedsubnets': {
             'params': ['device', 'advertised-subnets'],
@@ -4670,12 +4944,33 @@ def main():
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
+        'system_ipam_pool': {
+            'params': ['device', 'pool'],
+            'urls': [
+                '/pm/config/device/{device}/global/system/ipam/pool/{pool}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'system_ipam_pool6': {
+            'params': ['device', 'pool6'],
+            'urls': [
+                '/pm/config/device/{device}/global/system/ipam/pool6/{pool6}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
         'system_ipam_pools': {
             'params': ['device', 'pools'],
             'urls': [
                 '/pm/config/device/{device}/global/system/ipam/pools/{pools}'
             ],
             'mkey': 'name', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
+        },
+        'system_ipam_rule': {
+            'params': ['device', 'rule'],
+            'urls': [
+                '/pm/config/device/{device}/global/system/ipam/rule/{rule}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
         },
         'system_ipam_rules': {
             'params': ['device', 'rules'],
@@ -4739,6 +5034,13 @@ def main():
                 '/pm/config/device/{device}/vdom/{vdom}/system/link-monitor/{link-monitor}/server-list/{server-list}'
             ],
             'mkey': 'id', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
+        },
+        'system_linksyncgroup': {
+            'params': ['device', 'link-sync-group'],
+            'urls': [
+                '/pm/config/device/{device}/global/system/link-sync-group/{link-sync-group}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
         },
         'system_lldp_networkpolicy': {
             'params': ['device', 'vdom', 'network-policy'],
@@ -4890,21 +5192,24 @@ def main():
         'system_replacemsggroup': {
             'params': ['device', 'vdom', 'replacemsg-group'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/system/replacemsg-group/{replacemsg-group}'
+                '/pm/config/device/{device}/vdom/{vdom}/system/replacemsg-group/{replacemsg-group}',
+                '/pm/config/device/{device}/global/system/replacemsg-group/{replacemsg-group}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'system_replacemsggroup_alertmail': {
             'params': ['device', 'vdom', 'replacemsg-group', 'alertmail'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/system/replacemsg-group/{replacemsg-group}/alertmail/{alertmail}'
+                '/pm/config/device/{device}/vdom/{vdom}/system/replacemsg-group/{replacemsg-group}/alertmail/{alertmail}',
+                '/pm/config/device/{device}/global/system/replacemsg-group/{replacemsg-group}/alertmail/{alertmail}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'system_replacemsggroup_nacquar': {
             'params': ['device', 'vdom', 'replacemsg-group', 'nac-quar'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/system/replacemsg-group/{replacemsg-group}/nac-quar/{nac-quar}'
+                '/pm/config/device/{device}/vdom/{vdom}/system/replacemsg-group/{replacemsg-group}/nac-quar/{nac-quar}',
+                '/pm/config/device/{device}/global/system/replacemsg-group/{replacemsg-group}/nac-quar/{nac-quar}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
@@ -5577,16 +5882,89 @@ def main():
         'virtualpatch_profile': {
             'params': ['device', 'vdom', 'profile'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/virtual-patch/profile/{profile}'
+                '/pm/config/device/{device}/vdom/{vdom}/virtual-patch/profile/{profile}',
+                '/pm/config/device/{device}/global/virtual-patch/profile/{profile}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'virtualpatch_profile_exemption': {
             'params': ['device', 'vdom', 'profile', 'exemption'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/virtual-patch/profile/{profile}/exemption/{exemption}'
+                '/pm/config/device/{device}/vdom/{vdom}/virtual-patch/profile/{profile}/exemption/{exemption}',
+                '/pm/config/device/{device}/global/virtual-patch/profile/{profile}/exemption/{exemption}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
+        },
+        'voicecontroller_managedvoice_autoattendant': {
+            'params': ['device', 'vdom', 'managed-voice', 'auto-attendant'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/managed-voice/{managed-voice}/auto-attendant/{auto-attendant}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'voicecontroller_managedvoice_autoattendant_keyaction': {
+            'params': ['device', 'vdom', 'managed-voice', 'auto-attendant', 'key-action'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/managed-voice/{managed-voice}/auto-attendant/{auto-attendant}/key-action/{key-action'
+                '}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'voicecontroller_managedvoice_extensionringgroup': {
+            'params': ['device', 'vdom', 'managed-voice', 'extension-ring-group'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/managed-voice/{managed-voice}/extension-ring-group/{extension-ring-group}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'voicecontroller_managedvoice_extensionuser': {
+            'params': ['device', 'vdom', 'managed-voice', 'extension-user'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/managed-voice/{managed-voice}/extension-user/{extension-user}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'voicecontroller_managedvoice_routerstatic': {
+            'params': ['device', 'vdom', 'managed-voice', 'router-static'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/managed-voice/{managed-voice}/router-static/{router-static}'
+            ],
+            'mkey': 'id', 'v_range': [['8.0.1', '']]
+        },
+        'voicecontroller_managedvoice_soundfile': {
+            'params': ['device', 'vdom', 'managed-voice', 'sound-file'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/managed-voice/{managed-voice}/sound-file/{sound-file}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'voicecontroller_managedvoice_systeminterface': {
+            'params': ['device', 'vdom', 'managed-voice', 'system-interface'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/managed-voice/{managed-voice}/system-interface/{system-interface}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'voicecontroller_managedvoice_trunksippeer': {
+            'params': ['device', 'vdom', 'managed-voice', 'trunk-sip-peer'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/managed-voice/{managed-voice}/trunk-sip-peer/{trunk-sip-peer}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'voicecontroller_promptlanguage': {
+            'params': ['device', 'vdom', 'prompt-language'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/prompt-language/{prompt-language}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
+        },
+        'voicecontroller_voiceprofile': {
+            'params': ['device', 'vdom', 'voice-profile'],
+            'urls': [
+                '/pm/config/device/{device}/vdom/{vdom}/voice-controller/voice-profile/{voice-profile}'
+            ],
+            'mkey': 'name', 'v_range': [['8.0.1', '']]
         },
         'voip_profile': {
             'params': ['device', 'vdom', 'profile'],
@@ -6086,42 +6464,48 @@ def main():
         'webfilter_profile': {
             'params': ['device', 'vdom', 'profile'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}'
+                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}',
+                '/pm/config/device/{device}/global/webfilter/profile/{profile}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'webfilter_profile_antiphish_inspectionentries': {
             'params': ['device', 'vdom', 'profile', 'inspection-entries'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/antiphish/inspection-entries/{inspection-entries}'
+                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/antiphish/inspection-entries/{inspection-entries}',
+                '/pm/config/device/{device}/global/webfilter/profile/{profile}/antiphish/inspection-entries/{inspection-entries}'
             ],
             'mkey': 'name', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'webfilter_profile_ftgdwf_filters': {
             'params': ['device', 'vdom', 'profile', 'filters'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/ftgd-wf/filters/{filters}'
+                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/ftgd-wf/filters/{filters}',
+                '/pm/config/device/{device}/global/webfilter/profile/{profile}/ftgd-wf/filters/{filters}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'webfilter_profile_ftgdwf_quota': {
             'params': ['device', 'vdom', 'profile', 'quota'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/ftgd-wf/quota/{quota}'
+                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/ftgd-wf/quota/{quota}',
+                '/pm/config/device/{device}/global/webfilter/profile/{profile}/ftgd-wf/quota/{quota}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'webfilter_profile_ftgdwf_risk': {
             'params': ['device', 'vdom', 'profile', 'risk'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/ftgd-wf/risk/{risk}'
+                '/pm/config/device/{device}/vdom/{vdom}/webfilter/profile/{profile}/ftgd-wf/risk/{risk}',
+                '/pm/config/device/{device}/global/webfilter/profile/{profile}/ftgd-wf/risk/{risk}'
             ],
             'mkey': 'id', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']]
         },
         'webfilter_searchengine': {
             'params': ['device', 'vdom', 'search-engine'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/webfilter/search-engine/{search-engine}'
+                '/pm/config/device/{device}/vdom/{vdom}/webfilter/search-engine/{search-engine}',
+                '/pm/config/device/{device}/global/webfilter/search-engine/{search-engine}'
             ],
             'mkey': 'name', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },
@@ -6671,7 +7055,8 @@ def main():
         'wireless_utmprofile': {
             'params': ['device', 'vdom', 'utm-profile'],
             'urls': [
-                '/pm/config/device/{device}/vdom/{vdom}/wireless-controller/utm-profile/{utm-profile}'
+                '/pm/config/device/{device}/vdom/{vdom}/wireless-controller/utm-profile/{utm-profile}',
+                '/pm/config/device/{device}/global/wireless-controller/utm-profile/{utm-profile}'
             ],
             'mkey': 'name', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']]
         },

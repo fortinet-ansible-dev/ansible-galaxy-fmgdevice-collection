@@ -1383,6 +1383,29 @@ options:
             type: str
             description: Enable/disable RADIUS authentication survivability
             choices: ['disable', 'enable']
+          captive_portal_api_server:
+            aliases: ['captive-portal-api-server']
+            type: str
+            description: Enable/disable captive portal API server.
+            choices: ['disable', 'enable']
+          l3_intra_roaming:
+            aliases: ['l3-intra-roaming']
+            type: str
+            description: Enable/disable layer 3 intra-controller roaming
+            choices: ['disable', 'enable']
+          owe_gcmp_support:
+            aliases: ['owe-gcmp-support']
+            type: str
+            description: OWE GCMP-256 support.
+            choices: ['AES-GCMP256', 'GCMP-256']
+          user_lockout_duration:
+            aliases: ['user-lockout-duration']
+            type: int
+            description: Time in seconds that a user account is locked out after reaching the user-lockout-threshold for repeated failed login attempts
+          user_lockout_threshold:
+            aliases: ['user-lockout-threshold']
+            type: int
+            description: Number of failed login attempts before a user account is locked out for the user-lockout-duration
       eap_reauth:
         aliases: ['eap-reauth']
         type: str
@@ -2041,6 +2064,13 @@ options:
             type: list
             elements: str
             description: WTP group name.
+          network:
+            type: str
+            description: Static Subnetwork.
+          rrobin:
+            type: str
+            description: Enable/disable round robin
+            choices: ['disable', 'enable']
       vlan_pooling:
         aliases: ['vlan-pooling']
         type: str
@@ -2292,6 +2322,29 @@ options:
         type: str
         description: Enable/disable RADIUS authentication survivability
         choices: ['disable', 'enable']
+      captive_portal_api_server:
+        aliases: ['captive-portal-api-server']
+        type: str
+        description: Enable/disable captive portal API server.
+        choices: ['disable', 'enable']
+      l3_intra_roaming:
+        aliases: ['l3-intra-roaming']
+        type: str
+        description: Enable/disable layer 3 intra-controller roaming
+        choices: ['disable', 'enable']
+      owe_gcmp_support:
+        aliases: ['owe-gcmp-support']
+        type: str
+        description: OWE GCMP-256 support.
+        choices: ['AES-GCMP256', 'GCMP-256']
+      user_lockout_duration:
+        aliases: ['user-lockout-duration']
+        type: int
+        description: Time in seconds that a user account is locked out after reaching the user-lockout-threshold for repeated failed login attempts
+      user_lockout_threshold:
+        aliases: ['user-lockout-threshold']
+        type: int
+        description: Number of failed login attempts before a user account is locked out for the user-lockout-duration
 '''
 
 EXAMPLES = '''
@@ -2627,6 +2680,11 @@ EXAMPLES = '''
           #     captive_portal_dynamic_redirect_url: <value in [disable, enable]>
           #     radius_auth_surviv_intv: <integer>
           #     radius_auth_survivability: <value in [disable, enable]>
+          #     captive_portal_api_server: <value in [disable, enable]>
+          #     l3_intra_roaming: <value in [disable, enable]>
+          #     owe_gcmp_support: <value in [AES-GCMP256, GCMP-256]>
+          #     user_lockout_duration: <integer>
+          #     user_lockout_threshold: <integer>
           # eap_reauth: <value in [disable, enable]>
           # eap_reauth_intv: <integer>
           # eapol_key_retries: <value in [disable, enable]>
@@ -2776,6 +2834,8 @@ EXAMPLES = '''
           #   - _wtp_group: <string>
           #     id: <integer>
           #     wtp_group: <list or string>
+          #     network: <string>
+          #     rrobin: <value in [disable, enable]>
           # vlan_pooling: <value in [wtp-group, round-robin, hash, ...]>
           # vlanid: <integer>
           # voice_enterprise: <value in [disable, enable]>
@@ -2840,6 +2900,11 @@ EXAMPLES = '''
           # captive_portal_dynamic_redirect_url: <value in [disable, enable]>
           # radius_auth_surviv_intv: <integer>
           # radius_auth_survivability: <value in [disable, enable]>
+          # captive_portal_api_server: <value in [disable, enable]>
+          # l3_intra_roaming: <value in [disable, enable]>
+          # owe_gcmp_support: <value in [AES-GCMP256, GCMP-256]>
+          # user_lockout_duration: <integer>
+          # user_lockout_threshold: <integer>
 '''
 
 RETURN = '''
@@ -3019,7 +3084,7 @@ def main():
                             'choices': ['disable', 'enable'],
                             'type': 'str'
                         },
-                        '_is_factory_setting': {'v_range': [['7.4.3', '']], 'choices': ['disable', 'enable', 'ext'], 'type': 'str'},
+                        '_is_factory_setting': {'v_range': [['7.4.3', '8.0.0']], 'choices': ['disable', 'enable', 'ext'], 'type': 'str'},
                         '_scope': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
                             'type': 'list',
@@ -3030,7 +3095,7 @@ def main():
                             'elements': 'dict'
                         },
                         'access-control-list': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
-                        'acct-interim-interval': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
+                        'acct-interim-interval': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'int'},
                         'additional-akms': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
                             'type': 'list',
@@ -3076,21 +3141,21 @@ def main():
                         'captive-portal-auth-timeout': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
                         'captive-portal-fw-accounting': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'captive-portal-macauth-radius-secret': {
-                            'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
+                            'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']],
                             'no_log': True,
                             'type': 'list',
                             'elements': 'str'
                         },
-                        'captive-portal-macauth-radius-server': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
+                        'captive-portal-macauth-radius-server': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'str'},
                         'captive-portal-radius-secret': {
-                            'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
+                            'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']],
                             'no_log': True,
                             'type': 'list',
                             'elements': 'str'
                         },
-                        'captive-portal-radius-server': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'captive-portal-session-timeout-interval': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
-                        'client-count': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
+                        'captive-portal-radius-server': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'str'},
+                        'captive-portal-session-timeout-interval': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'int'},
+                        'client-count': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'int'},
                         'dhcp-address-enforcement': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'dhcp-lease-time': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
                         'dhcp-option43-insertion': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
@@ -3154,7 +3219,7 @@ def main():
                         'local-standalone-dns': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'local-standalone-dns-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                         'local-standalone-nat': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'local-switching': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'local-switching': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'mac-auth-bypass': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'mac-called-station-delimiter': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
@@ -3189,8 +3254,8 @@ def main():
                         },
                         'me-disable-thresh': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
                         'mesh-backhaul': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'mpsk': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'mpsk-concurrent-clients': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
+                        'mpsk': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'mpsk-concurrent-clients': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'int'},
                         'mpsk-profile': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                         'mu-mimo': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'multicast-enhance': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
@@ -3368,7 +3433,7 @@ def main():
                         'utm-log': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'utm-profile': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                         'utm-status': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'vdom': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
+                        'vdom': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'list', 'elements': 'str'},
                         'vlan-auto': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'vlan-pooling': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
@@ -3427,7 +3492,12 @@ def main():
                         'dhcp-option82-delimiter': {'v_range': [['7.6.7', '']], 'type': 'str'},
                         'captive-portal-dynamic-redirect-url': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'radius-auth-surviv-intv': {'v_range': [['8.0.0', '']], 'type': 'int'},
-                        'radius-auth-survivability': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                        'radius-auth-survivability': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'captive-portal-api-server': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'l3-intra-roaming': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'owe-gcmp-support': {'v_range': [['8.0.1', '']], 'choices': ['AES-GCMP256', 'GCMP-256'], 'type': 'str'},
+                        'user-lockout-duration': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                        'user-lockout-threshold': {'v_range': [['8.0.1', '']], 'type': 'int'}
                     },
                     'elements': 'dict'
                 },
@@ -3669,7 +3739,9 @@ def main():
                     'options': {
                         '_wtp-group': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
-                        'wtp-group': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'}
+                        'wtp-group': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
+                        'network': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                        'rrobin': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
                     },
                     'elements': 'dict'
                 },
@@ -3804,7 +3876,12 @@ def main():
                 'dhcp-option82-delimiter': {'v_range': [['7.6.7', '']], 'type': 'str'},
                 'captive-portal-dynamic-redirect-url': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'radius-auth-surviv-intv': {'v_range': [['8.0.0', '']], 'type': 'int'},
-                'radius-auth-survivability': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'radius-auth-survivability': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'captive-portal-api-server': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'l3-intra-roaming': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'owe-gcmp-support': {'v_range': [['8.0.1', '']], 'choices': ['AES-GCMP256', 'GCMP-256'], 'type': 'str'},
+                'user-lockout-duration': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                'user-lockout-threshold': {'v_range': [['8.0.1', '']], 'type': 'int'}
             }
         }
     }

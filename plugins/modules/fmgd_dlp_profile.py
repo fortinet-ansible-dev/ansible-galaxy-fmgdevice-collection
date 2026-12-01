@@ -268,7 +268,8 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/dlp/profile'
+        '/pm/config/device/{device}/vdom/{vdom}/dlp/profile',
+        '/pm/config/device/{device}/global/dlp/profile'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},

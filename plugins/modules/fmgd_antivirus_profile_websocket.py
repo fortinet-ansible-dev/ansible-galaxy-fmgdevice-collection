@@ -161,7 +161,8 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/antivirus/profile/{profile}/websocket'
+        '/pm/config/device/{device}/vdom/{vdom}/antivirus/profile/{profile}/websocket',
+        '/pm/config/device/{device}/global/antivirus/profile/{profile}/websocket'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},

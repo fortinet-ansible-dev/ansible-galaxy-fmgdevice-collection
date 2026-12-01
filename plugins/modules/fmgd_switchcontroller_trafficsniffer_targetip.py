@@ -26,6 +26,12 @@ options:
     description: The parameter (vdom) in requested url.
     type: str
     required: true
+  traffic-sniffer:
+    description: Deprecated, please use "traffic_sniffer"
+    type: str
+  traffic_sniffer:
+    description: The parameter (traffic-sniffer) in requested url.
+    type: str
   switchcontroller_trafficsniffer_targetip:
     description: The top level parameters set.
     required: false
@@ -59,6 +65,7 @@ EXAMPLES = '''
         # workspace_locking_adom: <global or your adom name>
         device: <your own value>
         vdom: <your own value>
+        traffic_sniffer: <your own value>
         state: present # <value in [present, absent]>
         switchcontroller_trafficsniffer_targetip:
           ip: "your value" # Required variable, string
@@ -114,11 +121,14 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/target-ip'
+        '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/target-ip',
+        '/pm/config/device/{device}/vdom/{vdom}/switch-controller/traffic-sniffer/{traffic-sniffer}/target-ip'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},
         'vdom': {'required': True, 'type': 'str'},
+        'traffic-sniffer': {'type': 'str', 'api_name': 'traffic_sniffer'},
+        'traffic_sniffer': {'type': 'str'},
         'switchcontroller_trafficsniffer_targetip': {
             'type': 'dict', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
             'options': {

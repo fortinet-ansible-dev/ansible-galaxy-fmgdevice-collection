@@ -373,6 +373,16 @@ options:
         type: str
         description: Use predefined themes or custom themes.
         choices: ['predefined', 'custom']
+      gui_custom_table_menu_style:
+        aliases: ['gui-custom-table-menu-style']
+        type: str
+        description: Table menu style that overrides the global setting for this admin.
+        choices: ['inline', 'bottom', 'top']
+      gui_table_menu_style_type:
+        aliases: ['gui-table-menu-style-type']
+        type: str
+        description: Use the global table menu style or a custom table menu style.
+        choices: ['custom', 'inherit']
 '''
 
 EXAMPLES = '''
@@ -466,6 +476,8 @@ EXAMPLES = '''
           # gui_custom_theme: <list or string>
           # gui_theme: <value in [melongene, mariner, neutrino, ...]>
           # gui_theme_type: <value in [predefined, custom]>
+          # gui_custom_table_menu_style: <value in [inline, bottom, top]>
+          # gui_table_menu_style_type: <value in [custom, inherit]>
 '''
 
 RETURN = '''
@@ -645,7 +657,9 @@ def main():
                     ],
                     'type': 'str'
                 },
-                'gui-theme-type': {'v_range': [['8.0.0', '']], 'choices': ['predefined', 'custom'], 'type': 'str'}
+                'gui-theme-type': {'v_range': [['8.0.0', '']], 'choices': ['predefined', 'custom'], 'type': 'str'},
+                'gui-custom-table-menu-style': {'v_range': [['8.0.1', '']], 'choices': ['inline', 'bottom', 'top'], 'type': 'str'},
+                'gui-table-menu-style-type': {'v_range': [['8.0.1', '']], 'choices': ['custom', 'inherit'], 'type': 'str'}
             }
         }
     }

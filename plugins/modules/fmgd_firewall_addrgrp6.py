@@ -331,7 +331,7 @@ def main():
                     'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                     'type': 'list',
                     'options': {
-                        '_image-base64': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        '_image-base64': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         '_scope': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                             'type': 'list',
@@ -346,11 +346,11 @@ def main():
                         'exclude': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'exclude-member': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                         'fabric-object': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'global-object': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
+                        'global-object': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
                         'member': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
-                        'tags': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
+                        'tags': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'list', 'elements': 'str'},
                         'uuid': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'visibility': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'visibility': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'category': {'v_range': [['8.0.0', '']], 'choices': ['default', 'ztna-ems-tag'], 'type': 'str'},
                         'custom-tags': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
                         'display-with': {'v_range': [['8.0.0', '']], 'choices': ['all-tags', 'first-tag-only', 'icon-and-color'], 'type': 'str'},

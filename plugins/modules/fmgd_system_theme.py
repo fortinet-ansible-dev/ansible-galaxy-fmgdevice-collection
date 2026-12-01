@@ -96,6 +96,14 @@ options:
         description: Theme template that will be used in place of the base theme.
         choices: ['melongene', 'mariner', 'neutrino', 'jade', 'graphite', 'dark-matter', 'onyx',
                   'eclipse', 'retro', 'jet-stream', 'security-fabric', 'none']
+      scope:
+        type: str
+        description: Configure the scope of access for the theme; global or specific VDOM
+        choices: ['global', 'vdom']
+      vdom:
+        type: list
+        elements: str
+        description: Configure the list of virtual domain
 '''
 
 EXAMPLES = '''
@@ -125,6 +133,8 @@ EXAMPLES = '''
           # selected_color: <string>
           # table_style: <value in [fill, float]>
           # theme_template: <value in [melongene, mariner, neutrino, ...]>
+          # scope: <value in [global, vdom]>
+          # vdom: <list or string>
 '''
 
 RETURN = '''
@@ -202,7 +212,9 @@ def main():
                         'security-fabric', 'none'
                     ],
                     'type': 'str'
-                }
+                },
+                'scope': {'v_range': [['8.0.1', '']], 'choices': ['global', 'vdom'], 'type': 'str'},
+                'vdom': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
             }
         }
     }

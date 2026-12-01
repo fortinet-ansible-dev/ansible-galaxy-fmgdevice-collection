@@ -66,6 +66,11 @@ options:
         aliases: ['vrf-select']
         type: int
         description: VRF ID used for connection to server.
+      source_ip_interface:
+        aliases: ['source-ip-interface']
+        type: list
+        elements: str
+        description: Source IP interface for SNMP traps.
 '''
 
 EXAMPLES = '''
@@ -89,6 +94,7 @@ EXAMPLES = '''
           # interface_select_method: <value in [auto, sdwan, specify]>
           # interface: <list or string>
           # vrf_select: <integer>
+          # source_ip_interface: <list or string>
 '''
 
 RETURN = '''
@@ -153,7 +159,8 @@ def main():
                 'source-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                 'interface-select-method': {'v_range': [['7.6.0', '']], 'choices': ['auto', 'sdwan', 'specify'], 'type': 'str'},
                 'interface': {'v_range': [['7.6.0', '']], 'type': 'list', 'elements': 'str'},
-                'vrf-select': {'v_range': [['7.6.2', '']], 'type': 'int'}
+                'vrf-select': {'v_range': [['7.6.2', '']], 'type': 'int'},
+                'source-ip-interface': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
             }
         }
     }

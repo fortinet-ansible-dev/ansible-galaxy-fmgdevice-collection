@@ -16,7 +16,7 @@ short_description: Configure FortiSwitch RSPAN/ERSPAN traffic sniffing parameter
 version_added: "1.0.0"
 extends_documentation_fragment:
   - fortinet.fmgdevice.general
-  - fortinet.fmgdevice.general.partial_crud
+  - fortinet.fmgdevice.general.full_crud
 options:
   device:
     description: The parameter (device) in requested url.
@@ -116,6 +116,7 @@ EXAMPLES = '''
         # workspace_locking_adom: <global or your adom name>
         device: <your own value>
         vdom: <your own value>
+        state: present # <value in [present, absent]>
         switchcontroller_trafficsniffer:
           # erspan_ip: <string>
           # mode: <value in [none, erspan-auto, rspan]>
@@ -191,38 +192,38 @@ def main():
         'switchcontroller_trafficsniffer': {
             'type': 'dict', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
             'options': {
-                'erspan-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                'mode': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['none', 'erspan-auto', 'rspan'], 'type': 'str'},
+                'erspan-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'str'},
+                'mode': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'choices': ['none', 'erspan-auto', 'rspan'], 'type': 'str'},
                 'target-ip': {
-                    'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
+                    'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']],
                     'type': 'list',
                     'options': {
-                        'description': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'src-entry-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
-                        'dst-entry-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'}
+                        'description': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'str'},
+                        'ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'str'},
+                        'src-entry-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'int'},
+                        'dst-entry-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'int'}
                     },
                     'elements': 'dict'
                 },
                 'target-mac': {
-                    'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
+                    'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']],
                     'type': 'list',
                     'options': {
-                        'description': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'mac': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'src-entry-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
-                        'dst-entry-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'}
+                        'description': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'str'},
+                        'mac': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'str'},
+                        'src-entry-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'int'},
+                        'dst-entry-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'int'}
                     },
                     'elements': 'dict'
                 },
                 'target-port': {
-                    'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
+                    'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']],
                     'type': 'list',
                     'options': {
-                        'description': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'in-ports': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
-                        'out-ports': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
-                        'switch-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'}
+                        'description': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'str'},
+                        'in-ports': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'list', 'elements': 'str'},
+                        'out-ports': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'list', 'elements': 'str'},
+                        'switch-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'list', 'elements': 'str'}
                     },
                     'elements': 'dict'
                 }
@@ -230,7 +231,7 @@ def main():
         }
     }
 
-    module_option_spec = get_module_arg_spec('partial crud')
+    module_option_spec = get_module_arg_spec('full crud')
     module_arg_spec.update(module_option_spec)
     check_galaxy_version(module_arg_spec)
     module = AnsibleModule(argument_spec=check_parameter_bypass(module_arg_spec, 'switchcontroller_trafficsniffer'),
@@ -238,9 +239,9 @@ def main():
     if not module._socket_path:
         module.fail_json(msg='MUST RUN IN HTTPAPI MODE')
     connection = Connection(module._socket_path)
-    fmgd = NAPIManager('partial crud', module_arg_spec, urls_list,
+    fmgd = NAPIManager('full crud', module_arg_spec, urls_list,
                        None, 'data', module, connection)
-    fmgd.process_partial_crud()
+    fmgd.process_crud()
     module.exit_json(meta=module.params)
 
 

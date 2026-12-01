@@ -103,7 +103,7 @@ options:
         aliases: ['update-method']
         type: str
         description: External resource update method.
-        choices: ['feed', 'push']
+        choices: ['feed', 'push', 'fortimq']
       user_agent:
         aliases: ['user-agent']
         type: str
@@ -172,6 +172,26 @@ options:
         aliases: ['address-name-field']
         type: str
         description: JSON Path to address name in generic address entry.
+      fabric_force_sync:
+        aliases: ['fabric-force-sync']
+        type: str
+        description: Enable/disable forced synchronization of configuration objects from the root FortiGate unit to the downstream devices.
+        choices: ['disable', 'enable']
+      fabric_object:
+        aliases: ['fabric-object']
+        type: str
+        description: Security Fabric global object setting.
+        choices: ['disable', 'enable']
+      fabric_object_source:
+        aliases: ['fabric-object-source']
+        type: str
+        description: Fabric object source.
+        choices: ['member', 'local', 'root']
+      threat_feed_hash_mode:
+        aliases: ['threat-feed-hash-mode']
+        type: str
+        description: Configure use of the external threat feed as either a hash database or plain text database
+        choices: ['hash-db', 'plain-text-db']
 '''
 
 EXAMPLES = '''
@@ -203,7 +223,7 @@ EXAMPLES = '''
           # source_ip: <string>
           # status: <value in [disable, enable]>
           # type: <value in [category, address, domain, ...]>
-          # update_method: <value in [feed, push]>
+          # update_method: <value in [feed, push, fortimq]>
           # user_agent: <string>
           # username: <string>
           # uuid: <string>
@@ -221,6 +241,10 @@ EXAMPLES = '''
           # vrf_select: <integer>
           # address_data_field: <string>
           # address_name_field: <string>
+          # fabric_force_sync: <value in [disable, enable]>
+          # fabric_object: <value in [disable, enable]>
+          # fabric_object_source: <value in [member, local, root]>
+          # threat_feed_hash_mode: <value in [hash-db, plain-text-db]>
 '''
 
 RETURN = '''
@@ -277,58 +301,74 @@ def main():
         'device': {'required': True, 'type': 'str'},
         'vdom': {'required': True, 'type': 'str'},
         'system_externalresource': {
-            'type': 'dict', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']],
+            'type': 'dict', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']],
             'options': {
-                'category': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'int'},
-                'comments': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'str'},
-                'interface': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'list', 'elements': 'str'},
-                'interface-select-method': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'choices': ['auto', 'sdwan', 'specify'], 'type': 'str'},
-                'name': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'required': True, 'type': 'str'},
-                'password': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'no_log': True, 'type': 'list', 'elements': 'str'},
-                'proxy': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'str'},
-                'proxy-password': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'no_log': True, 'type': 'list', 'elements': 'str'},
-                'proxy-port': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'int'},
-                'proxy-username': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'str'},
-                'refresh-rate': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'int'},
-                'resource': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'str'},
-                'server-identity-check': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'choices': ['none', 'basic', 'full'], 'type': 'str'},
-                'source-ip': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'str'},
-                'status': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'category': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'int'},
+                'comments': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'interface': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                'interface-select-method': {
+                    'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']],
+                    'choices': ['auto', 'sdwan', 'specify'],
+                    'type': 'str'
+                },
+                'name': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'required': True, 'type': 'str'},
+                'password': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
+                'proxy': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'proxy-password': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
+                'proxy-port': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'int'},
+                'proxy-username': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'refresh-rate': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'int'},
+                'resource': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'server-identity-check': {
+                    'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']],
+                    'choices': ['none', 'basic', 'full'],
+                    'type': 'str'
+                },
+                'source-ip': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'status': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'type': {
-                    'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']],
+                    'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']],
                     'choices': ['category', 'address', 'domain', 'malware', 'url', 'data', 'mac-address', 'generic-address'],
                     'type': 'str'
                 },
-                'update-method': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'choices': ['feed', 'push'], 'type': 'str'},
-                'user-agent': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'str'},
-                'username': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'str'},
-                'uuid': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'str'},
+                'update-method': {
+                    'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']],
+                    'choices': ['feed', 'push', 'fortimq'],
+                    'type': 'str'
+                },
+                'user-agent': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'username': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'uuid': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
                 'dynamic_mapping': {
-                    'v_range': [['7.6.4', '7.6.7']],
+                    'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']],
                     'type': 'list',
                     'options': {
                         '_scope': {
-                            'v_range': [['7.6.4', '7.6.7']],
+                            'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']],
                             'type': 'list',
                             'options': {
-                                'name': {'v_range': [['7.6.4', '7.6.7']], 'type': 'str'},
-                                'vdom': {'v_range': [['7.6.4', '7.6.7']], 'type': 'str'}
+                                'name': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                                'vdom': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'}
                             },
                             'elements': 'dict'
                         },
-                        'source-ip': {'v_range': [['7.6.4', '7.6.7']], 'type': 'str'}
+                        'source-ip': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'}
                     },
                     'elements': 'dict'
                 },
-                'address-comment-field': {'v_range': [['7.6.4', '7.6.7']], 'type': 'str'},
-                'client-cert': {'v_range': [['7.6.4', '7.6.7']], 'type': 'list', 'elements': 'str'},
-                'namespace': {'v_range': [['7.6.4', '7.6.7']], 'type': 'str'},
-                'object-array-path': {'v_range': [['7.6.4', '7.6.7']], 'type': 'str'},
-                'source-ip-interface': {'v_range': [['7.6.4', '7.6.7']], 'type': 'list', 'elements': 'str'},
-                'client-cert-auth': {'v_range': [['7.6.4', '7.6.7']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'vrf-select': {'v_range': [['7.6.4', '7.6.7']], 'type': 'int'},
-                'address-data-field': {'v_range': [['7.6.4', '7.6.7']], 'type': 'str'},
-                'address-name-field': {'v_range': [['7.6.4', '7.6.7']], 'type': 'str'}
+                'address-comment-field': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'client-cert': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                'namespace': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'object-array-path': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'source-ip-interface': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                'client-cert-auth': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'vrf-select': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'int'},
+                'address-data-field': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'address-name-field': {'v_range': [['7.6.4', '7.6.7'], ['8.0.1', '']], 'type': 'str'},
+                'fabric-force-sync': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'fabric-object': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'fabric-object-source': {'v_range': [['8.0.1', '']], 'choices': ['member', 'local', 'root'], 'type': 'str'},
+                'threat-feed-hash-mode': {'v_range': [['8.0.1', '']], 'choices': ['hash-db', 'plain-text-db'], 'type': 'str'}
             }
         }
     }

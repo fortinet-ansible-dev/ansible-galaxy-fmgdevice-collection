@@ -697,27 +697,27 @@ options:
         aliases: ['send-community']
         type: str
         description: IPv4 Send community attribute to neighbor.
-        choices: ['disable', 'standard', 'extended', 'both']
+        choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
       send_community_evpn:
         aliases: ['send-community-evpn']
         type: str
         description: Enable/disable sending community attribute to neighbor for L2VPN EVPN address family.
-        choices: ['disable', 'standard', 'extended', 'both']
+        choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
       send_community_vpnv4:
         aliases: ['send-community-vpnv4']
         type: str
         description: Send community attribute to neighbor for VPNv4 address family.
-        choices: ['disable', 'standard', 'extended', 'both']
+        choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
       send_community_vpnv6:
         aliases: ['send-community-vpnv6']
         type: str
         description: Enable/disable sending community attribute to this neighbor for VPNv6 address family.
-        choices: ['disable', 'standard', 'extended', 'both']
+        choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
       send_community6:
         aliases: ['send-community6']
         type: str
         description: IPv6 Send community attribute to neighbor.
-        choices: ['disable', 'standard', 'extended', 'both']
+        choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
       shutdown:
         type: str
         description: Enable/disable shutdown this neighbor.
@@ -1242,17 +1242,25 @@ def main():
                 'route-server-client-vpnv4': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'route-server-client-vpnv6': {'v_range': [['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'route-server-client6': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'send-community': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'standard', 'extended', 'both'], 'type': 'str'},
-                'send-community-evpn': {'v_range': [['7.4.3', '']], 'choices': ['disable', 'standard', 'extended', 'both'], 'type': 'str'},
-                'send-community-vpnv4': {
+                'send-community': {
                     'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                    'choices': ['disable', 'standard', 'extended', 'both'],
+                    'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
                     'type': 'str'
                 },
-                'send-community-vpnv6': {'v_range': [['7.4.3', '']], 'choices': ['disable', 'standard', 'extended', 'both'], 'type': 'str'},
+                'send-community-evpn': {'v_range': [['7.4.3', '']], 'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'], 'type': 'str'},
+                'send-community-vpnv4': {
+                    'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
+                    'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
+                    'type': 'str'
+                },
+                'send-community-vpnv6': {
+                    'v_range': [['7.4.3', '']],
+                    'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
+                    'type': 'str'
+                },
                 'send-community6': {
                     'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                    'choices': ['disable', 'standard', 'extended', 'both'],
+                    'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
                     'type': 'str'
                 },
                 'shutdown': {

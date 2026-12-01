@@ -50,6 +50,11 @@ options:
         type: str
         description: Minimum supported protocol version for SSL/TLS connections
         choices: ['default', 'TLSv1', 'TLSv1-1', 'TLSv1-2', 'SSLv3', 'TLSv1-3']
+      pqc_policy:
+        aliases: ['pqc-policy']
+        type: str
+        description: Enable/disable using post-quantum cryptography for TLS connection
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -70,6 +75,7 @@ EXAMPLES = '''
           # secure: <value in [none, starttls, pop3s]>
           # server: <string>
           # ssl_min_proto_version: <value in [default, TLSv1, TLSv1-1, ...]>
+          # pqc_policy: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -135,7 +141,8 @@ def main():
                     'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                     'choices': ['default', 'TLSv1', 'TLSv1-1', 'TLSv1-2', 'SSLv3', 'TLSv1-3'],
                     'type': 'str'
-                }
+                },
+                'pqc-policy': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

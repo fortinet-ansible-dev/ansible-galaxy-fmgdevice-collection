@@ -1,0 +1,4 @@
+release_summary: Release fortinet.fmgdevice 1.3.0
+minor_changes:
+  - Added 74 new modules.
+  - Added support for FortiManager schemas 8.0.1 and 8.0.2.

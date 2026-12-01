@@ -1,6 +1,6 @@
 <img src="https://upload.wikimedia.org/wikipedia/commons/6/62/Fortinet_logo.svg" alt="Fortinet LOGO" width="300" />
 
-# fortinet.fmgdevice:1.2.0 - configuring FortiManager
+# fortinet.fmgdevice:1.3.0 - configuring FortiManager
 
 ## Description
 
@@ -88,6 +88,9 @@ The collection provides the following modules:
 * `fmgd_antivirus_quarantine`  Configure quarantine options.
 * `fmgd_antivirus_settings`  Configure AntiVirus settings.
 * `fmgd_application_categories`  Device application categories.
+* `fmgd_application_classification`  Configure application classifications.
+* `fmgd_application_classificationrule`  Configure application classification rule.
+* `fmgd_application_classificationscope`  Configure application classification scopes.
 * `fmgd_application_classificationsettings`  Configure app classification setting.
 * `fmgd_application_custom`  Configure custom application signatures.
 * `fmgd_application_group`  Configure firewall application groups.
@@ -381,8 +384,10 @@ The collection provides the following modules:
 * `fmgd_gtp_ieallowlist`  IE allow list.
 * `fmgd_gtp_ieallowlist_entries`  Entries of allow list for unknown or out-of-state IEs.
 * `fmgd_gtp_rattimeoutprofile`  RAT timeout profile.
-* `fmgd_icap_localserver`  Device vdom icap local server.
-* `fmgd_icap_localserver_icapservice`  Device vdom icap local server icap service.
+* `fmgd_guinotifications_eventalerts`  Settings for administrative GUI event alert notifications.
+* `fmgd_guinotifications_settings`  Settings for GUI notification event alerts.
+* `fmgd_icap_localserver`  Configure ICAP local server.
+* `fmgd_icap_localserver_icapservice`  Set up services for local ICAP server.
 * `fmgd_icap_profile`  Configure ICAP profiles.
 * `fmgd_icap_profile_icapheaders`  Configure ICAP forwarded request headers.
 * `fmgd_icap_remoteserver`  Device vdom icap remote server.
@@ -429,24 +434,34 @@ The collection provides the following modules:
 * `fmgd_log_customformat`  Configure custom log format.
 * `fmgd_log_customformat_logtemplates`  Custom log templates.
 * `fmgd_log_disk_filter`  Configure filters for local disk logging.
+* `fmgd_log_disk_filter_excludelist`  Device vdom log disk filter exclude list.
+* `fmgd_log_disk_filter_excludelist_fields`  Device vdom log disk filter exclude list fields.
 * `fmgd_log_disk_filter_freestyle`  Free style filters.
 * `fmgd_log_disk_setting`  Settings for local disk logging.
 * `fmgd_log_eventfilter`  Configure log event filters.
 * `fmgd_log_fortianalyzer2_filter`  Filters for FortiAnalyzer.
+* `fmgd_log_fortianalyzer2_filter_excludelist`  Device log fortianalyzer2 filter exclude list.
+* `fmgd_log_fortianalyzer2_filter_excludelist_fields`  Device log fortianalyzer2 filter exclude list fields.
 * `fmgd_log_fortianalyzer2_filter_freestyle`  Free style filters.
 * `fmgd_log_fortianalyzer2_overridefilter`  Override filters for FortiAnalyzer.
 * `fmgd_log_fortianalyzer2_overridefilter_freestyle`  Free style filters.
 * `fmgd_log_fortianalyzer2_overridesetting`  Override FortiAnalyzer settings.
 * `fmgd_log_fortianalyzer2_setting`  Global FortiAnalyzer settings.
 * `fmgd_log_fortianalyzer3_filter`  Filters for FortiAnalyzer.
+* `fmgd_log_fortianalyzer3_filter_excludelist`  Device log fortianalyzer3 filter exclude list.
+* `fmgd_log_fortianalyzer3_filter_excludelist_fields`  Device log fortianalyzer3 filter exclude list fields.
 * `fmgd_log_fortianalyzer3_filter_freestyle`  Free style filters.
 * `fmgd_log_fortianalyzer3_overridefilter`  Override filters for FortiAnalyzer.
 * `fmgd_log_fortianalyzer3_overridefilter_freestyle`  Free style filters.
 * `fmgd_log_fortianalyzer3_overridesetting`  Override FortiAnalyzer settings.
 * `fmgd_log_fortianalyzer3_setting`  Global FortiAnalyzer settings.
 * `fmgd_log_fortianalyzer_filter`  Filters for FortiAnalyzer.
+* `fmgd_log_fortianalyzer_filter_excludelist`  Device log fortianalyzer filter exclude list.
+* `fmgd_log_fortianalyzer_filter_excludelist_fields`  Device log fortianalyzer filter exclude list fields.
 * `fmgd_log_fortianalyzer_filter_freestyle`  Free style filters.
 * `fmgd_log_fortianalyzer_overridefilter`  Override filters for FortiAnalyzer.
+* `fmgd_log_fortianalyzer_overridefilter_excludelist`  Device vdom log fortianalyzer override filter exclude list.
+* `fmgd_log_fortianalyzer_overridefilter_excludelist_fields`  Device vdom log fortianalyzer override filter exclude list fields.
 * `fmgd_log_fortianalyzer_overridefilter_freestyle`  Free style filters.
 * `fmgd_log_fortianalyzer_overridesetting`  Override FortiAnalyzer settings.
 * `fmgd_log_fortianalyzer_setting`  Global FortiAnalyzer settings.
@@ -457,22 +472,32 @@ The collection provides the following modules:
 * `fmgd_log_fortianalyzercloud_overridesetting`  Override FortiAnalyzer Cloud settings.
 * `fmgd_log_fortianalyzercloud_setting`  Global FortiAnalyzer Cloud settings.
 * `fmgd_log_fortiguard_filter`  Filters for FortiCloud.
+* `fmgd_log_fortiguard_filter_excludelist`  Device log fortiguard filter exclude list.
+* `fmgd_log_fortiguard_filter_excludelist_fields`  Device log fortiguard filter exclude list fields.
 * `fmgd_log_fortiguard_filter_freestyle`  Free style filters.
 * `fmgd_log_fortiguard_overridefilter`  Override filters for FortiCloud.
+* `fmgd_log_fortiguard_overridefilter_excludelist`  Device vdom log fortiguard override filter exclude list.
+* `fmgd_log_fortiguard_overridefilter_excludelist_fields`  Device vdom log fortiguard override filter exclude list fields.
 * `fmgd_log_fortiguard_overridefilter_freestyle`  Free style filters.
 * `fmgd_log_fortiguard_overridesetting`  Override global FortiCloud logging settings for this VDOM.
 * `fmgd_log_fortiguard_setting`  Configure logging to FortiCloud.
 * `fmgd_log_guidisplay`  Configure how log messages are displayed on the GUI.
 * `fmgd_log_memory_filter`  Filters for memory buffer.
+* `fmgd_log_memory_filter_excludelist`  Device vdom log memory filter exclude list.
+* `fmgd_log_memory_filter_excludelist_fields`  Device vdom log memory filter exclude list fields.
 * `fmgd_log_memory_filter_freestyle`  Free style filters.
 * `fmgd_log_memory_globalsetting`  Global settings for memory logging.
 * `fmgd_log_memory_setting`  Settings for memory buffer.
 * `fmgd_log_nulldevice_filter`  Filters for null device logging.
+* `fmgd_log_nulldevice_filter_excludelist`  Device vdom log null device filter exclude list.
+* `fmgd_log_nulldevice_filter_excludelist_fields`  Device vdom log null device filter exclude list fields.
 * `fmgd_log_nulldevice_filter_freestyle`  Free style filters.
 * `fmgd_log_nulldevice_setting`  Settings for null device logging.
 * `fmgd_log_setting`  Configure general log settings.
 * `fmgd_log_slbc_globalsetting`  LOG Global settings for SLBC platform.
 * `fmgd_log_syslogd2_filter`  Filters for remote system server.
+* `fmgd_log_syslogd2_filter_excludelist`  Device log syslogd2 filter exclude list.
+* `fmgd_log_syslogd2_filter_excludelist_fields`  Device log syslogd2 filter exclude list fields.
 * `fmgd_log_syslogd2_filter_freestyle`  Free style filters.
 * `fmgd_log_syslogd2_overridefilter`  Override filters for remote system server.
 * `fmgd_log_syslogd2_overridefilter_freestyle`  Free style filters.
@@ -483,6 +508,8 @@ The collection provides the following modules:
 * `fmgd_log_syslogd2_setting_customfieldname`  Custom field name for CEF format logging.
 * `fmgd_log_syslogd2_setting_logtemplates`  Device log syslogd2 setting log templates.
 * `fmgd_log_syslogd3_filter`  Filters for remote system server.
+* `fmgd_log_syslogd3_filter_excludelist`  Device log syslogd3 filter exclude list.
+* `fmgd_log_syslogd3_filter_excludelist_fields`  Device log syslogd3 filter exclude list fields.
 * `fmgd_log_syslogd3_filter_freestyle`  Free style filters.
 * `fmgd_log_syslogd3_overridefilter`  Override filters for remote system server.
 * `fmgd_log_syslogd3_overridefilter_freestyle`  Free style filters.
@@ -493,6 +520,8 @@ The collection provides the following modules:
 * `fmgd_log_syslogd3_setting_customfieldname`  Custom field name for CEF format logging.
 * `fmgd_log_syslogd3_setting_logtemplates`  Device log syslogd3 setting log templates.
 * `fmgd_log_syslogd4_filter`  Filters for remote system server.
+* `fmgd_log_syslogd4_filter_excludelist`  Device log syslogd4 filter exclude list.
+* `fmgd_log_syslogd4_filter_excludelist_fields`  Device log syslogd4 filter exclude list fields.
 * `fmgd_log_syslogd4_filter_freestyle`  Free style filters.
 * `fmgd_log_syslogd4_overridefilter`  Override filters for remote system server.
 * `fmgd_log_syslogd4_overridefilter_freestyle`  Free style filters.
@@ -503,8 +532,12 @@ The collection provides the following modules:
 * `fmgd_log_syslogd4_setting_customfieldname`  Custom field name for CEF format logging.
 * `fmgd_log_syslogd4_setting_logtemplates`  Device log syslogd4 setting log templates.
 * `fmgd_log_syslogd_filter`  Filters for remote system server.
+* `fmgd_log_syslogd_filter_excludelist`  Device log syslogd filter exclude list.
+* `fmgd_log_syslogd_filter_excludelist_fields`  Device log syslogd filter exclude list fields.
 * `fmgd_log_syslogd_filter_freestyle`  Free style filters.
 * `fmgd_log_syslogd_overridefilter`  Override filters for remote system server.
+* `fmgd_log_syslogd_overridefilter_excludelist`  Device vdom log syslogd override filter exclude list.
+* `fmgd_log_syslogd_overridefilter_excludelist_fields`  Device vdom log syslogd override filter exclude list fields.
 * `fmgd_log_syslogd_overridefilter_freestyle`  Free style filters.
 * `fmgd_log_syslogd_overridesetting`  Override settings for remote syslog server.
 * `fmgd_log_syslogd_overridesetting_customfieldname`  Custom field name for CEF format logging.
@@ -526,6 +559,8 @@ The collection provides the following modules:
 * `fmgd_log_threatweight_malware`  Anti-virus malware threat weight settings.
 * `fmgd_log_threatweight_web`  Web filtering threat weight settings.
 * `fmgd_log_webtrends_filter`  Filters for WebTrends.
+* `fmgd_log_webtrends_filter_excludelist`  Device log webtrends filter exclude list.
+* `fmgd_log_webtrends_filter_excludelist_fields`  Device log webtrends filter exclude list fields.
 * `fmgd_log_webtrends_filter_freestyle`  Free style filters.
 * `fmgd_log_webtrends_setting`  Settings for WebTrends.
 * `fmgd_monitoring_np6ipsecengine`  Configure NP6 IPsec engine status monitoring.
@@ -586,6 +621,7 @@ The collection provides the following modules:
 * `fmgd_router_bgp_network6`  BGP IPv6 network table.
 * `fmgd_router_bgp_redistribute`  BGP IPv4 redistribute table.
 * `fmgd_router_bgp_redistribute6`  BGP IPv6 redistribute table.
+* `fmgd_router_bgp_rpkiserver`  BGP RPKI server table.
 * `fmgd_router_bgp_vrf`  BGP VRF leaking table.
 * `fmgd_router_bgp_vrf6`  BGP IPv6 VRF leaking table.
 * `fmgd_router_bgp_vrf6_leaktarget`  Target VRF table.
@@ -607,6 +643,8 @@ The collection provides the following modules:
 * `fmgd_router_isis_summaryaddress6`  IS-IS IPv6 summary address.
 * `fmgd_router_keychain`  Configure key-chain.
 * `fmgd_router_keychain_key`  Configuration method to edit key settings.
+* `fmgd_router_largecommunitylist`  Configure large community lists.
+* `fmgd_router_largecommunitylist_rule`  Large community list rule.
 * `fmgd_router_multicast`  Configure router multicast.
 * `fmgd_router_multicast6`  Configure IPv6 multicast.
 * `fmgd_router_multicast6_interface`  Protocol Independent Multicast.
@@ -677,6 +715,7 @@ The collection provides the following modules:
 * `fmgd_router_setting`  Configure router settings.
 * `fmgd_router_static`  Configure IPv4 static routing tables.
 * `fmgd_router_static6`  Configure IPv6 static routing tables.
+* `fmgd_router_vrf`  Configure VRF name alias.
 * `fmgd_rule_fmwp`  Show FMWP signatures.
 * `fmgd_rule_otdt`  Show OT detection signatures.
 * `fmgd_rule_otvp`  Show OT patch signatures.
@@ -809,9 +848,13 @@ The collection provides the following modules:
 * `fmgd_system_admin_trusthosts`  Device system admin trusthosts.
 * `fmgd_system_affinityinterrupt`  Configure interrupt affinity.
 * `fmgd_system_affinitypacketredistribution`  Configure packet redistribution.
+* `fmgd_system_alarm`  Configure alarm.
+* `fmgd_system_alarm_groups`  Alarm groups.
+* `fmgd_system_alarm_groups_fwpolicyviolations`  Firewall policy violations.
 * `fmgd_system_alias`  Configure alias command.
 * `fmgd_system_apiuser`  Configure API users.
 * `fmgd_system_apiuser_trusthost`  Trusthost.
+* `fmgd_system_app`  Configure application-control system settings.
 * `fmgd_system_arptable`  Configure ARP table.
 * `fmgd_system_autoinstall`  Configure USB auto installation.
 * `fmgd_system_automationaction`  Action for automation stitches.
@@ -847,8 +890,13 @@ The collection provides the following modules:
 * `fmgd_system_csf_sharedobjects_objects_keys`  Keys of CMDB table entries.
 * `fmgd_system_csf_trustedlist`  Pre-authorized and blocked security fabric nodes.
 * `fmgd_system_customlanguage`  Configure custom languages.
+* `fmgd_system_cwmp`  Configure CPE WAN Management Protocol.
 * `fmgd_system_ddns`  Configure DDNS.
 * `fmgd_system_dedicatedmgmt`  Configure dedicated management.
+* `fmgd_system_devicemonitormaclist`  Configure Device Monitor MAC List.
+* `fmgd_system_devicemonitormaclist_entries`  MAC addresses.
+* `fmgd_system_devicestatusmonitor`  Configure Device Status Monitor Profile.
+* `fmgd_system_devicestatusmonitor_filters`  List of filters to match.
 * `fmgd_system_deviceupgrade`  Independent upgrades for managed devices.
 * `fmgd_system_deviceupgrade_knownhamembers`  Known members of the HA cluster.
 * `fmgd_system_deviceupgradeexemptions`  Configure device upgrade exemptions.
@@ -952,8 +1000,13 @@ The collection provides the following modules:
 * `fmgd_system_interface_vrrp_proxyarp`  VRRP Proxy ARP configuration.
 * `fmgd_system_interface_wifinetworks`  WiFi network table.
 * `fmgd_system_ipam`  Configure IP address management services.
+* `fmgd_system_ipam_pool`  Configure IPAM IPv4 pool.
+* `fmgd_system_ipam_pool6`  Configure IPAM IPv6 pool.
+* `fmgd_system_ipam_pool6_exclude`  Configure IPAM IPv6 pool exclude subnets.
+* `fmgd_system_ipam_pool_exclude`  Configure pool exclude subnets.
 * `fmgd_system_ipam_pools`  Configure IPAM pools.
 * `fmgd_system_ipam_pools_exclude`  Configure pool exclude subnets.
+* `fmgd_system_ipam_rule`  Configure IPAM allocation rules.
 * `fmgd_system_ipam_rules`  Configure IPAM allocation rules.
 * `fmgd_system_ipiptunnel`  Configure IP in IP Tunneling.
 * `fmgd_system_ips`  Configure IPS system settings.
@@ -966,6 +1019,7 @@ The collection provides the following modules:
 * `fmgd_system_isfqueueprofile`  Create a queue profile of switch.
 * `fmgd_system_linkmonitor`  Configure Link Health Monitor.
 * `fmgd_system_linkmonitor_serverlist`  Servers for link-monitor to monitor.
+* `fmgd_system_linksyncgroup`  Configure link sync group.
 * `fmgd_system_lldp_networkpolicy`  Configure LLDP network policy.
 * `fmgd_system_lldp_networkpolicy_guest`  Guest.
 * `fmgd_system_lldp_networkpolicy_guestvoicesignaling`  Guest Voice Signaling.
@@ -1002,6 +1056,7 @@ The collection provides the following modules:
 * `fmgd_system_np6xlite`  Configure NP6XLITE attributes.
 * `fmgd_system_np6xlite_fpanomaly`  NP6XLITE IPv4 anomaly protection.
 * `fmgd_system_np6xlite_hpe`  HPE configuration.
+* `fmgd_system_npu_congestionhandlingmode`  MVL congestion mode configuration.
 * `fmgd_system_npu_dswdtsprofile`  Configure NPU DSW DTS profile.
 * `fmgd_system_npu_npqueues`  Configure queue assignment on NP7LITE.
 * `fmgd_system_npu_portcpumap`  Configure NPU interface to CPU core mapping.
@@ -1011,9 +1066,11 @@ The collection provides the following modules:
 * `fmgd_system_npusetting_prp`  Configure NPU PRP attributes.
 * `fmgd_system_npuvlink`  Configure NPU VDOM link.
 * `fmgd_system_ntp`  Configure system NTP information.
+* `fmgd_system_ntp_keys`  Configure authentication keys for this FortiGate to perform NTP server functionality.
 * `fmgd_system_ntp_ntpserver`  Configure the FortiGate to connect to any available third-party NTP server.
 * `fmgd_system_objecttag`  Configure object tags.
 * `fmgd_system_objecttagging`  Configure object tagging.
+* `fmgd_system_openidconnect`  OpenID connection configuration.
 * `fmgd_system_passwordpolicy`  Configure password policy for locally defined administrator passwords and IPsec VPN pre-shared keys.
 * `fmgd_system_passwordpolicyguestadmin`  Configure the password policy for guest administrators.
 * `fmgd_system_pcpserver`  Configure PCP server information.
@@ -1065,6 +1122,7 @@ The collection provides the following modules:
 * `fmgd_system_replacemsggroup_utm`  Replacement message table entries.
 * `fmgd_system_replacemsggroup_webproxy`  Replacement message table entries.
 * `fmgd_system_replacemsgimage`  Configure replacement message images.
+* `fmgd_system_resourcelimits`  Configure resource limits.
 * `fmgd_system_saml`  Global settings for SAML authentication.
 * `fmgd_system_saml_serviceproviders`  Authorized service providers.
 * `fmgd_system_saml_serviceproviders_assertionattributes`  Customized SAML attributes to send along with assertion.
@@ -1158,6 +1216,7 @@ The collection provides the following modules:
 * `fmgd_system_wireless_settings`  Wireless radio configuration.
 * `fmgd_system_zone`  Configure zones to group two or more interfaces.
 * `fmgd_system_zone_tagging`  Config object tagging.
+* `fmgd_telemetrycontroller_application_custom`  Configure FortiTelemetry custom applications.
 * `fmgd_user_adgrp`  Configure FSSO groups.
 * `fmgd_user_certificate`  Configure certificate users.
 * `fmgd_user_domaincontroller`  Configure domain controller entries.
@@ -1199,6 +1258,19 @@ The collection provides the following modules:
 * `fmgd_videofilter_youtubekey`  Configure YouTube API keys.
 * `fmgd_virtualpatch_profile`  Configure virtual-patch profile.
 * `fmgd_virtualpatch_profile_exemption`  Exempt devices or rules.
+* `fmgd_voicecontroller_managedvoice`  Configure FortiVoice devices that are managed by this FortiGate.
+* `fmgd_voicecontroller_managedvoice_autoattendant`  Configure auto attendant service.
+* `fmgd_voicecontroller_managedvoice_autoattendant_keyaction`  Configuration key actions.
+* `fmgd_voicecontroller_managedvoice_dialplanquicksetup`  Simplified and brief dialplan for quick setup.
+* `fmgd_voicecontroller_managedvoice_extensionringgroup`  Configure extension ring-group.
+* `fmgd_voicecontroller_managedvoice_extensionuser`  Configure extension users.
+* `fmgd_voicecontroller_managedvoice_pbxlocation`  Configure location of PBX.
+* `fmgd_voicecontroller_managedvoice_routerstatic`  Configure static routes.
+* `fmgd_voicecontroller_managedvoice_soundfile`  Configure sound file object.
+* `fmgd_voicecontroller_managedvoice_systeminterface`  Configure system interface.
+* `fmgd_voicecontroller_managedvoice_trunksippeer`  Configure FortiVoice trunk sip peer.
+* `fmgd_voicecontroller_promptlanguage`  Configure Prompt Language.
+* `fmgd_voicecontroller_voiceprofile`  Configure FortiVoice voice profile.
 * `fmgd_voip_profile`  Configure VoIP profiles.
 * `fmgd_voip_profile_msrp`  MSRP.
 * `fmgd_voip_profile_sccp`  SCCP.
@@ -1325,6 +1397,8 @@ The collection provides the following modules:
 * `fmgd_webfilter_profile`  Configure Web filter profiles.
 * `fmgd_webfilter_profile_antiphish_custompatterns`  Custom username and password regex patterns.
 * `fmgd_webfilter_profile_antiphish_inspectionentries`  AntiPhishing entries.
+* `fmgd_webfilter_profile_ftgdimageclassification`  FortiGuard image classification filter settings.
+* `fmgd_webfilter_profile_ftgdimageclassification_rules`  Category thresholds configuration.
 * `fmgd_webfilter_profile_ftgdwf`  FortiGuard Web Filter settings.
 * `fmgd_webfilter_profile_ftgdwf_filters`  FortiGuard filters.
 * `fmgd_webfilter_profile_ftgdwf_quota`  FortiGuard traffic quota settings.
@@ -1350,7 +1424,7 @@ The collection provides the following modules:
 * `fmgd_webproxy_implicitproxyrule_proxyservers`  Device vdom web proxy implicit proxy rule proxy servers.
 * `fmgd_webproxy_implicitproxysetting`  Device vdom web proxy implicit proxy setting.
 * `fmgd_webproxy_isolatorserver`  Configure forward-server addresses.
-* `fmgd_webproxy_pacpolicy`  Device vdom web proxy pac policy.
+* `fmgd_webproxy_pacpolicy`  Support optional install-on device/vdom scope member.
 * `fmgd_webproxy_profile`  Configure web proxy profiles.
 * `fmgd_webproxy_profile_headers`  Configure HTTP forwarded requests headers.
 * `fmgd_webproxy_redirectprofile`  Device vdom web proxy redirect profile.

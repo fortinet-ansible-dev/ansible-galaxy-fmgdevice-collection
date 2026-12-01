@@ -354,7 +354,7 @@ options:
         aliases: ['sam-server-type']
         type: str
         description: Select SAM server type
-        choices: ['ip', 'fqdn']
+        choices: ['ip', 'fqdn', 'ipv6']
       sam_ssid:
         aliases: ['sam-ssid']
         type: str
@@ -489,6 +489,10 @@ options:
       vap9:
         type: str
         description: Virtual Access Point
+      sam_server_ip6:
+        aliases: ['sam-server-ip6']
+        type: str
+        description: SAM test server IPv6 address.
 '''
 
 EXAMPLES = '''
@@ -579,7 +583,7 @@ EXAMPLES = '''
           # sam_security_type: <value in [open, wpa-personal, wpa-enterprise, ...]>
           # sam_server_fqdn: <string>
           # sam_server_ip: <string>
-          # sam_server_type: <value in [ip, fqdn]>
+          # sam_server_type: <value in [ip, fqdn, ipv6]>
           # sam_ssid: <string>
           # sam_test: <value in [ping, iperf]>
           # sam_username: <string>
@@ -614,6 +618,7 @@ EXAMPLES = '''
           # vap15: <string>
           # vap16: <string>
           # vap9: <string>
+          # sam_server_ip6: <string>
 '''
 
 RETURN = '''
@@ -771,7 +776,7 @@ def main():
                 },
                 'sam-server-fqdn': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                 'sam-server-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn'], 'type': 'str'},
+                'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn', 'ipv6'], 'type': 'str'},
                 'sam-ssid': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                 'sam-test': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ping', 'iperf'], 'type': 'str'},
                 'sam-username': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
@@ -814,7 +819,8 @@ def main():
                 'vap14': {'v_range': [['8.0.0', '']], 'type': 'str'},
                 'vap15': {'v_range': [['8.0.0', '']], 'type': 'str'},
                 'vap16': {'v_range': [['8.0.0', '']], 'type': 'str'},
-                'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                'sam-server-ip6': {'v_range': [['8.0.1', '']], 'type': 'str'}
             }
         }
     }

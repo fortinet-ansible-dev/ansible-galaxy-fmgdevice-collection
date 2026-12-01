@@ -101,7 +101,7 @@ options:
         type: str
         description: Hash algorithm for selected priority members for load balance mode.
         choices: ['round-robin', 'source-ip-based', 'source-dest-ip-based', 'inbandwidth',
-                  'outbandwidth', 'bibandwidth']
+                  'outbandwidth', 'bibandwidth', 'spillover', 'weight-based-spillover']
       health_check:
         aliases: ['health-check']
         type: list
@@ -503,7 +503,10 @@ def main():
                 'groups': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                 'hash-mode': {
                     'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                    'choices': ['round-robin', 'source-ip-based', 'source-dest-ip-based', 'inbandwidth', 'outbandwidth', 'bibandwidth'],
+                    'choices': [
+                        'round-robin', 'source-ip-based', 'source-dest-ip-based', 'inbandwidth', 'outbandwidth', 'bibandwidth', 'spillover',
+                        'weight-based-spillover'
+                    ],
                     'type': 'str'
                 },
                 'health-check': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},

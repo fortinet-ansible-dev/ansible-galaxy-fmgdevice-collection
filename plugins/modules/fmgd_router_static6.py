@@ -223,7 +223,7 @@ def main():
                 'sdwan': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'virtual-wan-link': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '7.6.7']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'tag': {'v_range': [['7.6.2', '']], 'type': 'int'},
-                '_seq-num': {'v_range': [['7.6.4', '']], 'type': 'int'}
+                '_seq-num': {'v_range': [['7.6.4', '8.0.0']], 'type': 'int'}
             }
         }
     }

@@ -650,7 +650,7 @@ def main():
         'firewall_securitypolicy': {
             'type': 'dict', 'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
             'options': {
-                '_policy_block': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
+                '_policy_block': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
                 'action': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['deny', 'accept'], 'type': 'str'},
                 'app-category': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                 'app-group': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},

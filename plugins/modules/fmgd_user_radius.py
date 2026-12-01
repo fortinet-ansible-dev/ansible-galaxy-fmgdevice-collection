@@ -196,7 +196,7 @@ options:
             aliases: ['call-station-id-type']
             type: str
             description: Calling & Called station identifier type configuration
-            choices: ['legacy', 'IP', 'MAC']
+            choices: ['legacy', 'IP', 'MAC', 'MAC-INTF']
           class:
             type: list
             elements: str
@@ -673,6 +673,11 @@ options:
           uuid:
             type: str
             description: Universally Unique Identifier
+          pqc_policy:
+            aliases: ['pqc-policy']
+            type: str
+            description: Enable/disable using post-quantum cryptography for this TLS connection
+            choices: ['disable', 'enable']
       group_override_attr_type:
         aliases: ['group-override-attr-type']
         type: str
@@ -939,7 +944,7 @@ options:
         aliases: ['call-station-id-type']
         type: str
         description: Calling & Called station identifier type configuration
-        choices: ['legacy', 'IP', 'MAC']
+        choices: ['legacy', 'IP', 'MAC', 'MAC-INTF']
       source_ip_interface:
         aliases: ['source-ip-interface']
         type: list
@@ -967,6 +972,11 @@ options:
       uuid:
         type: str
         description: Universally Unique Identifier
+      pqc_policy:
+        aliases: ['pqc-policy']
+        type: str
+        description: Enable/disable using post-quantum cryptography for this TLS connection
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -1020,7 +1030,7 @@ EXAMPLES = '''
           #     all_usergroup: <value in [disable, enable]>
           #     auth_type: <value in [pap, chap, ms_chap, ...]>
           #     ca_cert: <list or string>
-          #     call_station_id_type: <value in [legacy, IP, MAC]>
+          #     call_station_id_type: <value in [legacy, IP, MAC, ...]>
           #     class: <list or string>
           #     client_cert: <list or string>
           #     delimiter: <value in [plus, comma]>
@@ -1118,6 +1128,7 @@ EXAMPLES = '''
           #     fabric_object: <value in [disable, enable]>
           #     fabric_object_source: <value in [member, local, root]>
           #     uuid: <string>
+          #     pqc_policy: <value in [disable, enable]>
           # group_override_attr_type: <value in [filter-Id, class]>
           # h3c_compatibility: <value in [disable, enable]>
           # interface: <list or string>
@@ -1175,13 +1186,14 @@ EXAMPLES = '''
           # transport_protocol: <value in [udp, tcp, tls]>
           # client_cert: <list or string>
           # ca_cert: <list or string>
-          # call_station_id_type: <value in [legacy, IP, MAC]>
+          # call_station_id_type: <value in [legacy, IP, MAC, ...]>
           # source_ip_interface: <list or string>
           # vrf_select: <integer>
           # fabric_force_sync: <value in [disable, enable]>
           # fabric_object: <value in [disable, enable]>
           # fabric_object_source: <value in [member, local, root]>
           # uuid: <string>
+          # pqc_policy: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -1313,12 +1325,16 @@ def main():
                             'type': 'str'
                         },
                         'ca-cert': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
-                        'call-station-id-type': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['legacy', 'IP', 'MAC'], 'type': 'str'},
+                        'call-station-id-type': {
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'choices': ['legacy', 'IP', 'MAC', 'MAC-INTF'],
+                            'type': 'str'
+                        },
                         'class': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                         'client-cert': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                         'delimiter': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['plus', 'comma'], 'type': 'str'},
                         'dp-carrier-endpoint-attribute': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'choices': [
                                 'User-Name', 'User-Password', 'CHAP-Password', 'NAS-IP-Address', 'NAS-Port', 'Service-Type', 'Framed-Protocol',
                                 'Framed-IP-Address', 'Framed-IP-Netmask', 'Framed-Routing', 'Filter-Id', 'Framed-MTU', 'Framed-Compression',
@@ -1333,7 +1349,7 @@ def main():
                             'type': 'str'
                         },
                         'dp-carrier-endpoint-block-attribute': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'choices': [
                                 'User-Name', 'User-Password', 'CHAP-Password', 'NAS-IP-Address', 'NAS-Port', 'Service-Type', 'Framed-Protocol',
                                 'Framed-IP-Address', 'Framed-IP-Netmask', 'Framed-Routing', 'Filter-Id', 'Framed-MTU', 'Framed-Compression',
@@ -1347,19 +1363,19 @@ def main():
                             ],
                             'type': 'str'
                         },
-                        'dp-context-timeout': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
-                        'dp-flush-ip-session': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'dp-hold-time': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
-                        'dp-http-header': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'dp-context-timeout': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
+                        'dp-flush-ip-session': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'dp-hold-time': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
+                        'dp-http-header': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'dp-http-header-fallback': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'choices': ['ip-header-address', 'default-profile'],
                             'type': 'str'
                         },
-                        'dp-http-header-status': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'dp-http-header-suppress': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'dp-http-header-status': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'dp-http-header-suppress': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'dp-log-dyn_flags': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'type': 'list',
                             'choices': [
                                 'none', 'protocol-error', 'profile-missing', 'context-missing', 'accounting-stop-missed', 'accounting-event',
@@ -1367,10 +1383,10 @@ def main():
                             ],
                             'elements': 'str'
                         },
-                        'dp-log-period': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
-                        'dp-mem-percent': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
+                        'dp-log-period': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
+                        'dp-mem-percent': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
                         'dp-profile-attribute': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'choices': [
                                 'User-Name', 'User-Password', 'CHAP-Password', 'NAS-IP-Address', 'NAS-Port', 'Service-Type', 'Framed-Protocol',
                                 'Framed-IP-Address', 'Framed-IP-Netmask', 'Framed-Routing', 'Filter-Id', 'Framed-MTU', 'Framed-Compression',
@@ -1384,42 +1400,50 @@ def main():
                             ],
                             'type': 'str'
                         },
-                        'dp-profile-attribute-key': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'no_log': True, 'type': 'str'},
-                        'dp-radius-response': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'dp-radius-server-port': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
-                        'dp-secret': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
-                        'dp-validate-request-secret': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'dynamic-profile': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'endpoint-translation': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'dp-profile-attribute-key': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'no_log': True, 'type': 'str'},
+                        'dp-radius-response': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'dp-radius-server-port': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
+                        'dp-secret': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'no_log': True, 'type': 'list', 'elements': 'str'},
+                        'dp-validate-request-secret': {
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
+                            'choices': ['disable', 'enable'],
+                            'type': 'str'
+                        },
+                        'dynamic-profile': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'endpoint-translation': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'ep-carrier-endpoint-convert-hex': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'choices': ['disable', 'enable'],
                             'type': 'str'
                         },
-                        'ep-carrier-endpoint-header': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'ep-carrier-endpoint-header': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'ep-carrier-endpoint-header-suppress': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'choices': ['disable', 'enable'],
                             'type': 'str'
                         },
-                        'ep-carrier-endpoint-prefix': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'ep-carrier-endpoint-prefix-range-max': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
-                        'ep-carrier-endpoint-prefix-range-min': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
-                        'ep-carrier-endpoint-prefix-string': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'ep-carrier-endpoint-prefix': {
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
+                            'choices': ['disable', 'enable'],
+                            'type': 'str'
+                        },
+                        'ep-carrier-endpoint-prefix-range-max': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
+                        'ep-carrier-endpoint-prefix-range-min': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
+                        'ep-carrier-endpoint-prefix-string': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'ep-carrier-endpoint-source': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'choices': ['http-header', 'cookie'],
                             'type': 'str'
                         },
-                        'ep-ip-header': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'ep-ip-header-suppress': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'ep-ip-header': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
+                        'ep-ip-header-suppress': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'ep-missing-header-fallback': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'choices': ['session-ip', 'policy-profile'],
                             'type': 'str'
                         },
                         'ep-profile-query-type': {
-                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
+                            'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']],
                             'choices': ['session-ip', 'extract-ip', 'extract-carrier-endpoint'],
                             'type': 'str'
                         },
@@ -1535,7 +1559,7 @@ def main():
                             'type': 'str'
                         },
                         'transport-protocol': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['udp', 'tcp', 'tls'], 'type': 'str'},
-                        'use-group-for-profile': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'use-group-for-profile': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'use-management-vdom': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'username-case-sensitive': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'source-ip-interface': {'v_range': [['7.6.4', '']], 'type': 'list', 'elements': 'str'},
@@ -1543,7 +1567,8 @@ def main():
                         'fabric-force-sync': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'fabric-object': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'fabric-object-source': {'v_range': [['8.0.0', '']], 'choices': ['member', 'local', 'root'], 'type': 'str'},
-                        'uuid': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                        'uuid': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                        'pqc-policy': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
                     },
                     'elements': 'dict'
                 },
@@ -1657,13 +1682,14 @@ def main():
                 'transport-protocol': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['udp', 'tcp', 'tls'], 'type': 'str'},
                 'client-cert': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                 'ca-cert': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
-                'call-station-id-type': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['legacy', 'IP', 'MAC'], 'type': 'str'},
+                'call-station-id-type': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['legacy', 'IP', 'MAC', 'MAC-INTF'], 'type': 'str'},
                 'source-ip-interface': {'v_range': [['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                 'vrf-select': {'v_range': [['7.6.4', '']], 'type': 'int'},
                 'fabric-force-sync': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'fabric-object': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'fabric-object-source': {'v_range': [['8.0.0', '']], 'choices': ['member', 'local', 'root'], 'type': 'str'},
-                'uuid': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                'uuid': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                'pqc-policy': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

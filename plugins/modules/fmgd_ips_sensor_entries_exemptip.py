@@ -122,7 +122,8 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/ips/sensor/{sensor}/entries/{entries}/exempt-ip'
+        '/pm/config/device/{device}/vdom/{vdom}/ips/sensor/{sensor}/entries/{entries}/exempt-ip',
+        '/pm/config/device/{device}/global/ips/sensor/{sensor}/entries/{entries}/exempt-ip'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},

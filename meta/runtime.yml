@@ -18,6 +18,9 @@ action_groups:
     - fmgd_antivirus_quarantine
     - fmgd_antivirus_settings
     - fmgd_application_categories
+    - fmgd_application_classification
+    - fmgd_application_classificationrule
+    - fmgd_application_classificationscope
     - fmgd_application_classificationsettings
     - fmgd_application_custom
     - fmgd_application_group
@@ -314,6 +317,8 @@ action_groups:
     - fmgd_gtp_ieallowlist
     - fmgd_gtp_ieallowlist_entries
     - fmgd_gtp_rattimeoutprofile
+    - fmgd_guinotifications_eventalerts
+    - fmgd_guinotifications_settings
     - fmgd_icap_localserver
     - fmgd_icap_localserver_icapservice
     - fmgd_icap_profile
@@ -362,24 +367,34 @@ action_groups:
     - fmgd_log_customformat
     - fmgd_log_customformat_logtemplates
     - fmgd_log_disk_filter
+    - fmgd_log_disk_filter_excludelist
+    - fmgd_log_disk_filter_excludelist_fields
     - fmgd_log_disk_filter_freestyle
     - fmgd_log_disk_setting
     - fmgd_log_eventfilter
     - fmgd_log_fortianalyzer2_filter
+    - fmgd_log_fortianalyzer2_filter_excludelist
+    - fmgd_log_fortianalyzer2_filter_excludelist_fields
     - fmgd_log_fortianalyzer2_filter_freestyle
     - fmgd_log_fortianalyzer2_overridefilter
     - fmgd_log_fortianalyzer2_overridefilter_freestyle
     - fmgd_log_fortianalyzer2_overridesetting
     - fmgd_log_fortianalyzer2_setting
     - fmgd_log_fortianalyzer3_filter
+    - fmgd_log_fortianalyzer3_filter_excludelist
+    - fmgd_log_fortianalyzer3_filter_excludelist_fields
     - fmgd_log_fortianalyzer3_filter_freestyle
     - fmgd_log_fortianalyzer3_overridefilter
     - fmgd_log_fortianalyzer3_overridefilter_freestyle
     - fmgd_log_fortianalyzer3_overridesetting
     - fmgd_log_fortianalyzer3_setting
     - fmgd_log_fortianalyzer_filter
+    - fmgd_log_fortianalyzer_filter_excludelist
+    - fmgd_log_fortianalyzer_filter_excludelist_fields
     - fmgd_log_fortianalyzer_filter_freestyle
     - fmgd_log_fortianalyzer_overridefilter
+    - fmgd_log_fortianalyzer_overridefilter_excludelist
+    - fmgd_log_fortianalyzer_overridefilter_excludelist_fields
     - fmgd_log_fortianalyzer_overridefilter_freestyle
     - fmgd_log_fortianalyzer_overridesetting
     - fmgd_log_fortianalyzer_setting
@@ -390,22 +405,32 @@ action_groups:
     - fmgd_log_fortianalyzercloud_overridesetting
     - fmgd_log_fortianalyzercloud_setting
     - fmgd_log_fortiguard_filter
+    - fmgd_log_fortiguard_filter_excludelist
+    - fmgd_log_fortiguard_filter_excludelist_fields
     - fmgd_log_fortiguard_filter_freestyle
     - fmgd_log_fortiguard_overridefilter
+    - fmgd_log_fortiguard_overridefilter_excludelist
+    - fmgd_log_fortiguard_overridefilter_excludelist_fields
     - fmgd_log_fortiguard_overridefilter_freestyle
     - fmgd_log_fortiguard_overridesetting
     - fmgd_log_fortiguard_setting
     - fmgd_log_guidisplay
     - fmgd_log_memory_filter
+    - fmgd_log_memory_filter_excludelist
+    - fmgd_log_memory_filter_excludelist_fields
     - fmgd_log_memory_filter_freestyle
     - fmgd_log_memory_globalsetting
     - fmgd_log_memory_setting
     - fmgd_log_nulldevice_filter
+    - fmgd_log_nulldevice_filter_excludelist
+    - fmgd_log_nulldevice_filter_excludelist_fields
     - fmgd_log_nulldevice_filter_freestyle
     - fmgd_log_nulldevice_setting
     - fmgd_log_setting
     - fmgd_log_slbc_globalsetting
     - fmgd_log_syslogd2_filter
+    - fmgd_log_syslogd2_filter_excludelist
+    - fmgd_log_syslogd2_filter_excludelist_fields
     - fmgd_log_syslogd2_filter_freestyle
     - fmgd_log_syslogd2_overridefilter
     - fmgd_log_syslogd2_overridefilter_freestyle
@@ -416,6 +441,8 @@ action_groups:
     - fmgd_log_syslogd2_setting_customfieldname
     - fmgd_log_syslogd2_setting_logtemplates
     - fmgd_log_syslogd3_filter
+    - fmgd_log_syslogd3_filter_excludelist
+    - fmgd_log_syslogd3_filter_excludelist_fields
     - fmgd_log_syslogd3_filter_freestyle
     - fmgd_log_syslogd3_overridefilter
     - fmgd_log_syslogd3_overridefilter_freestyle
@@ -426,6 +453,8 @@ action_groups:
     - fmgd_log_syslogd3_setting_customfieldname
     - fmgd_log_syslogd3_setting_logtemplates
     - fmgd_log_syslogd4_filter
+    - fmgd_log_syslogd4_filter_excludelist
+    - fmgd_log_syslogd4_filter_excludelist_fields
     - fmgd_log_syslogd4_filter_freestyle
     - fmgd_log_syslogd4_overridefilter
     - fmgd_log_syslogd4_overridefilter_freestyle
@@ -436,8 +465,12 @@ action_groups:
     - fmgd_log_syslogd4_setting_customfieldname
     - fmgd_log_syslogd4_setting_logtemplates
     - fmgd_log_syslogd_filter
+    - fmgd_log_syslogd_filter_excludelist
+    - fmgd_log_syslogd_filter_excludelist_fields
     - fmgd_log_syslogd_filter_freestyle
     - fmgd_log_syslogd_overridefilter
+    - fmgd_log_syslogd_overridefilter_excludelist
+    - fmgd_log_syslogd_overridefilter_excludelist_fields
     - fmgd_log_syslogd_overridefilter_freestyle
     - fmgd_log_syslogd_overridesetting
     - fmgd_log_syslogd_overridesetting_customfieldname
@@ -459,6 +492,8 @@ action_groups:
     - fmgd_log_threatweight_malware
     - fmgd_log_threatweight_web
     - fmgd_log_webtrends_filter
+    - fmgd_log_webtrends_filter_excludelist
+    - fmgd_log_webtrends_filter_excludelist_fields
     - fmgd_log_webtrends_filter_freestyle
     - fmgd_log_webtrends_setting
     - fmgd_monitoring_np6ipsecengine
@@ -521,6 +556,7 @@ action_groups:
     - fmgd_router_bgp_network6
     - fmgd_router_bgp_redistribute
     - fmgd_router_bgp_redistribute6
+    - fmgd_router_bgp_rpkiserver
     - fmgd_router_bgp_vrf
     - fmgd_router_bgp_vrf6
     - fmgd_router_bgp_vrf6_leaktarget
@@ -542,6 +578,8 @@ action_groups:
     - fmgd_router_isis_summaryaddress6
     - fmgd_router_keychain
     - fmgd_router_keychain_key
+    - fmgd_router_largecommunitylist
+    - fmgd_router_largecommunitylist_rule
     - fmgd_router_multicast
     - fmgd_router_multicast6
     - fmgd_router_multicast6_interface
@@ -612,6 +650,7 @@ action_groups:
     - fmgd_router_setting
     - fmgd_router_static
     - fmgd_router_static6
+    - fmgd_router_vrf
     - fmgd_rule_fmwp
     - fmgd_rule_otdt
     - fmgd_rule_otvp
@@ -744,9 +783,13 @@ action_groups:
     - fmgd_system_admin_trusthosts
     - fmgd_system_affinityinterrupt
     - fmgd_system_affinitypacketredistribution
+    - fmgd_system_alarm
+    - fmgd_system_alarm_groups
+    - fmgd_system_alarm_groups_fwpolicyviolations
     - fmgd_system_alias
     - fmgd_system_apiuser
     - fmgd_system_apiuser_trusthost
+    - fmgd_system_app
     - fmgd_system_arptable
     - fmgd_system_autoinstall
     - fmgd_system_automationaction
@@ -782,8 +825,13 @@ action_groups:
     - fmgd_system_csf_sharedobjects_objects_keys
     - fmgd_system_csf_trustedlist
     - fmgd_system_customlanguage
+    - fmgd_system_cwmp
     - fmgd_system_ddns
     - fmgd_system_dedicatedmgmt
+    - fmgd_system_devicemonitormaclist
+    - fmgd_system_devicemonitormaclist_entries
+    - fmgd_system_devicestatusmonitor
+    - fmgd_system_devicestatusmonitor_filters
     - fmgd_system_deviceupgrade
     - fmgd_system_deviceupgrade_knownhamembers
     - fmgd_system_deviceupgradeexemptions
@@ -887,8 +935,13 @@ action_groups:
     - fmgd_system_interface_vrrp_proxyarp
     - fmgd_system_interface_wifinetworks
     - fmgd_system_ipam
+    - fmgd_system_ipam_pool
+    - fmgd_system_ipam_pool6
+    - fmgd_system_ipam_pool6_exclude
+    - fmgd_system_ipam_pool_exclude
     - fmgd_system_ipam_pools
     - fmgd_system_ipam_pools_exclude
+    - fmgd_system_ipam_rule
     - fmgd_system_ipam_rules
     - fmgd_system_ipiptunnel
     - fmgd_system_ips
@@ -901,6 +954,7 @@ action_groups:
     - fmgd_system_isfqueueprofile
     - fmgd_system_linkmonitor
     - fmgd_system_linkmonitor_serverlist
+    - fmgd_system_linksyncgroup
     - fmgd_system_lldp_networkpolicy
     - fmgd_system_lldp_networkpolicy_guest
     - fmgd_system_lldp_networkpolicy_guestvoicesignaling
@@ -937,6 +991,7 @@ action_groups:
     - fmgd_system_np6xlite
     - fmgd_system_np6xlite_fpanomaly
     - fmgd_system_np6xlite_hpe
+    - fmgd_system_npu_congestionhandlingmode
     - fmgd_system_npu_dswdtsprofile
     - fmgd_system_npu_npqueues
     - fmgd_system_npu_portcpumap
@@ -946,9 +1001,11 @@ action_groups:
     - fmgd_system_npusetting_prp
     - fmgd_system_npuvlink
     - fmgd_system_ntp
+    - fmgd_system_ntp_keys
     - fmgd_system_ntp_ntpserver
     - fmgd_system_objecttag
     - fmgd_system_objecttagging
+    - fmgd_system_openidconnect
     - fmgd_system_passwordpolicy
     - fmgd_system_passwordpolicyguestadmin
     - fmgd_system_pcpserver
@@ -1000,6 +1057,7 @@ action_groups:
     - fmgd_system_replacemsggroup_utm
     - fmgd_system_replacemsggroup_webproxy
     - fmgd_system_replacemsgimage
+    - fmgd_system_resourcelimits
     - fmgd_system_saml
     - fmgd_system_saml_serviceproviders
     - fmgd_system_saml_serviceproviders_assertionattributes
@@ -1093,6 +1151,7 @@ action_groups:
     - fmgd_system_wireless_settings
     - fmgd_system_zone
     - fmgd_system_zone_tagging
+    - fmgd_telemetrycontroller_application_custom
     - fmgd_user_adgrp
     - fmgd_user_certificate
     - fmgd_user_domaincontroller
@@ -1134,6 +1193,19 @@ action_groups:
     - fmgd_videofilter_youtubekey
     - fmgd_virtualpatch_profile
     - fmgd_virtualpatch_profile_exemption
+    - fmgd_voicecontroller_managedvoice
+    - fmgd_voicecontroller_managedvoice_autoattendant
+    - fmgd_voicecontroller_managedvoice_autoattendant_keyaction
+    - fmgd_voicecontroller_managedvoice_dialplanquicksetup
+    - fmgd_voicecontroller_managedvoice_extensionringgroup
+    - fmgd_voicecontroller_managedvoice_extensionuser
+    - fmgd_voicecontroller_managedvoice_pbxlocation
+    - fmgd_voicecontroller_managedvoice_routerstatic
+    - fmgd_voicecontroller_managedvoice_soundfile
+    - fmgd_voicecontroller_managedvoice_systeminterface
+    - fmgd_voicecontroller_managedvoice_trunksippeer
+    - fmgd_voicecontroller_promptlanguage
+    - fmgd_voicecontroller_voiceprofile
     - fmgd_voip_profile
     - fmgd_voip_profile_msrp
     - fmgd_voip_profile_sccp
@@ -1260,6 +1332,8 @@ action_groups:
     - fmgd_webfilter_profile
     - fmgd_webfilter_profile_antiphish_custompatterns
     - fmgd_webfilter_profile_antiphish_inspectionentries
+    - fmgd_webfilter_profile_ftgdimageclassification
+    - fmgd_webfilter_profile_ftgdimageclassification_rules
     - fmgd_webfilter_profile_ftgdwf
     - fmgd_webfilter_profile_ftgdwf_filters
     - fmgd_webfilter_profile_ftgdwf_quota

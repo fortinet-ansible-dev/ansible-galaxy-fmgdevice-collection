@@ -110,6 +110,11 @@ options:
         type: str
         description: Action to be taken when matched UDP packet is not QUIC.
         choices: ['block', 'allow']
+      tls_handshake_mode:
+        aliases: ['tls-handshake-mode']
+        type: str
+        description: Proxy-mode TLS handshake negotiation behaviour.
+        choices: ['sync', 'dual']
 '''
 
 EXAMPLES = '''
@@ -140,6 +145,7 @@ EXAMPLES = '''
           # untrusted_server_cert: <value in [allow, block, ignore]>
           # min_allowed_ssl_version: <value in [ssl-3.0, tls-1.0, tls-1.1, ...]>
           # udp_not_quic: <value in [block, allow]>
+          # tls_handshake_mode: <value in [sync, dual]>
 '''
 
 RETURN = '''
@@ -221,7 +227,8 @@ def main():
                     'choices': ['ssl-3.0', 'tls-1.0', 'tls-1.1', 'tls-1.2', 'tls-1.3'],
                     'type': 'str'
                 },
-                'udp-not-quic': {'v_range': [['7.6.4', '']], 'choices': ['block', 'allow'], 'type': 'str'}
+                'udp-not-quic': {'v_range': [['7.6.4', '']], 'choices': ['block', 'allow'], 'type': 'str'},
+                'tls-handshake-mode': {'v_range': [['8.0.1', '']], 'choices': ['sync', 'dual'], 'type': 'str'}
             }
         }
     }

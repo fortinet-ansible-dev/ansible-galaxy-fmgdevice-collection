@@ -144,6 +144,115 @@ options:
         type: list
         elements: str
         description: Configure IPAM pool subnet, Class A - Class B subnet.
+      dhcp_intf_conflict_check:
+        aliases: ['dhcp-intf-conflict-check']
+        type: str
+        description: Enable/disable IPAM conflict check on interfaces configured with DHCP mode
+        choices: ['disable', 'enable']
+      pool:
+        type: list
+        elements: dict
+        description: Pool.
+        suboptions:
+          description:
+            type: str
+            description: Description.
+          exclude:
+            type: list
+            elements: dict
+            description: Exclude.
+            suboptions:
+              ID:
+                type: int
+                description: Exclude ID.
+              exclude_subnet:
+                aliases: ['exclude-subnet']
+                type: list
+                elements: str
+                description: Configure subnet to exclude from the IPAM pool.
+          name:
+            type: str
+            description: IPAM IPv4 pool name.
+          subnet:
+            type: list
+            elements: str
+            description: Configure IPAM pool subnet, Class A - Class B subnet.
+      pool6:
+        type: list
+        elements: dict
+        description: Pool6.
+        suboptions:
+          description:
+            type: str
+            description: Description.
+          exclude:
+            type: list
+            elements: dict
+            description: Exclude.
+            suboptions:
+              ID:
+                type: int
+                description: Exclude ID.
+              exclude_subnet:
+                aliases: ['exclude-subnet']
+                type: str
+                description: Configure ipv6 subnet to exclude from the IPAM pool.
+          name:
+            type: str
+            description: IPAM IPv6 pool name.
+          subnet:
+            type: str
+            description: Configure IPAM IPv6 pool subnet.
+      rule:
+        type: list
+        elements: dict
+        description: Rule.
+        suboptions:
+          description:
+            type: str
+            description: Description.
+          device:
+            type: list
+            elements: str
+            description: Configure serial number or wildcard of FortiGate to match.
+          dhcp:
+            type: str
+            description: Enable/disable DHCP server for matching IPAM interfaces.
+            choices: ['disable', 'enable']
+          dhcp_template:
+            aliases: ['dhcp-template']
+            type: list
+            elements: str
+            description: DHCP template for assigned interface.
+          item_name:
+            aliases: ['item-name']
+            type: list
+            elements: str
+            description: Configure name or wildcard of item to match.
+          item_type:
+            aliases: ['item-type']
+            type: str
+            description: Configure whether item is an interface or an address.
+            choices: ['interface', 'address']
+          name:
+            type: str
+            description: IPAM rule name.
+          pool:
+            type: list
+            elements: str
+            description: Configure name of IPAM IPv4 pool to use.
+          pool6:
+            type: list
+            elements: str
+            description: Configure name of IPAM IPv6 pool to use.
+          role:
+            type: str
+            description: Configure role of interface to match.
+            choices: ['any', 'lan', 'wan', 'dmz', 'undefined']
+          vdom:
+            type: list
+            elements: str
+            description: Configure which VDOMs have access to this IPAM rule.
 '''
 
 EXAMPLES = '''
@@ -184,6 +293,33 @@ EXAMPLES = '''
           # server_type: <value in [cloud, fabric-root]>
           # status: <value in [disable, enable]>
           # pool_subnet: <list or string>
+          # dhcp_intf_conflict_check: <value in [disable, enable]>
+          # pool:
+          #   - description: <string>
+          #     exclude:
+          #       - ID: <integer>
+          #         exclude_subnet: <list or string>
+          #     name: <string>
+          #     subnet: <list or string>
+          # pool6:
+          #   - description: <string>
+          #     exclude:
+          #       - ID: <integer>
+          #         exclude_subnet: <string>
+          #     name: <string>
+          #     subnet: <string>
+          # rule:
+          #   - description: <string>
+          #     device: <list or string>
+          #     dhcp: <value in [disable, enable]>
+          #     dhcp_template: <list or string>
+          #     item_name: <list or string>
+          #     item_type: <value in [interface, address]>
+          #     name: <string>
+          #     pool: <list or string>
+          #     pool6: <list or string>
+          #     role: <value in [any, lan, wan, ...]>
+          #     vdom: <list or string>
 '''
 
 RETURN = '''
@@ -275,16 +411,70 @@ def main():
                         'name': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'pool': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                         'role': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['any', 'lan', 'wan', 'dmz', 'undefined'], 'type': 'str'},
-                        'dhcp-template': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
-                        'item-name': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
-                        'item-type': {'v_range': [['8.0.0', '']], 'choices': ['interface', 'address'], 'type': 'str'},
-                        'vdom': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'}
+                        'dhcp-template': {'v_range': [['8.0.0', '8.0.0']], 'type': 'list', 'elements': 'str'},
+                        'item-name': {'v_range': [['8.0.0', '8.0.0']], 'type': 'list', 'elements': 'str'},
+                        'item-type': {'v_range': [['8.0.0', '8.0.0']], 'choices': ['interface', 'address'], 'type': 'str'},
+                        'vdom': {'v_range': [['8.0.0', '8.0.0']], 'type': 'list', 'elements': 'str'}
                     },
                     'elements': 'dict'
                 },
                 'server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['cloud', 'fabric-root'], 'type': 'str'},
                 'status': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'pool-subnet': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'}
+                'pool-subnet': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
+                'dhcp-intf-conflict-check': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'pool': {
+                    'v_range': [['8.0.1', '']],
+                    'type': 'list',
+                    'options': {
+                        'description': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                        'exclude': {
+                            'v_range': [['8.0.1', '']],
+                            'type': 'list',
+                            'options': {
+                                'ID': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                                'exclude-subnet': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
+                            },
+                            'elements': 'dict'
+                        },
+                        'name': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                        'subnet': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
+                    },
+                    'elements': 'dict'
+                },
+                'pool6': {
+                    'v_range': [['8.0.1', '']],
+                    'type': 'list',
+                    'options': {
+                        'description': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                        'exclude': {
+                            'v_range': [['8.0.1', '']],
+                            'type': 'list',
+                            'options': {'ID': {'v_range': [['8.0.1', '']], 'type': 'int'}, 'exclude-subnet': {'v_range': [['8.0.1', '']], 'type': 'str'}},
+                            'elements': 'dict'
+                        },
+                        'name': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                        'subnet': {'v_range': [['8.0.1', '']], 'type': 'str'}
+                    },
+                    'elements': 'dict'
+                },
+                'rule': {
+                    'v_range': [['8.0.1', '']],
+                    'type': 'list',
+                    'options': {
+                        'description': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                        'device': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                        'dhcp': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'dhcp-template': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                        'item-name': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                        'item-type': {'v_range': [['8.0.1', '']], 'choices': ['interface', 'address'], 'type': 'str'},
+                        'name': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                        'pool': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                        'pool6': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                        'role': {'v_range': [['8.0.1', '']], 'choices': ['any', 'lan', 'wan', 'dmz', 'undefined'], 'type': 'str'},
+                        'vdom': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
+                    },
+                    'elements': 'dict'
+                }
             }
         }
     }

@@ -120,7 +120,8 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/virtual-patch/profile/{profile}/exemption'
+        '/pm/config/device/{device}/vdom/{vdom}/virtual-patch/profile/{profile}/exemption',
+        '/pm/config/device/{device}/global/virtual-patch/profile/{profile}/exemption'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},

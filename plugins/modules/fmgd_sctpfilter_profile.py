@@ -150,7 +150,8 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/sctp-filter/profile'
+        '/pm/config/device/{device}/vdom/{vdom}/sctp-filter/profile',
+        '/pm/config/device/{device}/global/sctp-filter/profile'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},

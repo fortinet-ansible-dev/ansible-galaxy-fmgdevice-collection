@@ -469,6 +469,11 @@ options:
             aliases: ['url-pattern']
             type: str
             description: Url pattern.
+      dns_result_preference:
+        aliases: ['dns-result-preference']
+        type: str
+        description: Configure DNS result preference
+        choices: ['ipv4-only', 'ipv6-only', 'ipv46']
 '''
 
 EXAMPLES = '''
@@ -558,6 +563,7 @@ EXAMPLES = '''
           #   - name: <string>
           #     service_connector: <list or string>
           #     url_pattern: <string>
+          # dns_result_preference: <value in [ipv4-only, ipv6-only, ipv46]>
 '''
 
 RETURN = '''
@@ -791,7 +797,8 @@ def main():
                         'url-pattern': {'v_range': [['7.6.4', '']], 'type': 'str'}
                     },
                     'elements': 'dict'
-                }
+                },
+                'dns-result-preference': {'v_range': [['8.0.1', '']], 'choices': ['ipv4-only', 'ipv6-only', 'ipv46'], 'type': 'str'}
             }
         }
     }

@@ -52,7 +52,7 @@ options:
         aliases: ['key-type']
         type: str
         description: Select NTP authentication type.
-        choices: ['SHA1', 'SHA256', 'MD5']
+        choices: ['SHA1', 'SHA256', 'MD5', 'AES128']
       ntpv3:
         type: str
         description: Enable to use NTPv3 instead of NTPv4.
@@ -92,7 +92,7 @@ EXAMPLES = '''
           # ip_type: <value in [IPv6, IPv4, Both]>
           # key: <list or string>
           # key_id: <integer>
-          # key_type: <value in [SHA1, SHA256, MD5]>
+          # key_type: <value in [SHA1, SHA256, MD5, ...]>
           # ntpv3: <value in [disable, enable]>
           # server: <string>
           # interface: <list or string>
@@ -159,7 +159,7 @@ def main():
                 'ip-type': {'v_range': [['7.4.3', '']], 'choices': ['IPv6', 'IPv4', 'Both'], 'type': 'str'},
                 'key': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
                 'key-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'no_log': True, 'type': 'int'},
-                'key-type': {'v_range': [['7.4.3', '']], 'choices': ['SHA1', 'SHA256', 'MD5'], 'type': 'str'},
+                'key-type': {'v_range': [['7.4.3', '']], 'choices': ['SHA1', 'SHA256', 'MD5', 'AES128'], 'type': 'str'},
                 'ntpv3': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'server': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                 'interface': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},

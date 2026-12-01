@@ -12,7 +12,7 @@ ANSIBLE_METADATA = {'status': ['preview'],
 DOCUMENTATION = '''
 ---
 module: fmgd_icap_localserver_icapservice
-short_description: Device vdom icap local server icap service
+short_description: Set up services for local ICAP server.
 version_added: "1.1.0"
 extends_documentation_fragment:
   - fortinet.fmgdevice.general
@@ -89,7 +89,7 @@ EXAMPLES = '''
   connection: httpapi
   gather_facts: false
   tasks:
-    - name: Device vdom icap local server icap service
+    - name: Set up services for local ICAP server.
       fortinet.fmgdevice.fmgd_icap_localserver_icapservice:
         # workspace_locking_adom: <global or your adom name>
         device: <your own value>

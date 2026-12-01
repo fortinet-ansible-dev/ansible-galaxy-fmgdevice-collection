@@ -183,7 +183,8 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/antivirus/profile/{profile}/smtp'
+        '/pm/config/device/{device}/vdom/{vdom}/antivirus/profile/{profile}/smtp',
+        '/pm/config/device/{device}/global/antivirus/profile/{profile}/smtp'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},

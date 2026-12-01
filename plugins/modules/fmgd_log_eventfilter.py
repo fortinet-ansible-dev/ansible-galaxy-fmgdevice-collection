@@ -152,6 +152,11 @@ options:
         type: str
         description: Enable/disable Forti Security Module logging.
         choices: ['disable', 'enable']
+      voice_controller:
+        aliases: ['voice-controller']
+        type: str
+        description: Enable/disable Voice-Controller logging.
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -194,6 +199,7 @@ EXAMPLES = '''
           # web_svc: <value in [disable, enable]>
           # nftables: <value in [disable, enable]>
           # ftnt_sec_mod: <value in [disable, enable]>
+          # voice_controller: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -278,7 +284,8 @@ def main():
                 'telemetry': {'v_range': [['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'web-svc': {'v_range': [['7.4.9', '7.4.11'], ['7.6.5', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'nftables': {'v_range': [['7.6.7', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'ftnt-sec-mod': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'ftnt-sec-mod': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'voice-controller': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

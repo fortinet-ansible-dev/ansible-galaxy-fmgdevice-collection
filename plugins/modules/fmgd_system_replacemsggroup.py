@@ -985,7 +985,8 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/system/replacemsg-group'
+        '/pm/config/device/{device}/vdom/{vdom}/system/replacemsg-group',
+        '/pm/config/device/{device}/global/system/replacemsg-group'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},

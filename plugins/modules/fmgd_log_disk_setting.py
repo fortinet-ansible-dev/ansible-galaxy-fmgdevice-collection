@@ -154,7 +154,7 @@ options:
         choices: ['traffic', 'event', 'virus', 'webfilter', 'attack', 'spamfilter', 'voip', 'dlp',
                   'app-ctrl', 'netscan', 'dlp-archive', 'IPS', 'anomaly', 'waf', 'gtp', 'dns',
                   'emailfilter', 'ssh', 'ssl', 'cifs', 'file-filter', 'icap', 'ztna', 'http',
-                  'virtual-patch', 'debug']
+                  'virtual-patch', 'debug', 'forti-switch', 'casb', 'llm']
       uploaduser:
         type: str
         description: Username required to log into the FTP server to upload disk log files.
@@ -213,7 +213,7 @@ EXAMPLES = '''
           # uploadtype: ["traffic", "event", "virus", "webfilter", "attack", "spamfilter", "voip",
           #              "dlp", "app-ctrl", "netscan", "dlp-archive", "IPS", "anomaly", "waf",
           #              "gtp", "dns", "emailfilter", "ssh", "ssl", "cifs", "file-filter", "icap",
-          #              "ztna", "http", "virtual-patch", "debug"]
+          #              "ztna", "http", "virtual-patch", "debug", "forti-switch", "casb", "llm"]
           # uploaduser: <string>
           # vrf_select: <integer>
           # upload_file_format: <value in [default, lz4]>
@@ -317,7 +317,7 @@ def main():
                     'choices': [
                         'traffic', 'event', 'virus', 'webfilter', 'attack', 'spamfilter', 'voip', 'dlp', 'app-ctrl', 'netscan', 'dlp-archive', 'IPS',
                         'anomaly', 'waf', 'gtp', 'dns', 'emailfilter', 'ssh', 'ssl', 'cifs', 'file-filter', 'icap', 'ztna', 'http', 'virtual-patch',
-                        'debug'
+                        'debug', 'forti-switch', 'casb', 'llm'
                     ],
                     'elements': 'str'
                 },

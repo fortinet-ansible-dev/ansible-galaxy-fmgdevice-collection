@@ -1685,9 +1685,9 @@ def main():
                 'peer-egress-shaping': {'v_range': [['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'dns-suffix-search': {'v_range': [['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                 'peer-egress-shaping-value': {'v_range': [['7.6.4', '']], 'type': 'int'},
-                'multipath': {'v_range': [['7.6.7', '7.6.7']], 'type': 'int'},
+                'multipath': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'type': 'int'},
                 'ztna-cert-scim-authorization': {
-                    'v_range': [['7.6.7', '7.6.7']],
+                    'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']],
                     'choices': ['user-name', 'display-name', 'external-id', 'email', 'disable'],
                     'type': 'str'
                 },

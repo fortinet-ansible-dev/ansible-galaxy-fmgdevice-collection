@@ -114,6 +114,11 @@ options:
             aliases: ['vrf-select']
             type: int
             description: VRF ID used for connection to server.
+          source_ip_interface:
+            aliases: ['source-ip-interface']
+            type: list
+            elements: str
+            description: Source IP interface for communication with the TACACS+ server.
       interface:
         type: list
         elements: str
@@ -167,6 +172,11 @@ options:
         aliases: ['vrf-select']
         type: int
         description: VRF ID used for connection to server.
+      source_ip_interface:
+        aliases: ['source-ip-interface']
+        type: list
+        elements: str
+        description: Source IP interface for communication with the TACACS+ server.
 '''
 
 EXAMPLES = '''
@@ -203,6 +213,7 @@ EXAMPLES = '''
           #     tertiary_key: <list or string>
           #     tertiary_server: <string>
           #     vrf_select: <integer>
+          #     source_ip_interface: <list or string>
           # interface: <list or string>
           # interface_select_method: <value in [auto, sdwan, specify]>
           # key: <list or string>
@@ -215,6 +226,7 @@ EXAMPLES = '''
           # tertiary_server: <string>
           # status_ttl: <integer>
           # vrf_select: <integer>
+          # source_ip_interface: <list or string>
 '''
 
 RETURN = '''
@@ -308,7 +320,8 @@ def main():
                         'status-ttl': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
                         'tertiary-key': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
                         'tertiary-server': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'vrf-select': {'v_range': [['7.6.4', '']], 'type': 'int'}
+                        'vrf-select': {'v_range': [['7.6.4', '']], 'type': 'int'},
+                        'source-ip-interface': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
                     },
                     'elements': 'dict'
                 },
@@ -324,7 +337,8 @@ def main():
                 'tertiary-key': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
                 'tertiary-server': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                 'status-ttl': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
-                'vrf-select': {'v_range': [['7.6.4', '']], 'type': 'int'}
+                'vrf-select': {'v_range': [['7.6.4', '']], 'type': 'int'},
+                'source-ip-interface': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
             }
         }
     }

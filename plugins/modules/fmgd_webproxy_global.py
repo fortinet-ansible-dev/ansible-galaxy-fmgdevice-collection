@@ -237,6 +237,10 @@ options:
         type: str
         description: Enable/disable SSL bypass cache.
         choices: ['disable', 'enable']
+      max_header_field_count:
+        aliases: ['max-header-field-count']
+        type: int
+        description: Maximum number of header fields per HTTP message
 '''
 
 EXAMPLES = '''
@@ -294,6 +298,7 @@ EXAMPLES = '''
           # policy_partial_match: <value in [disable, enable]>
           # auth_sign_timeout: <integer>
           # ssl_bypass_cache: <value in [disable, enable]>
+          # max_header_field_count: <integer>
 '''
 
 RETURN = '''
@@ -406,7 +411,8 @@ def main():
                 'address-ip-rating': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'policy-partial-match': {'v_range': [['7.4.9', '7.4.11'], ['7.6.5', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'auth-sign-timeout': {'v_range': [['7.6.5', '']], 'type': 'int'},
-                'ssl-bypass-cache': {'v_range': [['7.6.7', '7.6.7']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'ssl-bypass-cache': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'max-header-field-count': {'v_range': [['8.0.1', '']], 'type': 'int'}
             }
         }
     }

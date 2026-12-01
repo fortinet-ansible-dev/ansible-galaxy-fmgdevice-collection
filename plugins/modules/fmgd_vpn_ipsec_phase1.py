@@ -1401,7 +1401,7 @@ def main():
                 'qkd-hybrid': {'v_range': [['7.6.3', '']], 'choices': ['disable', 'require', 'allow'], 'type': 'str'},
                 'dns-suffix-search': {'v_range': [['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                 'ztna-cert-scim-authorization': {
-                    'v_range': [['7.6.7', '7.6.7']],
+                    'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']],
                     'choices': ['user-name', 'display-name', 'external-id', 'email', 'disable'],
                     'type': 'str'
                 },

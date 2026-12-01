@@ -47,7 +47,7 @@ options:
         elements: str
         description: Network protocols.
         choices: ['http', 'ssh', 'telnet', 'ftp', 'dns', 'smtp', 'pop3', 'imap', 'snmp', 'nntp',
-                  'https']
+                  'https', 'quic']
       violation_action:
         aliases: ['violation-action']
         type: str
@@ -72,7 +72,7 @@ EXAMPLES = '''
           id: 0 # Required variable, integer
           # port: <integer>
           # services: ["http", "ssh", "telnet", "ftp", "dns", "smtp", "pop3", "imap", "snmp",
-          #            "nntp", "https"]
+          #            "nntp", "https", "quic"]
           # violation_action: <value in [block, monitor, pass]>
 '''
 
@@ -123,7 +123,8 @@ from ansible_collections.fortinet.fmgdevice.plugins.module_utils.common import g
 
 def main():
     urls_list = [
-        '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}/default-network-services'
+        '/pm/config/device/{device}/vdom/{vdom}/application/list/{list}/default-network-services',
+        '/pm/config/device/{device}/global/application/list/{list}/default-network-services'
     ]
     module_arg_spec = {
         'device': {'required': True, 'type': 'str'},
@@ -137,7 +138,7 @@ def main():
                 'services': {
                     'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                     'type': 'list',
-                    'choices': ['http', 'ssh', 'telnet', 'ftp', 'dns', 'smtp', 'pop3', 'imap', 'snmp', 'nntp', 'https'],
+                    'choices': ['http', 'ssh', 'telnet', 'ftp', 'dns', 'smtp', 'pop3', 'imap', 'snmp', 'nntp', 'https', 'quic'],
                     'elements': 'str'
                 },
                 'violation-action': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['block', 'monitor', 'pass'], 'type': 'str'}

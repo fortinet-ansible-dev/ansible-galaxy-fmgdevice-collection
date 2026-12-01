@@ -859,7 +859,7 @@ def main():
                     'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                     'type': 'list',
                     'options': {
-                        '_image-base64': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        '_image-base64': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         '_scope': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                             'type': 'list',
@@ -882,13 +882,13 @@ def main():
                         'country': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                         'dirty': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['dirty', 'clean'], 'type': 'str'},
                         'end-ip': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'end-mac': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'end-mac': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'epg-name': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'fabric-object': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'filter': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'fqdn': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'fsso-group': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
-                        'global-object': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
+                        'global-object': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'int'},
                         'hw-model': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'hw-vendor': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'interface': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
@@ -907,7 +907,7 @@ def main():
                         'sdn-addr-type': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['private', 'public', 'all'], 'type': 'str'},
                         'sdn-tag': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'start-ip': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'start-mac': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'start-mac': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'sub-type': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                             'choices': [
@@ -921,7 +921,7 @@ def main():
                         'sw-version': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'tag-detection-level': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'tag-type': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'tags': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
+                        'tags': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'list', 'elements': 'str'},
                         'tenant': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'type': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
@@ -931,9 +931,9 @@ def main():
                             ],
                             'type': 'str'
                         },
-                        'url': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'url': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'uuid': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'visibility': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'visibility': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'wildcard': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                         'wildcard-fqdn': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'agent-id': {'v_range': [['7.6.4', '']], 'type': 'list', 'elements': 'str'},

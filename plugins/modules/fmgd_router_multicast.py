@@ -586,7 +586,7 @@ def main():
                         'state-refresh-interval': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
                         'static-group': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                         'ttl-threshold': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
-                        'update-source': {'v_range': [['7.6.7', '7.6.7']], 'type': 'list', 'elements': 'str'}
+                        'update-source': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'type': 'list', 'elements': 'str'}
                     },
                     'elements': 'dict'
                 },

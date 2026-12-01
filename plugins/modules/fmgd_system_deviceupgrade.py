@@ -31,7 +31,8 @@ options:
         aliases: ['device-type']
         type: str
         description: Fortinet device type.
-        choices: ['fortigate', 'fortiswitch', 'fortiap', 'fortiextender', 'fortiproxy']
+        choices: ['fortigate', 'fortiswitch', 'fortiap', 'fortiextender', 'fortiproxy',
+                  'fortitelemetry']
       failure_reason:
         aliases: ['failure-reason']
         type: str
@@ -41,7 +42,7 @@ options:
                   'device-not-reconnected', 'node-not-ready', 'no-final-confirmation',
                   'no-confirmation-query', 'config-error-log-nonempty', 'node-failed',
                   'csf-tree-not-supported', 'firmware-changed', 'image-missing',
-                  'suspension-timeout']
+                  'suspension-timeout', 'incompatible-version']
       ha_reboot_controller:
         aliases: ['ha-reboot-controller']
         type: str
@@ -201,7 +202,7 @@ def main():
             'options': {
                 'device-type': {
                     'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                    'choices': ['fortigate', 'fortiswitch', 'fortiap', 'fortiextender', 'fortiproxy'],
+                    'choices': ['fortigate', 'fortiswitch', 'fortiap', 'fortiextender', 'fortiproxy', 'fortitelemetry'],
                     'type': 'str'
                 },
                 'failure-reason': {
@@ -209,7 +210,8 @@ def main():
                     'choices': [
                         'none', 'internal', 'timeout', 'device-type-unsupported', 'download-failed', 'device-missing', 'version-unavailable',
                         'staging-failed', 'reboot-failed', 'device-not-reconnected', 'node-not-ready', 'no-final-confirmation', 'no-confirmation-query',
-                        'config-error-log-nonempty', 'node-failed', 'csf-tree-not-supported', 'firmware-changed', 'image-missing', 'suspension-timeout'
+                        'config-error-log-nonempty', 'node-failed', 'csf-tree-not-supported', 'firmware-changed', 'image-missing', 'suspension-timeout',
+                        'incompatible-version'
                     ],
                     'type': 'str'
                 },

@@ -1011,27 +1011,27 @@ options:
             aliases: ['send-community']
             type: str
             description: IPv4 Send community attribute to neighbor.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           send_community_evpn:
             aliases: ['send-community-evpn']
             type: str
             description: Enable/disable sending community attribute to neighbor for L2VPN EVPN address family.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           send_community_vpnv4:
             aliases: ['send-community-vpnv4']
             type: str
             description: Send community attribute to neighbor for VPNv4 address family.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           send_community_vpnv6:
             aliases: ['send-community-vpnv6']
             type: str
             description: Enable/disable sending community attribute to this neighbor for VPNv6 address family.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           send_community6:
             aliases: ['send-community6']
             type: str
             description: IPv6 Send community attribute to neighbor.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           shutdown:
             type: str
             description: Enable/disable shutdown this neighbor.
@@ -1830,27 +1830,27 @@ options:
             aliases: ['send-community']
             type: str
             description: IPv4 Send community attribute to neighbor.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           send_community_evpn:
             aliases: ['send-community-evpn']
             type: str
             description: Enable/disable sending community attribute to neighbor for L2VPN EVPN address family.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           send_community_vpnv4:
             aliases: ['send-community-vpnv4']
             type: str
             description: Send community attribute to neighbor for VPNv4 address family.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           send_community_vpnv6:
             aliases: ['send-community-vpnv6']
             type: str
             description: Enable/disable sending community attribute to this neighbor for VPNv6 address family.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           send_community6:
             aliases: ['send-community6']
             type: str
             description: IPv6 Send community attribute to neighbor.
-            choices: ['disable', 'standard', 'extended', 'both']
+            choices: ['disable', 'standard', 'extended', 'both', 'large', 'all']
           shutdown:
             type: str
             description: Enable/disable shutdown this neighbor.
@@ -2338,6 +2338,53 @@ options:
         aliases: ['display-options']
         type: int
         description: Display options.
+      route_origin_as_validation:
+        aliases: ['route-origin-as-validation']
+        type: str
+        description: Enable/disable route origin AS validation
+        choices: ['disable', 'enable']
+      rpki_server:
+        aliases: ['rpki-server']
+        type: list
+        elements: dict
+        description: Rpki server.
+        suboptions:
+          addr:
+            type: str
+            description: IPv4 address or FQDN of the server.
+          connect_timer:
+            aliases: ['connect-timer']
+            type: int
+            description: RPKI connect timer interval in seconds
+          expire_interval:
+            aliases: ['expire-interval']
+            type: int
+            description: RPKI expire interval in seconds
+          name:
+            type: str
+            description: Name.
+          port:
+            type: int
+            description: RPKI server port.
+          preference:
+            type: int
+            description: RPKI cache server preference.
+          refresh_interval:
+            aliases: ['refresh-interval']
+            type: int
+            description: RPKI refresh interval in seconds
+          retry_interval:
+            aliases: ['retry-interval']
+            type: int
+            description: RPKI retry interval in seconds
+          shutdown:
+            type: str
+            description: Enable/disable shutdown of this server.
+            choices: ['disable', 'enable']
+          transport:
+            type: str
+            description: Transport Layer Protocol.
+            choices: ['TCP']
 '''
 
 EXAMPLES = '''
@@ -2847,6 +2894,18 @@ EXAMPLES = '''
           # dampening6_suppress: <integer>
           # dampening6_unreachability_half_life: <integer>
           # display_options: <integer>
+          # route_origin_as_validation: <value in [disable, enable]>
+          # rpki_server:
+          #   - addr: <string>
+          #     connect_timer: <integer>
+          #     expire_interval: <integer>
+          #     name: <string>
+          #     port: <integer>
+          #     preference: <integer>
+          #     refresh_interval: <integer>
+          #     retry_interval: <integer>
+          #     shutdown: <value in [disable, enable]>
+          #     transport: <value in [TCP]>
 '''
 
 RETURN = '''
@@ -3195,19 +3254,27 @@ def main():
                         'route-server-client6': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'send-community': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                            'choices': ['disable', 'standard', 'extended', 'both'],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
                             'type': 'str'
                         },
-                        'send-community-evpn': {'v_range': [['7.4.3', '']], 'choices': ['disable', 'standard', 'extended', 'both'], 'type': 'str'},
+                        'send-community-evpn': {
+                            'v_range': [['7.4.3', '']],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
+                            'type': 'str'
+                        },
                         'send-community-vpnv4': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                            'choices': ['disable', 'standard', 'extended', 'both'],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
                             'type': 'str'
                         },
-                        'send-community-vpnv6': {'v_range': [['7.4.3', '']], 'choices': ['disable', 'standard', 'extended', 'both'], 'type': 'str'},
+                        'send-community-vpnv6': {
+                            'v_range': [['7.4.3', '']],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
+                            'type': 'str'
+                        },
                         'send-community6': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                            'choices': ['disable', 'standard', 'extended', 'both'],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
                             'type': 'str'
                         },
                         'shutdown': {
@@ -3437,19 +3504,27 @@ def main():
                         'route-server-client6': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'send-community': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                            'choices': ['disable', 'standard', 'extended', 'both'],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
                             'type': 'str'
                         },
-                        'send-community-evpn': {'v_range': [['7.4.3', '']], 'choices': ['disable', 'standard', 'extended', 'both'], 'type': 'str'},
+                        'send-community-evpn': {
+                            'v_range': [['7.4.3', '']],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
+                            'type': 'str'
+                        },
                         'send-community-vpnv4': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                            'choices': ['disable', 'standard', 'extended', 'both'],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
                             'type': 'str'
                         },
-                        'send-community-vpnv6': {'v_range': [['7.4.3', '']], 'choices': ['disable', 'standard', 'extended', 'both'], 'type': 'str'},
+                        'send-community-vpnv6': {
+                            'v_range': [['7.4.3', '']],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
+                            'type': 'str'
+                        },
                         'send-community6': {
                             'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                            'choices': ['disable', 'standard', 'extended', 'both'],
+                            'choices': ['disable', 'standard', 'extended', 'both', 'large', 'all'],
                             'type': 'str'
                         },
                         'shutdown': {
@@ -3654,7 +3729,7 @@ def main():
                     },
                     'elements': 'dict'
                 },
-                '_auto_override': {'v_range': [['7.4.7', '7.4.11'], ['7.6.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                '_auto_override': {'v_range': [['7.4.7', '7.4.11'], ['7.6.3', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'dampening6': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'dampening6-max-suppress-time': {'v_range': [['8.0.0', '']], 'type': 'int'},
                 'dampening6-reachability-half-life': {'v_range': [['8.0.0', '']], 'type': 'int'},
@@ -3662,7 +3737,25 @@ def main():
                 'dampening6-route-map': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
                 'dampening6-suppress': {'v_range': [['8.0.0', '']], 'type': 'int'},
                 'dampening6-unreachability-half-life': {'v_range': [['8.0.0', '']], 'type': 'int'},
-                'display-options': {'v_range': [['8.0.0', '']], 'type': 'int'}
+                'display-options': {'v_range': [['8.0.0', '']], 'type': 'int'},
+                'route-origin-as-validation': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'rpki-server': {
+                    'v_range': [['8.0.1', '']],
+                    'type': 'list',
+                    'options': {
+                        'addr': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                        'connect-timer': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                        'expire-interval': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                        'name': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                        'port': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                        'preference': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                        'refresh-interval': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                        'retry-interval': {'v_range': [['8.0.1', '']], 'type': 'int'},
+                        'shutdown': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'transport': {'v_range': [['8.0.1', '']], 'choices': ['TCP'], 'type': 'str'}
+                    },
+                    'elements': 'dict'
+                }
             }
         }
     }

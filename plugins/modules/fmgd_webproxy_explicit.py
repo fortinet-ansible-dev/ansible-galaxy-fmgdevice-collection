@@ -166,7 +166,7 @@ options:
         aliases: ['pref-dns-result']
         type: str
         description: Prefer resolving addresses using the configured IPv4 or IPv6 DNS server
-        choices: ['ipv4', 'ipv6', 'ipv4-strict', 'ipv6-strict']
+        choices: ['ipv4', 'ipv6', 'ipv4-strict', 'ipv6-strict', 'ipv4-only', 'ipv6-only']
       realm:
         type: str
         description: Authentication realm used to identify the explicit web proxy
@@ -413,7 +413,7 @@ def main():
                 },
                 'pref-dns-result': {
                     'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
-                    'choices': ['ipv4', 'ipv6', 'ipv4-strict', 'ipv6-strict'],
+                    'choices': ['ipv4', 'ipv6', 'ipv4-strict', 'ipv6-strict', 'ipv4-only', 'ipv6-only'],
                     'type': 'str'
                 },
                 'realm': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},

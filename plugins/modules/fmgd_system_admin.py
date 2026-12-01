@@ -428,6 +428,16 @@ options:
         aliases: ['openai-project-id']
         type: str
         description: OpenAI project ID.
+      gui_custom_table_menu_style:
+        aliases: ['gui-custom-table-menu-style']
+        type: str
+        description: Table menu style that overrides the admin profile setting for this admin.
+        choices: ['inline', 'bottom', 'top']
+      gui_table_menu_style_type:
+        aliases: ['gui-table-menu-style-type']
+        type: str
+        description: Use the admin profile table menu style or a custom table menu style.
+        choices: ['custom', 'inherit']
 '''
 
 EXAMPLES = '''
@@ -536,6 +546,8 @@ EXAMPLES = '''
           # openai_model: <string>
           # openai_org_id: <string>
           # openai_project_id: <string>
+          # gui_custom_table_menu_style: <value in [inline, bottom, top]>
+          # gui_table_menu_style_type: <value in [custom, inherit]>
 '''
 
 RETURN = '''
@@ -707,7 +719,9 @@ def main():
                 'openai-api-key-part2': {'v_range': [['8.0.0', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
                 'openai-model': {'v_range': [['8.0.0', '']], 'type': 'str'},
                 'openai-org-id': {'v_range': [['8.0.0', '']], 'type': 'str'},
-                'openai-project-id': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                'openai-project-id': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                'gui-custom-table-menu-style': {'v_range': [['8.0.1', '']], 'choices': ['inline', 'bottom', 'top'], 'type': 'str'},
+                'gui-table-menu-style-type': {'v_range': [['8.0.1', '']], 'choices': ['custom', 'inherit'], 'type': 'str'}
             }
         }
     }

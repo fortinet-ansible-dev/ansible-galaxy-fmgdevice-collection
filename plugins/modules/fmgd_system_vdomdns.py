@@ -105,6 +105,16 @@ options:
         aliases: ['vrf-select']
         type: int
         description: VRF ID used for connection to server.
+      cert_verify:
+        aliases: ['cert-verify']
+        type: str
+        description: Enable/disable server certificate verification for DNS over TLS/HTTPS.
+        choices: ['disable', 'enable']
+      ocsp_stapling_request:
+        aliases: ['ocsp-stapling-request']
+        type: str
+        description: Enable/disable OCSP stapling request in DoT/DoH TLS handshake.
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -136,6 +146,8 @@ EXAMPLES = '''
           # dns_over_tls: <value in [disable, enable, enforce]>
           # source_ip_interface: <list or string>
           # vrf_select: <integer>
+          # cert_verify: <value in [disable, enable]>
+          # ocsp_stapling_request: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -209,7 +221,9 @@ def main():
                 'vdom-dns': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'dns-over-tls': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '7.6.7']], 'choices': ['disable', 'enable', 'enforce'], 'type': 'str'},
                 'source-ip-interface': {'v_range': [['7.6.2', '']], 'type': 'list', 'elements': 'str'},
-                'vrf-select': {'v_range': [['7.6.2', '']], 'type': 'int'}
+                'vrf-select': {'v_range': [['7.6.2', '']], 'type': 'int'},
+                'cert-verify': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'ocsp-stapling-request': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

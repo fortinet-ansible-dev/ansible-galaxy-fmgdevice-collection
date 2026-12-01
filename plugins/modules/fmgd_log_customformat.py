@@ -47,7 +47,8 @@ options:
             description: Log category.
             choices: ['traffic', 'event', 'virus', 'webfilter', 'attack', 'spam', 'voip', 'dlp',
                       'app-ctrl', 'anomaly', 'waf', 'gtp', 'dns', 'ssh', 'ssl', 'file-filter',
-                      'icap', 'virtual-patch', 'debug']
+                      'icap', 'virtual-patch', 'debug', 'llm', 'sctp-filter', 'forti-switch',
+                      'casb']
           name:
             type: str
             description: Template name string.
@@ -150,7 +151,7 @@ def main():
                             'v_range': [['8.0.0', '']],
                             'choices': [
                                 'traffic', 'event', 'virus', 'webfilter', 'attack', 'spam', 'voip', 'dlp', 'app-ctrl', 'anomaly', 'waf', 'gtp', 'dns',
-                                'ssh', 'ssl', 'file-filter', 'icap', 'virtual-patch', 'debug'
+                                'ssh', 'ssl', 'file-filter', 'icap', 'virtual-patch', 'debug', 'llm', 'sctp-filter', 'forti-switch', 'casb'
                             ],
                             'type': 'str'
                         },

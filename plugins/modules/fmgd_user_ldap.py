@@ -318,6 +318,11 @@ options:
           uuid:
             type: str
             description: Universally Unique Identifier
+          pqc_policy:
+            aliases: ['pqc-policy']
+            type: str
+            description: Enable/disable using post-quantum cryptography for this TLS connection
+            choices: ['disable', 'enable']
       group_filter:
         aliases: ['group-filter']
         type: str
@@ -502,6 +507,11 @@ options:
       uuid:
         type: str
         description: Universally Unique Identifier
+      pqc_policy:
+        aliases: ['pqc-policy']
+        type: str
+        description: Enable/disable using post-quantum cryptography for this TLS connection
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -585,6 +595,7 @@ EXAMPLES = '''
           #     fabric_object: <value in [disable, enable]>
           #     fabric_object_source: <value in [member, local, root]>
           #     uuid: <string>
+          #     pqc_policy: <value in [disable, enable]>
           # group_filter: <string>
           # group_member_check: <value in [user-attr, group-object, posix-group-object]>
           # group_object_filter: <string>
@@ -626,6 +637,7 @@ EXAMPLES = '''
           # fabric_object: <value in [disable, enable]>
           # fabric_object_source: <value in [member, local, root]>
           # uuid: <string>
+          # pqc_policy: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -711,7 +723,7 @@ def main():
                             'type': 'str'
                         },
                         'account-key-filter': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'no_log': True, 'type': 'str'},
-                        'account-key-name': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'no_log': True, 'type': 'str'},
+                        'account-key-name': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'no_log': True, 'type': 'str'},
                         'account-key-processing': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['same', 'strip'], 'type': 'str'},
                         'account-key-upn-san': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
@@ -724,8 +736,8 @@ def main():
                         'client-cert-auth': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'cnid': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'dn': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'filter': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'group': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'filter': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
+                        'group': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'group-filter': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'group-member-check': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
@@ -733,7 +745,7 @@ def main():
                             'type': 'str'
                         },
                         'group-object-filter': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
-                        'group-object-search-base': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'group-object-search-base': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'group-search-base': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'interface': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                         'interface-select-method': {
@@ -749,7 +761,7 @@ def main():
                         'password-expiry-warning': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'password-renewal': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'port': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'int'},
-                        'retrieve-protection-profile': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
+                        'retrieve-protection-profile': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '8.0.0']], 'type': 'str'},
                         'search-type': {
                             'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                             'type': 'list',
@@ -786,12 +798,13 @@ def main():
                         'user-info-exchange-server': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                         'username': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']], 'type': 'str'},
                         'source-ip-interface': {'v_range': [['7.6.4', '']], 'type': 'list', 'elements': 'str'},
-                        'validate-server-certificate': {'v_range': [['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'validate-server-certificate': {'v_range': [['7.6.4', '8.0.0']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'vrf-select': {'v_range': [['7.6.4', '']], 'type': 'int'},
                         'fabric-force-sync': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'fabric-object': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'fabric-object-source': {'v_range': [['8.0.0', '']], 'choices': ['member', 'local', 'root'], 'type': 'str'},
-                        'uuid': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                        'uuid': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                        'pqc-policy': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
                     },
                     'elements': 'dict'
                 },
@@ -852,7 +865,8 @@ def main():
                 'fabric-force-sync': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'fabric-object': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'fabric-object-source': {'v_range': [['8.0.0', '']], 'choices': ['member', 'local', 'root'], 'type': 'str'},
-                'uuid': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                'uuid': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                'pqc-policy': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

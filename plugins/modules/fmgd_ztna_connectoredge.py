@@ -62,6 +62,10 @@ options:
         type: list
         elements: str
         description: CA certificate used for client certificate verification.
+      incoming_ip:
+        aliases: ['incoming-ip']
+        type: str
+        description: Restrict connector edge to accept sessions from this IP address.
 '''
 
 EXAMPLES = '''
@@ -83,6 +87,7 @@ EXAMPLES = '''
           # ssl_min_version: <value in [tls-1.1, tls-1.2, tls-1.3]>
           # status: <value in [disable, enable]>
           # trusted_client_ca: <list or string>
+          # incoming_ip: <string>
 '''
 
 RETURN = '''
@@ -146,7 +151,8 @@ def main():
                 'ssl-max-version': {'v_range': [['8.0.0', '']], 'choices': ['tls-1.1', 'tls-1.2', 'tls-1.3'], 'type': 'str'},
                 'ssl-min-version': {'v_range': [['8.0.0', '']], 'choices': ['tls-1.1', 'tls-1.2', 'tls-1.3'], 'type': 'str'},
                 'status': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'trusted-client-ca': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'}
+                'trusted-client-ca': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
+                'incoming-ip': {'v_range': [['8.0.1', '']], 'type': 'str'}
             }
         }
     }

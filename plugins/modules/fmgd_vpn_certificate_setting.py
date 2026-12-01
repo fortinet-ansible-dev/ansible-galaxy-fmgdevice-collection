@@ -216,6 +216,21 @@ options:
         type: str
         description: Enable/disable inclusion of device serial number in CSR
         choices: ['disable', 'enable']
+      certname_mldsa44:
+        aliases: ['certname-mldsa44']
+        type: list
+        elements: str
+        description: 10496 bit ML-DSA key certificate for re-signing server certificates for SSL inspection.
+      certname_mldsa65:
+        aliases: ['certname-mldsa65']
+        type: list
+        elements: str
+        description: 15616 bit ML-DSA key certificate for re-signing server certificates for SSL inspection.
+      certname_mldsa87:
+        aliases: ['certname-mldsa87']
+        type: list
+        elements: str
+        description: 20736 bit ML-DSA key certificate for re-signing server certificates for SSL inspection.
 '''
 
 EXAMPLES = '''
@@ -269,6 +284,9 @@ EXAMPLES = '''
           # strict_crl_check: <value in [disable, enable]>
           # vrf_select: <integer>
           # csr_include_device_sn: <value in [disable, enable]>
+          # certname_mldsa44: <list or string>
+          # certname_mldsa65: <list or string>
+          # certname_mldsa87: <list or string>
 '''
 
 RETURN = '''
@@ -373,7 +391,10 @@ def main():
                 'ssl-ocsp-source-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                 'strict-crl-check': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'vrf-select': {'v_range': [['7.6.2', '']], 'type': 'int'},
-                'csr-include-device-sn': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'csr-include-device-sn': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'certname-mldsa44': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                'certname-mldsa65': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                'certname-mldsa87': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'}
             }
         }
     }

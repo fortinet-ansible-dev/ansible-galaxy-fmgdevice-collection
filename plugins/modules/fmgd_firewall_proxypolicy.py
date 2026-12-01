@@ -746,7 +746,7 @@ def main():
                 'cifs-profile': {'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '7.6.7']], 'type': 'list', 'elements': 'str'},
                 'internet-service-id': {'v_range': [['7.4.8', '7.4.11']], 'type': 'list', 'elements': 'str'},
                 'mms-profile': {'v_range': [['7.4.8', '7.4.11']], 'type': 'list', 'elements': 'str'},
-                '_policy_block': {'v_range': [['7.6.4', '']], 'type': 'int'},
+                '_policy_block': {'v_range': [['7.6.4', '8.0.0']], 'type': 'int'},
                 'dnsfilter-profile': {'v_range': [['7.6.4', '']], 'type': 'list', 'elements': 'str'},
                 'https-sub-category': {'v_range': [['7.6.4', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'internet-service-fortiguard': {'v_range': [['7.6.4', '']], 'type': 'list', 'elements': 'str'},

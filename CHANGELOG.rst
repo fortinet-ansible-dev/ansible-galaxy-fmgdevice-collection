@@ -4,6 +4,98 @@ Fortinet.Fmgdevice Release Notes
 
 .. contents:: Topics
 
+v1.3.0
+======
+
+Release Summary
+---------------
+
+Release fortinet.fmgdevice 1.3.0 on November 25, 2026.
+
+Minor Changes
+-------------
+
+- Added 74 new modules.
+- Added support for FortiManager schemas 8.0.1 and 8.0.2.
+
+New Modules
+-----------
+
+- fortinet.fmgdevice.fmgd_application_classification - Configure application classifications.
+- fortinet.fmgdevice.fmgd_application_classificationrule - Configure application classification rule.
+- fortinet.fmgdevice.fmgd_application_classificationscope - Configure application classification scopes.
+- fortinet.fmgdevice.fmgd_guinotifications_eventalerts - Settings for administrative GUI event alert notifications.
+- fortinet.fmgdevice.fmgd_guinotifications_settings - Settings for GUI notification event alerts.
+- fortinet.fmgdevice.fmgd_log_disk_filter_excludelist - Device vdom log disk filter exclude list
+- fortinet.fmgdevice.fmgd_log_disk_filter_excludelist_fields - Device vdom log disk filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_fortianalyzer2_filter_excludelist - Device log fortianalyzer2 filter exclude list
+- fortinet.fmgdevice.fmgd_log_fortianalyzer2_filter_excludelist_fields - Device log fortianalyzer2 filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_fortianalyzer3_filter_excludelist - Device log fortianalyzer3 filter exclude list
+- fortinet.fmgdevice.fmgd_log_fortianalyzer3_filter_excludelist_fields - Device log fortianalyzer3 filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_fortianalyzer_filter_excludelist - Device log fortianalyzer filter exclude list
+- fortinet.fmgdevice.fmgd_log_fortianalyzer_filter_excludelist_fields - Device log fortianalyzer filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_fortianalyzer_overridefilter_excludelist - Device vdom log fortianalyzer override filter exclude list
+- fortinet.fmgdevice.fmgd_log_fortianalyzer_overridefilter_excludelist_fields - Device vdom log fortianalyzer override filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_fortiguard_filter_excludelist - Device log fortiguard filter exclude list
+- fortinet.fmgdevice.fmgd_log_fortiguard_filter_excludelist_fields - Device log fortiguard filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_fortiguard_overridefilter_excludelist - Device vdom log fortiguard override filter exclude list
+- fortinet.fmgdevice.fmgd_log_fortiguard_overridefilter_excludelist_fields - Device vdom log fortiguard override filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_memory_filter_excludelist - Device vdom log memory filter exclude list
+- fortinet.fmgdevice.fmgd_log_memory_filter_excludelist_fields - Device vdom log memory filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_nulldevice_filter_excludelist - Device vdom log null device filter exclude list
+- fortinet.fmgdevice.fmgd_log_nulldevice_filter_excludelist_fields - Device vdom log null device filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_syslogd2_filter_excludelist - Device log syslogd2 filter exclude list
+- fortinet.fmgdevice.fmgd_log_syslogd2_filter_excludelist_fields - Device log syslogd2 filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_syslogd3_filter_excludelist - Device log syslogd3 filter exclude list
+- fortinet.fmgdevice.fmgd_log_syslogd3_filter_excludelist_fields - Device log syslogd3 filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_syslogd4_filter_excludelist - Device log syslogd4 filter exclude list
+- fortinet.fmgdevice.fmgd_log_syslogd4_filter_excludelist_fields - Device log syslogd4 filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_syslogd_filter_excludelist - Device log syslogd filter exclude list
+- fortinet.fmgdevice.fmgd_log_syslogd_filter_excludelist_fields - Device log syslogd filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_syslogd_overridefilter_excludelist - Device vdom log syslogd override filter exclude list
+- fortinet.fmgdevice.fmgd_log_syslogd_overridefilter_excludelist_fields - Device vdom log syslogd override filter exclude list fields
+- fortinet.fmgdevice.fmgd_log_webtrends_filter_excludelist - Device log webtrends filter exclude list
+- fortinet.fmgdevice.fmgd_log_webtrends_filter_excludelist_fields - Device log webtrends filter exclude list fields
+- fortinet.fmgdevice.fmgd_router_bgp_rpkiserver - BGP RPKI server table.
+- fortinet.fmgdevice.fmgd_router_largecommunitylist - Configure large community lists.
+- fortinet.fmgdevice.fmgd_router_largecommunitylist_rule - Large community list rule.
+- fortinet.fmgdevice.fmgd_router_vrf - Configure VRF name alias.
+- fortinet.fmgdevice.fmgd_system_alarm - Configure alarm.
+- fortinet.fmgdevice.fmgd_system_alarm_groups - Alarm groups.
+- fortinet.fmgdevice.fmgd_system_alarm_groups_fwpolicyviolations - Firewall policy violations.
+- fortinet.fmgdevice.fmgd_system_app - Configure application-control system settings.
+- fortinet.fmgdevice.fmgd_system_cwmp - Configure CPE WAN Management Protocol
+- fortinet.fmgdevice.fmgd_system_devicemonitormaclist - Configure Device Monitor MAC List.
+- fortinet.fmgdevice.fmgd_system_devicemonitormaclist_entries - MAC addresses.
+- fortinet.fmgdevice.fmgd_system_devicestatusmonitor - Configure Device Status Monitor Profile.
+- fortinet.fmgdevice.fmgd_system_devicestatusmonitor_filters - List of filters to match.
+- fortinet.fmgdevice.fmgd_system_ipam_pool - Configure IPAM IPv4 pool.
+- fortinet.fmgdevice.fmgd_system_ipam_pool6 - Configure IPAM IPv6 pool.
+- fortinet.fmgdevice.fmgd_system_ipam_pool6_exclude - Configure IPAM IPv6 pool exclude subnets.
+- fortinet.fmgdevice.fmgd_system_ipam_pool_exclude - Configure pool exclude subnets.
+- fortinet.fmgdevice.fmgd_system_ipam_rule - Configure IPAM allocation rules.
+- fortinet.fmgdevice.fmgd_system_linksyncgroup - Configure link sync group.
+- fortinet.fmgdevice.fmgd_system_npu_congestionhandlingmode - MVL congestion mode configuration.
+- fortinet.fmgdevice.fmgd_system_ntp_keys - Configure authentication keys for this FortiGate to perform NTP server functionality.
+- fortinet.fmgdevice.fmgd_system_openidconnect - OpenID connection configuration.
+- fortinet.fmgdevice.fmgd_system_resourcelimits - Configure resource limits.
+- fortinet.fmgdevice.fmgd_telemetrycontroller_application_custom - Configure FortiTelemetry custom applications.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice - Configure FortiVoice devices that are managed by this FortiGate.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_autoattendant - Configure auto attendant service.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_autoattendant_keyaction - Configuration key actions.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_dialplanquicksetup - Simplified and brief dialplan for quick setup.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_extensionringgroup - Configure extension ring-group.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_extensionuser - Configure extension users.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_pbxlocation - Configure location of PBX.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_routerstatic - Configure static routes.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_soundfile - Configure sound file object.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_systeminterface - Configure system interface.
+- fortinet.fmgdevice.fmgd_voicecontroller_managedvoice_trunksippeer - Configure FortiVoice trunk sip peer.
+- fortinet.fmgdevice.fmgd_voicecontroller_promptlanguage - Configure Prompt Language.
+- fortinet.fmgdevice.fmgd_voicecontroller_voiceprofile - Configure FortiVoice voice profile.
+- fortinet.fmgdevice.fmgd_webfilter_profile_ftgdimageclassification - FortiGuard image classification filter settings.
+- fortinet.fmgdevice.fmgd_webfilter_profile_ftgdimageclassification_rules - Category thresholds configuration.
+
 v1.2.0
 ======
 

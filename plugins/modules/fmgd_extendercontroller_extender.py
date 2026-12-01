@@ -701,8 +701,8 @@ def main():
         'extendercontroller_extender': {
             'type': 'dict', 'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
             'options': {
-                '_dataplan': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
-                '_template': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
+                '_dataplan': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'list', 'elements': 'str'},
+                '_template': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '8.0.0']], 'type': 'list', 'elements': 'str'},
                 'allowaccess': {
                     'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
                     'type': 'list',

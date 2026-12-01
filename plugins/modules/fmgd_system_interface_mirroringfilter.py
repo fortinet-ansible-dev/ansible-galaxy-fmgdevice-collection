@@ -157,9 +157,9 @@ def main():
                 'filter-protocol': {'v_range': [['7.4.3', '']], 'type': 'int'},
                 'filter-sport': {'v_range': [['7.4.3', '']], 'type': 'int'},
                 'filter-srcip': {'v_range': [['7.4.3', '']], 'type': 'list', 'elements': 'str'},
-                'filter-dstip6': {'v_range': [['7.6.7', '7.6.7']], 'type': 'list', 'elements': 'str'},
-                'filter-ethtype': {'v_range': [['7.6.7', '7.6.7']], 'type': 'int'},
-                'filter-srcip6': {'v_range': [['7.6.7', '7.6.7']], 'type': 'list', 'elements': 'str'}
+                'filter-dstip6': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                'filter-ethtype': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'type': 'int'},
+                'filter-srcip6': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'type': 'list', 'elements': 'str'}
             }
         }
     }

@@ -408,8 +408,8 @@ def main():
                         'sim2-data-plan': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                         'sim2-pin': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                         'status': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['online', 'low-power'], 'type': 'str'},
-                        'esim': {'v_range': [['7.4.11', '7.4.11'], ['7.6.7', '7.6.7']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                        'gps-antenna-type': {'v_range': [['7.6.7', '7.6.7']], 'choices': ['active', 'passive'], 'type': 'str'}
+                        'esim': {'v_range': [['7.4.11', '7.4.11'], ['7.6.7', '7.6.7'], ['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'gps-antenna-type': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'choices': ['active', 'passive'], 'type': 'str'}
                     }
                 },
                 'modem2': {

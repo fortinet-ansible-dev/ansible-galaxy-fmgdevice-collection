@@ -32,7 +32,7 @@ options:
         description: Log category.
         choices: ['traffic', 'event', 'virus', 'webfilter', 'attack', 'spam', 'voip', 'dlp',
                   'app-ctrl', 'anomaly', 'waf', 'gtp', 'dns', 'ssh', 'ssl', 'file-filter', 'icap',
-                  'ztna', 'virtual-patch', 'debug']
+                  'ztna', 'virtual-patch', 'debug', 'llm', 'sctp-filter', 'forti-switch', 'casb']
       filter:
         type: str
         description: Free style filter string.
@@ -123,7 +123,7 @@ def main():
                     'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
                     'choices': [
                         'traffic', 'event', 'virus', 'webfilter', 'attack', 'spam', 'voip', 'dlp', 'app-ctrl', 'anomaly', 'waf', 'gtp', 'dns', 'ssh',
-                        'ssl', 'file-filter', 'icap', 'ztna', 'virtual-patch', 'debug'
+                        'ssl', 'file-filter', 'icap', 'ztna', 'virtual-patch', 'debug', 'llm', 'sctp-filter', 'forti-switch', 'casb'
                     ],
                     'type': 'str'
                 },

@@ -71,6 +71,15 @@ options:
         type: list
         elements: str
         description: VDOM that the software switch belongs to.
+      vlan_filter:
+        aliases: ['vlan-filter']
+        type: str
+        description: VLAN ranges to allow
+      wildcard_vlan:
+        aliases: ['wildcard-vlan']
+        type: str
+        description: Enable/disable wildcard VLAN.
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -95,6 +104,8 @@ EXAMPLES = '''
           # span_source_port: <list or string>
           # type: <value in [switch, hub, hardware-switch]>
           # vdom: <list or string>
+          # vlan_filter: <string>
+          # wildcard_vlan: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -160,7 +171,9 @@ def main():
                 'span-direction': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['rx', 'tx', 'both'], 'type': 'str'},
                 'span-source-port': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
                 'type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['switch', 'hub', 'hardware-switch'], 'type': 'str'},
-                'vdom': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'}
+                'vdom': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
+                'vlan-filter': {'v_range': [['8.0.1', '']], 'type': 'str'},
+                'wildcard-vlan': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

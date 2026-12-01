@@ -12,7 +12,7 @@ ANSIBLE_METADATA = {'status': ['preview'],
 DOCUMENTATION = '''
 ---
 module: fmgd_webproxy_pacpolicy
-short_description: Device vdom web proxy pac policy
+short_description: Support optional install-on device/vdom scope member.
 version_added: "1.1.0"
 extends_documentation_fragment:
   - fortinet.fmgdevice.general
@@ -70,7 +70,7 @@ EXAMPLES = '''
   connection: httpapi
   gather_facts: false
   tasks:
-    - name: Device vdom web proxy pac policy
+    - name: Support optional install-on device/vdom scope member.
       fortinet.fmgdevice.fmgd_webproxy_pacpolicy:
         # workspace_locking_adom: <global or your adom name>
         device: <your own value>

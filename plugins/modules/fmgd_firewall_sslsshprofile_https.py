@@ -149,6 +149,11 @@ options:
         type: str
         description: Action to be taken when matched UDP packet is not QUIC.
         choices: ['block', 'allow']
+      tls_handshake_mode:
+        aliases: ['tls-handshake-mode']
+        type: str
+        description: Proxy-mode TLS handshake negotiation behaviour.
+        choices: ['sync', 'dual']
 '''
 
 EXAMPLES = '''
@@ -187,6 +192,7 @@ EXAMPLES = '''
           # untrusted_cert: <value in [allow, block, ignore]>
           # allow_invalid_server_cert: <value in [disable, enable]>
           # udp_not_quic: <value in [block, allow]>
+          # tls_handshake_mode: <value in [sync, dual]>
 '''
 
 RETURN = '''
@@ -280,7 +286,8 @@ def main():
                 'unsupported-ssl': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['bypass', 'inspect', 'block'], 'type': 'str'},
                 'untrusted-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['allow', 'block', 'ignore'], 'type': 'str'},
                 'allow-invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'},
-                'udp-not-quic': {'v_range': [['7.6.4', '']], 'choices': ['block', 'allow'], 'type': 'str'}
+                'udp-not-quic': {'v_range': [['7.6.4', '']], 'choices': ['block', 'allow'], 'type': 'str'},
+                'tls-handshake-mode': {'v_range': [['8.0.1', '']], 'choices': ['sync', 'dual'], 'type': 'str'}
             }
         }
     }

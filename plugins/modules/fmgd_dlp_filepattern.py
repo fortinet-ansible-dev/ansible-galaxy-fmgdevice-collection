@@ -51,7 +51,7 @@ options:
                       'xz', 'msofficex', 'mach-o', 'dmg', '.net', 'xar', 'chm', 'iso', 'crx',
                       'flac', 'jad', 'class', 'cod', 'sis', 'c/cpp', 'rpm', 'hwp', 'registry',
                       'msc', 'ignored', 'prc', 'dll', 'jar', 'jnlp', 'css', 'com', 'sylk',
-                      'pfile', 'shellscript', 'python', 'lzip', 'wasm', 'genscript']
+                      'pfile', 'shellscript', 'python', 'lzip', 'wasm', 'genscript', 'webp', 'avif']
           filter_type:
             aliases: ['filter-type']
             type: str
@@ -181,7 +181,7 @@ def main():
                                 'gif', 'tiff', 'png', 'bmp', 'msi', 'mpeg', 'mov', 'mp3', 'wma', 'wav', 'pdf', 'avi', 'rm', 'torrent', 'hibun', '7z',
                                 'xz', 'msofficex', 'mach-o', 'dmg', '.net', 'xar', 'chm', 'iso', 'crx', 'flac', 'jad', 'class', 'cod', 'sis', 'c/cpp',
                                 'rpm', 'hwp', 'registry', 'msc', 'ignored', 'prc', 'dll', 'jar', 'jnlp', 'css', 'com', 'sylk', 'pfile', 'shellscript',
-                                'python', 'lzip', 'wasm', 'genscript'
+                                'python', 'lzip', 'wasm', 'genscript', 'webp', 'avif'
                             ],
                             'type': 'str'
                         },

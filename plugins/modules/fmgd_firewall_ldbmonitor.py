@@ -80,6 +80,10 @@ options:
         type: str
         description: Select the Monitor type used by the health check monitor to check the health of the server
         choices: ['ping', 'tcp', 'http', 'passive-sip', 'https', 'dns']
+      vrf_select:
+        aliases: ['vrf-select']
+        type: int
+        description: VRF ID used for connection to server.
 '''
 
 EXAMPLES = '''
@@ -108,6 +112,7 @@ EXAMPLES = '''
           # src_ip: <string>
           # timeout: <integer>
           # type: <value in [ping, tcp, http, ...]>
+          # vrf_select: <integer>
 '''
 
 RETURN = '''
@@ -181,7 +186,8 @@ def main():
                     'v_range': [['7.4.8', '7.4.11'], ['7.6.4', '']],
                     'choices': ['ping', 'tcp', 'http', 'passive-sip', 'https', 'dns'],
                     'type': 'str'
-                }
+                },
+                'vrf-select': {'v_range': [['8.0.1', '']], 'type': 'int'}
             }
         }
     }

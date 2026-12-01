@@ -79,7 +79,7 @@ options:
             aliases: ['key-type']
             type: str
             description: Select NTP authentication type.
-            choices: ['SHA1', 'SHA256', 'MD5']
+            choices: ['SHA1', 'SHA256', 'MD5', 'AES128']
           ntpv3:
             type: str
             description: Enable to use NTPv3 instead of NTPv4.
@@ -128,6 +128,32 @@ options:
         type: str
         description: Use the FortiGuard NTP server or any other available NTP Server.
         choices: ['fortiguard', 'custom']
+      keys:
+        type: list
+        elements: dict
+        description: Keys.
+        suboptions:
+          key:
+            type: list
+            elements: str
+            description: Key for MD5
+          key_id:
+            aliases: ['key-id']
+            type: int
+            description: Key ID for authentication.
+          key_type:
+            aliases: ['key-type']
+            type: str
+            description: Select NTP authentication type.
+            choices: ['SHA1', 'SHA256', 'MD5', 'AES128']
+          ntpv3:
+            type: str
+            description: Enable to use NTPv3 instead of NTPv4.
+            choices: ['disable', 'enable']
+          status:
+            type: str
+            description: Enable to use the authentication key.
+            choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -152,7 +178,7 @@ EXAMPLES = '''
           #     ip_type: <value in [IPv6, IPv4, Both]>
           #     key: <list or string>
           #     key_id: <integer>
-          #     key_type: <value in [SHA1, SHA256, MD5]>
+          #     key_type: <value in [SHA1, SHA256, MD5, ...]>
           #     ntpv3: <value in [disable, enable]>
           #     server: <string>
           #     interface: <list or string>
@@ -164,6 +190,12 @@ EXAMPLES = '''
           # source_ip6: <string>
           # syncinterval: <integer>
           # type: <value in [fortiguard, custom]>
+          # keys:
+          #   - key: <list or string>
+          #     key_id: <integer>
+          #     key_type: <value in [SHA1, SHA256, MD5, ...]>
+          #     ntpv3: <value in [disable, enable]>
+          #     status: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -234,7 +266,7 @@ def main():
                         'ip-type': {'v_range': [['7.4.3', '']], 'choices': ['IPv6', 'IPv4', 'Both'], 'type': 'str'},
                         'key': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
                         'key-id': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'no_log': True, 'type': 'int'},
-                        'key-type': {'v_range': [['7.4.3', '']], 'choices': ['SHA1', 'SHA256', 'MD5'], 'type': 'str'},
+                        'key-type': {'v_range': [['7.4.3', '']], 'choices': ['SHA1', 'SHA256', 'MD5', 'AES128'], 'type': 'str'},
                         'ntpv3': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                         'server': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'interface': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'list', 'elements': 'str'},
@@ -252,7 +284,20 @@ def main():
                 'source-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                 'source-ip6': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                 'syncinterval': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'int'},
-                'type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['fortiguard', 'custom'], 'type': 'str'}
+                'type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['fortiguard', 'custom'], 'type': 'str'},
+                'keys': {
+                    'v_range': [['8.0.1', '']],
+                    'no_log': True,
+                    'type': 'list',
+                    'options': {
+                        'key': {'v_range': [['8.0.1', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
+                        'key-id': {'v_range': [['8.0.1', '']], 'no_log': True, 'type': 'int'},
+                        'key-type': {'v_range': [['8.0.1', '']], 'choices': ['SHA1', 'SHA256', 'MD5', 'AES128'], 'type': 'str'},
+                        'ntpv3': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                        'status': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                    },
+                    'elements': 'dict'
+                }
             }
         }
     }

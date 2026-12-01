@@ -52,7 +52,7 @@ options:
         description: Permitted types of management access to this interface.
         choices: ['https', 'ping', 'ssh', 'snmp', 'http', 'telnet', 'fgfm', 'auto-ipsec',
                   'radius-acct', 'probe-response', 'capwap', 'dnp', 'ftm', 'fabric', 'speed-test',
-                  'icond', 'scim', 'mqtt']
+                  'icond', 'scim', 'mqtt', 'cwmp']
       annex:
         type: str
         description: Configure xDSL annex type.
@@ -1121,7 +1121,7 @@ options:
         choices: ['serdes-sfp', 'sgmii-sfp', 'cfp2-sr10', 'cfp2-lr4', 'serdes-copper-sfp', 'sr',
                   'cr', 'lr', 'qsfp28-sr4', 'qsfp28-lr4', 'qsfp28-cr4', 'sr4', 'cr4', 'lr4',
                   'none', 'gmii', 'sgmii', 'sr2', 'lr2', 'cr2', 'sr8', 'lr8', 'cr8', 'dr',
-                  'sr-lr', 'kr']
+                  'sr-lr', 'kr', 'caui4', 'sr4-long-dac']
       member:
         type: list
         elements: str
@@ -1416,7 +1416,7 @@ options:
             description: Management access settings for the secondary IP address.
             choices: ['https', 'ping', 'ssh', 'snmp', 'http', 'telnet', 'fgfm', 'auto-ipsec',
                       'radius-acct', 'probe-response', 'capwap', 'dnp', 'ftm', 'fabric',
-                      'speed-test', 'icond', 'scim', 'mqtt']
+                      'speed-test', 'icond', 'scim', 'mqtt', 'cwmp']
           id:
             type: int
             description: ID.
@@ -2197,6 +2197,21 @@ options:
         aliases: ['tx-queue-len']
         type: int
         description: TX queue length.
+      captive_portal_api_server:
+        aliases: ['captive-portal-api-server']
+        type: str
+        description: Enable/disable captive portal API server.
+        choices: ['disable', 'enable']
+      remote_management_ip:
+        aliases: ['remote-management-ip']
+        type: list
+        elements: str
+        description: High Availability in-band remote management IP address of this interface.
+      stp_root_guard:
+        aliases: ['stp-root-guard']
+        type: str
+        description: Enable/disable STP Root Guard.
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -2219,7 +2234,7 @@ EXAMPLES = '''
           # alias: <string>
           # allowaccess: ["https", "ping", "ssh", "snmp", "http", "telnet", "fgfm", "auto-ipsec",
           #               "radius-acct", "probe-response", "capwap", "dnp", "ftm", "fabric",
-          #               "speed-test", "icond", "scim", "mqtt"]
+          #               "speed-test", "icond", "scim", "mqtt", "cwmp"]
           # annex: <value in [a, b, j, ...]>
           # ap_discover: <value in [disable, enable]>
           # arpforward: <value in [disable, enable]>
@@ -2530,7 +2545,7 @@ EXAMPLES = '''
           # secondaryip:
           #   - allowaccess: ["https", "ping", "ssh", "snmp", "http", "telnet", "fgfm",
           #                   "auto-ipsec", "radius-acct", "probe-response", "capwap", "dnp",
-          #                   "ftm", "fabric", "speed-test", "icond", "scim", "mqtt"]
+          #                   "ftm", "fabric", "speed-test", "icond", "scim", "mqtt", "cwmp"]
           #     id: <integer>
           #     ip: <list or string>
           #     secip_relay_ip: <string>
@@ -2705,6 +2720,9 @@ EXAMPLES = '''
           # outbandwidth_source: <value in [default, measured]>
           # switch_controller_fortilink_settings: <list or string>
           # tx_queue_len: <integer>
+          # captive_portal_api_server: <value in [disable, enable]>
+          # remote_management_ip: <list or string>
+          # stp_root_guard: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -2775,7 +2793,7 @@ def main():
                     'type': 'list',
                     'choices': [
                         'https', 'ping', 'ssh', 'snmp', 'http', 'telnet', 'fgfm', 'auto-ipsec', 'radius-acct', 'probe-response', 'capwap', 'dnp', 'ftm',
-                        'fabric', 'speed-test', 'icond', 'scim', 'mqtt'
+                        'fabric', 'speed-test', 'icond', 'scim', 'mqtt', 'cwmp'
                     ],
                     'elements': 'str'
                 },
@@ -3174,7 +3192,8 @@ def main():
                     'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']],
                     'choices': [
                         'serdes-sfp', 'sgmii-sfp', 'cfp2-sr10', 'cfp2-lr4', 'serdes-copper-sfp', 'sr', 'cr', 'lr', 'qsfp28-sr4', 'qsfp28-lr4',
-                        'qsfp28-cr4', 'sr4', 'cr4', 'lr4', 'none', 'gmii', 'sgmii', 'sr2', 'lr2', 'cr2', 'sr8', 'lr8', 'cr8', 'dr', 'sr-lr', 'kr'
+                        'qsfp28-cr4', 'sr4', 'cr4', 'lr4', 'none', 'gmii', 'sgmii', 'sr2', 'lr2', 'cr2', 'sr8', 'lr8', 'cr8', 'dr', 'sr-lr', 'kr',
+                        'caui4', 'sr4-long-dac'
                     ],
                     'type': 'str'
                 },
@@ -3192,9 +3211,9 @@ def main():
                         'filter-protocol': {'v_range': [['7.4.3', '']], 'type': 'int'},
                         'filter-sport': {'v_range': [['7.4.3', '']], 'type': 'int'},
                         'filter-srcip': {'v_range': [['7.4.3', '']], 'type': 'list', 'elements': 'str'},
-                        'filter-dstip6': {'v_range': [['7.6.7', '7.6.7']], 'type': 'list', 'elements': 'str'},
-                        'filter-ethtype': {'v_range': [['7.6.7', '7.6.7']], 'type': 'int'},
-                        'filter-srcip6': {'v_range': [['7.6.7', '7.6.7']], 'type': 'list', 'elements': 'str'}
+                        'filter-dstip6': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                        'filter-ethtype': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'type': 'int'},
+                        'filter-srcip6': {'v_range': [['7.6.7', '7.6.7'], ['8.0.1', '']], 'type': 'list', 'elements': 'str'}
                     }
                 },
                 'mirroring-port': {'v_range': [['7.4.3', '']], 'type': 'list', 'elements': 'str'},
@@ -3264,7 +3283,7 @@ def main():
                             'type': 'list',
                             'choices': [
                                 'https', 'ping', 'ssh', 'snmp', 'http', 'telnet', 'fgfm', 'auto-ipsec', 'radius-acct', 'probe-response', 'capwap', 'dnp',
-                                'ftm', 'fabric', 'speed-test', 'icond', 'scim', 'mqtt'
+                                'ftm', 'fabric', 'speed-test', 'icond', 'scim', 'mqtt', 'cwmp'
                             ],
                             'elements': 'str'
                         },
@@ -3552,7 +3571,10 @@ def main():
                 'ipam-conflicts': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
                 'outbandwidth-source': {'v_range': [['8.0.0', '']], 'choices': ['default', 'measured'], 'type': 'str'},
                 'switch-controller-fortilink-settings': {'v_range': [['8.0.0', '']], 'type': 'list', 'elements': 'str'},
-                'tx-queue-len': {'v_range': [['8.0.0', '']], 'type': 'int'}
+                'tx-queue-len': {'v_range': [['8.0.0', '']], 'type': 'int'},
+                'captive-portal-api-server': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'remote-management-ip': {'v_range': [['8.0.1', '']], 'type': 'list', 'elements': 'str'},
+                'stp-root-guard': {'v_range': [['8.0.1', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

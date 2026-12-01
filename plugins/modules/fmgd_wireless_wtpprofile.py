@@ -927,7 +927,7 @@ options:
             aliases: ['sam-server-type']
             type: str
             description: Select SAM server type
-            choices: ['ip', 'fqdn']
+            choices: ['ip', 'fqdn', 'ipv6']
           sam_ssid:
             aliases: ['sam-ssid']
             type: str
@@ -1062,6 +1062,10 @@ options:
           vap9:
             type: str
             description: Virtual Access Point
+          sam_server_ip6:
+            aliases: ['sam-server-ip6']
+            type: str
+            description: SAM test server IPv6 address.
       radio_2:
         aliases: ['radio-2']
         type: dict
@@ -1385,7 +1389,7 @@ options:
             aliases: ['sam-server-type']
             type: str
             description: Select SAM server type
-            choices: ['ip', 'fqdn']
+            choices: ['ip', 'fqdn', 'ipv6']
           sam_ssid:
             aliases: ['sam-ssid']
             type: str
@@ -1520,6 +1524,10 @@ options:
           vap9:
             type: str
             description: Virtual Access Point
+          sam_server_ip6:
+            aliases: ['sam-server-ip6']
+            type: str
+            description: SAM test server IPv6 address.
       radio_3:
         aliases: ['radio-3']
         type: dict
@@ -1843,7 +1851,7 @@ options:
             aliases: ['sam-server-type']
             type: str
             description: Select SAM server type
-            choices: ['ip', 'fqdn']
+            choices: ['ip', 'fqdn', 'ipv6']
           sam_ssid:
             aliases: ['sam-ssid']
             type: str
@@ -1978,6 +1986,10 @@ options:
           vap9:
             type: str
             description: Virtual Access Point
+          sam_server_ip6:
+            aliases: ['sam-server-ip6']
+            type: str
+            description: SAM test server IPv6 address.
       radio_4:
         aliases: ['radio-4']
         type: dict
@@ -2301,7 +2313,7 @@ options:
             aliases: ['sam-server-type']
             type: str
             description: Select SAM server type
-            choices: ['ip', 'fqdn']
+            choices: ['ip', 'fqdn', 'ipv6']
           sam_ssid:
             aliases: ['sam-ssid']
             type: str
@@ -2436,6 +2448,10 @@ options:
           vap9:
             type: str
             description: Virtual Access Point
+          sam_server_ip6:
+            aliases: ['sam-server-ip6']
+            type: str
+            description: SAM test server IPv6 address.
       split_tunneling_acl:
         aliases: ['split-tunneling-acl']
         type: list
@@ -2658,6 +2674,34 @@ options:
         type: str
         description: Enable/disable data channel IPSec offloading
         choices: ['disable', 'enable']
+      apcfg_lte_apn:
+        aliases: ['apcfg-lte-apn']
+        type: str
+        description: APN
+      apcfg_lte_auth_username:
+        aliases: ['apcfg-lte-auth-username']
+        type: str
+        description: Username of LTE Authentication.
+      apcfg_lte_auth_password:
+        aliases: ['apcfg-lte-auth-password']
+        type: list
+        elements: str
+        description: Password of LTE Authentication.
+      apcfg_lte_ip_type:
+        aliases: ['apcfg-lte-ip-type']
+        type: str
+        description: LTE IP Type
+        choices: ['ipv4', 'ipv6']
+      apcfg_lte_auth_type:
+        aliases: ['apcfg-lte-auth-type']
+        type: str
+        description: LTE Authentication Type
+        choices: ['none', 'auto', 'PAP', 'CHAP']
+      apcfg_lte:
+        aliases: ['apcfg-lte']
+        type: str
+        description: Enable/disable AP local LTE configuration
+        choices: ['disable', 'enable']
 '''
 
 EXAMPLES = '''
@@ -2871,7 +2915,7 @@ EXAMPLES = '''
           #   sam_security_type: <value in [open, wpa-personal, wpa-enterprise, ...]>
           #   sam_server_fqdn: <string>
           #   sam_server_ip: <string>
-          #   sam_server_type: <value in [ip, fqdn]>
+          #   sam_server_type: <value in [ip, fqdn, ipv6]>
           #   sam_ssid: <string>
           #   sam_test: <value in [ping, iperf]>
           #   sam_username: <string>
@@ -2907,6 +2951,7 @@ EXAMPLES = '''
           #   vap15: <string>
           #   vap16: <string>
           #   vap9: <string>
+          #   sam_server_ip6: <string>
           # radio_2:
           #   d80211d: <value in [disable, enable]>
           #   airtime_fairness: <value in [disable, enable]>
@@ -2983,7 +3028,7 @@ EXAMPLES = '''
           #   sam_security_type: <value in [open, wpa-personal, wpa-enterprise, ...]>
           #   sam_server_fqdn: <string>
           #   sam_server_ip: <string>
-          #   sam_server_type: <value in [ip, fqdn]>
+          #   sam_server_type: <value in [ip, fqdn, ipv6]>
           #   sam_ssid: <string>
           #   sam_test: <value in [ping, iperf]>
           #   sam_username: <string>
@@ -3019,6 +3064,7 @@ EXAMPLES = '''
           #   vap15: <string>
           #   vap16: <string>
           #   vap9: <string>
+          #   sam_server_ip6: <string>
           # radio_3:
           #   d80211d: <value in [disable, enable]>
           #   airtime_fairness: <value in [disable, enable]>
@@ -3095,7 +3141,7 @@ EXAMPLES = '''
           #   sam_security_type: <value in [open, wpa-personal, wpa-enterprise, ...]>
           #   sam_server_fqdn: <string>
           #   sam_server_ip: <string>
-          #   sam_server_type: <value in [ip, fqdn]>
+          #   sam_server_type: <value in [ip, fqdn, ipv6]>
           #   sam_ssid: <string>
           #   sam_test: <value in [ping, iperf]>
           #   sam_username: <string>
@@ -3131,6 +3177,7 @@ EXAMPLES = '''
           #   vap15: <string>
           #   vap16: <string>
           #   vap9: <string>
+          #   sam_server_ip6: <string>
           # radio_4:
           #   d80211d: <value in [disable, enable]>
           #   airtime_fairness: <value in [disable, enable]>
@@ -3207,7 +3254,7 @@ EXAMPLES = '''
           #   sam_security_type: <value in [open, wpa-personal, wpa-enterprise, ...]>
           #   sam_server_fqdn: <string>
           #   sam_server_ip: <string>
-          #   sam_server_type: <value in [ip, fqdn]>
+          #   sam_server_type: <value in [ip, fqdn, ipv6]>
           #   sam_ssid: <string>
           #   sam_test: <value in [ping, iperf]>
           #   sam_username: <string>
@@ -3243,6 +3290,7 @@ EXAMPLES = '''
           #   vap15: <string>
           #   vap16: <string>
           #   vap9: <string>
+          #   sam_server_ip6: <string>
           # split_tunneling_acl:
           #   - dest_ip: <list or string>
           #     id: <integer>
@@ -3290,6 +3338,12 @@ EXAMPLES = '''
           # lw_profile: <list or string>
           # 80211mc_mode: <value in [auto, initiator, responder]>
           # ipsec_offload: <value in [disable, enable]>
+          # apcfg_lte_apn: <string>
+          # apcfg_lte_auth_username: <string>
+          # apcfg_lte_auth_password: <list or string>
+          # apcfg_lte_ip_type: <value in [ipv4, ipv6]>
+          # apcfg_lte_auth_type: <value in [none, auto, PAP, ...]>
+          # apcfg_lte: <value in [disable, enable]>
 '''
 
 RETURN = '''
@@ -3709,7 +3763,7 @@ def main():
                         },
                         'sam-server-fqdn': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'sam-server-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn'], 'type': 'str'},
+                        'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn', 'ipv6'], 'type': 'str'},
                         'sam-ssid': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'sam-test': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ping', 'iperf'], 'type': 'str'},
                         'sam-username': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
@@ -3760,7 +3814,8 @@ def main():
                         'vap14': {'v_range': [['8.0.0', '']], 'type': 'str'},
                         'vap15': {'v_range': [['8.0.0', '']], 'type': 'str'},
                         'vap16': {'v_range': [['8.0.0', '']], 'type': 'str'},
-                        'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                        'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                        'sam-server-ip6': {'v_range': [['8.0.1', '']], 'type': 'str'}
                     }
                 },
                 'radio-2': {
@@ -3869,7 +3924,7 @@ def main():
                         },
                         'sam-server-fqdn': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'sam-server-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn'], 'type': 'str'},
+                        'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn', 'ipv6'], 'type': 'str'},
                         'sam-ssid': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'sam-test': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ping', 'iperf'], 'type': 'str'},
                         'sam-username': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
@@ -3920,7 +3975,8 @@ def main():
                         'vap14': {'v_range': [['8.0.0', '']], 'type': 'str'},
                         'vap15': {'v_range': [['8.0.0', '']], 'type': 'str'},
                         'vap16': {'v_range': [['8.0.0', '']], 'type': 'str'},
-                        'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                        'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                        'sam-server-ip6': {'v_range': [['8.0.1', '']], 'type': 'str'}
                     }
                 },
                 'radio-3': {
@@ -4029,7 +4085,7 @@ def main():
                         },
                         'sam-server-fqdn': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'sam-server-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn'], 'type': 'str'},
+                        'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn', 'ipv6'], 'type': 'str'},
                         'sam-ssid': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'sam-test': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ping', 'iperf'], 'type': 'str'},
                         'sam-username': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
@@ -4080,7 +4136,8 @@ def main():
                         'vap14': {'v_range': [['8.0.0', '']], 'type': 'str'},
                         'vap15': {'v_range': [['8.0.0', '']], 'type': 'str'},
                         'vap16': {'v_range': [['8.0.0', '']], 'type': 'str'},
-                        'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                        'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                        'sam-server-ip6': {'v_range': [['8.0.1', '']], 'type': 'str'}
                     }
                 },
                 'radio-4': {
@@ -4189,7 +4246,7 @@ def main():
                         },
                         'sam-server-fqdn': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'sam-server-ip': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
-                        'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn'], 'type': 'str'},
+                        'sam-server-type': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ip', 'fqdn', 'ipv6'], 'type': 'str'},
                         'sam-ssid': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
                         'sam-test': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'choices': ['ping', 'iperf'], 'type': 'str'},
                         'sam-username': {'v_range': [['7.2.6', '7.2.12'], ['7.4.3', '']], 'type': 'str'},
@@ -4240,7 +4297,8 @@ def main():
                         'vap14': {'v_range': [['8.0.0', '']], 'type': 'str'},
                         'vap15': {'v_range': [['8.0.0', '']], 'type': 'str'},
                         'vap16': {'v_range': [['8.0.0', '']], 'type': 'str'},
-                        'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'}
+                        'vap9': {'v_range': [['8.0.0', '']], 'type': 'str'},
+                        'sam-server-ip6': {'v_range': [['8.0.1', '']], 'type': 'str'}
                     }
                 },
                 'split-tunneling-acl': {
@@ -4303,7 +4361,13 @@ def main():
                 'apcfg-auto-cert-scep-url': {'v_range': [['7.6.5', '']], 'type': 'str'},
                 'lw-profile': {'v_range': [['7.6.5', '']], 'type': 'list', 'elements': 'str'},
                 '80211mc-mode': {'v_range': [['8.0.0', '']], 'choices': ['auto', 'initiator', 'responder'], 'type': 'str'},
-                'ipsec-offload': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'ipsec-offload': {'v_range': [['8.0.0', '']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'apcfg-lte-apn': {'v_range': [['8.0.2', '']], 'type': 'str'},
+                'apcfg-lte-auth-username': {'v_range': [['8.0.2', '']], 'type': 'str'},
+                'apcfg-lte-auth-password': {'v_range': [['8.0.2', '']], 'no_log': True, 'type': 'list', 'elements': 'str'},
+                'apcfg-lte-ip-type': {'v_range': [['8.0.2', '']], 'choices': ['ipv4', 'ipv6'], 'type': 'str'},
+                'apcfg-lte-auth-type': {'v_range': [['8.0.2', '']], 'choices': ['none', 'auto', 'PAP', 'CHAP'], 'type': 'str'},
+                'apcfg-lte': {'v_range': [['8.0.2', '']], 'choices': ['disable', 'enable'], 'type': 'str'}
             }
         }
     }

@@ -125,6 +125,11 @@ options:
         type: str
         description: When enabled, allows SSL sessions whose server certificate validation failed.
         choices: ['disable', 'enable']
+      tls_handshake_mode:
+        aliases: ['tls-handshake-mode']
+        type: str
+        description: Proxy-mode TLS handshake negotiation behaviour.
+        choices: ['sync', 'dual']
 '''
 
 EXAMPLES = '''
@@ -158,6 +163,7 @@ EXAMPLES = '''
           # unsupported_ssl: <value in [bypass, inspect, block]>
           # untrusted_cert: <value in [allow, block, ignore]>
           # allow_invalid_server_cert: <value in [disable, enable]>
+          # tls_handshake_mode: <value in [sync, dual]>
 '''
 
 RETURN = '''
@@ -242,7 +248,8 @@ def main():
                 'invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['allow', 'block'], 'type': 'str'},
                 'unsupported-ssl': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['bypass', 'inspect', 'block'], 'type': 'str'},
                 'untrusted-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['allow', 'block', 'ignore'], 'type': 'str'},
-                'allow-invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'}
+                'allow-invalid-server-cert': {'v_range': [['7.4.8', '7.4.11']], 'choices': ['disable', 'enable'], 'type': 'str'},
+                'tls-handshake-mode': {'v_range': [['8.0.1', '']], 'choices': ['sync', 'dual'], 'type': 'str'}
             }
         }
     }
